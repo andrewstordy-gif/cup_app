@@ -25,6 +25,10 @@ UI-LEGACY-009 is software integrated at baseline main, but actual Legacy expande
 
 ## Milestone acceptance and release rules
 
+### Owner follow-up — Sessions list appearance, 30 November
+
+Andrew requests work on the Sessions list **after finishing Session Details**. Evidence: owner screenshot `Screenshot 2026-11-30 at 14.38.33.png`, showing large session cards, extensive vertical spacing, session metadata/status and persistent Not uploaded text. Owner assessment: the screen does not look good. This records the observation and sequence, not an approved replacement design or implementation task. PM will present a quiet, coherent mockup for approval before small staged changes. Preserve search, actual session names, per-session role/state, deletion warnings/controls, truthful upload status and accessibility; do not infer permission to remove operational information. No Sessions-list source changes in UI-SESSION-COPY-001.
+
 - Record the exact commit/build and the scenarios actually exercised. Do not substitute a development-client Metro reload for the distributed standalone TestFlight build.
 - Existing local creator and account-free participant workflows, both forms, acknowledged save/reopen/rescan, completion/edit and supported blind behaviour receive targeted actual-device evidence. Prototype gaps remain explicitly named.
 - No known acknowledged-data-loss, wrong-total, wrong-target, unsafe NFC success, exposed protected identity or unresolved HIGH/CRITICAL defect is accepted in the changed/tested milestone paths. If found, fix, hold the affected path or postpone the milestone; do not waive it to meet Friday.
