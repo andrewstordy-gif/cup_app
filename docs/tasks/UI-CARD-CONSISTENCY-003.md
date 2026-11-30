@@ -23,6 +23,10 @@ Use CVA styling, not the previous audit's Legacy recommendation. After this note
 
 ## Handoff / review / DoD / release
 
+### Subsequent owner appearance checkpoint
+
+- Andrew subsequently reported **legacy looks good**; PM accepts the Stage2 appearance checkpoint and separately scopes UI-DEFECT-ICON-001. Preserve the earlier limitation: a fresh Stage2 JS load was not independently observed at the recorded handoff. This is owner-reported appearance acceptance, not invented bundle provenance, NFC/VoiceOver verification or blanket approval for later stages. Evidence-only update, no reruns/runtime operations.
+
 ### Protected integration / exactpostmerge evidence
 
 - [PR34](https://github.com/andrewstordy-gif/cup_app/pull/34) merged exact approved head **0676bfc848a57a13db030651ac3114b4978c6a0f** into unchanged live main **044a067548606bf6d8e301da888696206b36723f**. Final task-only delta from tested75ce258 preserved source/guide/changelog. Connected metadata confirmed non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentd6910d2 and executed scoped gates supplied software approval.
