@@ -25,6 +25,12 @@
 - Clean yield/durable independent QA/UX/privacy PASS **937140172cb9fcf56506f7016f54728d1dc53d54** verified for source **86f09113d18c605d07279916dd1e709d3eccef6a**, authordocs7391d40; PM go fulfilled. Fresh main **4e014aa1c90040d812d624630bd520545d3a78ff** unchanged. Only scoped changelog/task release edits; source/tests/guide/AGENTS unchanged.
 - Required prospective/exactpost: CVA+Legacy existing probes, unchanged UI-only parity and explicit-source JSbundle. No broadSQLite/native/data/device/server operations. Owner corrected visible-notes appearance remains pending; hidden stored values preserved and old UI006 rule retained as historical evidence.
 
+### Prospective validation / software approval
+
+- Isolated prospective **4bdbe698ea6d3b9f2f195bfe684ea536cea6625b** validated before main changed against fresh main **4e014aa1c90040d812d624630bd520545d3a78ff**, an ancestor. Candidate/prospective merge tree both **1e9e8f7cf68af713604e7dd84f21fd29658f24f9**, no conflict/material source change.
+- Verified Node22 CVA+Legacy probes and unchanged UI-only parity **all PASS** (no SQLite matrix). Explicit candidate-relative iOSJSbundle **PASS**, SHA256 **a775d57d41c6129c93c921eb2435dc49ca16b00c15c5ea7ecf281ed6f2610389**, matches independent source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under prospective output/ui-card-consistency-007-release.
+- Software approval/DoD **PASS** scoped acceptance/meaningful visible-source/version/immutability regressions/current checks/bundle, independent QA/UX/privacy and actual-source notes-only visuals with limits, corrected guide/AGENTS rule, no unrelated changes, resolved findings/clean history/handoffs/changelog. New globalprojection/API/schema/input/scoring/read/native/NFC/broaderDB gates **N/A** (none changed). Actual owner/VoiceOver/NFC/fullV1 unverified. Final task-only evidence preserves source/tests/guide/AGENTS/changelog; exact protected head/base/exactpost mandatory.
+
 Pending PM approval, implementation, exact-source evidence and DoD, separate review disposition and protected release references. Changelog intent: expanded summaries show the normal form's visible notes, including empty states, without optional category or unused Legacy roast-note boxes. No additional product decision required.
 
 ### Author handoff — 30 November 2026
