@@ -166,7 +166,6 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
         <DefectPills defects={presentation.beanDefects} scale={scale} />
         {presentation.scoredDefect ? <Text style={styles.state}>{presentation.scoredDefect}</Text> : null}
       </Section> : null}
-      {presentation.defectNotes ? <Section title="Defect notes" scale={scale}><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.defectNotes}</Text></Section> : null}
       {presentation.hasSavedResponse ? <Section title="Cup assessment" scale={scale}>
         {presentation.checks.map(check => <View key={check.key} style={styles.checkRow}>
           <Text style={styles.state}>{check.label}</Text><Text style={styles.value}>{check.value ?? '—'}</Text>
@@ -179,6 +178,7 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           <Text style={styles.state}>Recorded observation · no score deduction</Text>
         </> : null}
       </Section> : null}
+      {presentation.defectNotes ? <Section title="Defect notes" scale={scale}><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.defectNotes}</Text></Section> : null}
       {presentation.final ? <Section scale={scale} gap={0}>
         <ScoreInformation paragraphs={[presentation.resultLabel, presentation.extendedNote]} {...scoreInformation} />
         <Text style={[styles.score, { marginTop: 2 * scale }]}>{presentation.total}</Text>

@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-005 — Shared Defect notes consistency
 
-- **Status:** Proposed; record committed before source, awaiting PM approval.
+- **Status:** PM approved record 4c9f32d before source implementation.
 - **Authority:** PRODUCT_SPEC §6.6 source-faithful independently versioned SCA observations and §6.8 permitted saved sample details; existing UI_STYLE_GUIDE note surfaces and neutral defect attribution. No technical contract changes.
 - **Objective:** Align Legacy shared Defect notes with CVA: optional saved text after the roast group, immediately before Final score, preserving original text bytes.
 - **Base/branch/worktree:** clean main/origin `27cc8c762a670f736f343fbdaba9d144dbef6699`; `codex/ui-card-consistency-005-defect-notes`; `output/worktrees/ui-card-consistency-005`.

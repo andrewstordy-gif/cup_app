@@ -43,7 +43,7 @@ function legacyCardPresentation(saved) {
     final: Boolean(result), hasSavedResponse: Boolean(response), resultLabel: result?.label || '', summaryLabel,
     extendedNote: result?.quality_scale_provenance?.note || '',
     aromaNotes: text(response?.aroma_qualities), generalNotes: text(response?.notes),
-    defectNotes: text(response?.defect_description), roastNotes: text(response?.roast_level_note),
+    defectNotes: typeof response?.defect_description === 'string' && response.defect_description.trim() ? response.defect_description : '', roastNotes: text(response?.roast_level_note),
     beanDefects: defectDescriptions(response?.bean_defect_type_masks, BEAN_TYPES),
     roastDefects: defectDescriptions(response?.roast_defect_type_masks, ROAST_TYPES),
     scoredDefect: severity ? `${severity} · ${knownCups ? `Cups ${affected.join(', ')}` : 'Cups not assessed'}` : '',
