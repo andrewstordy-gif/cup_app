@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CARD-CONSISTENCY-004 aligns Legacy card frame, common spacing, identity
+  text and expanded Final score hierarchy to CVA. Legacy's distinct fields,
+  canonical values and larger expand target remain. CVA empty-note/context
+  handling and remaining control differences are separately scoped follow-ups.
+
 - UI-DEFECT-PILLS-001 gives recorded bean and roast defects on both sample cards
   one shared compact grey pill treatment. Smaller neutral icons and labels
   preserve recorded names and existing cup text. Other card differences and

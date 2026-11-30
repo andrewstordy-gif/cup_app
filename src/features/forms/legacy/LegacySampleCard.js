@@ -13,8 +13,8 @@ import { KeywordPillRow } from '../../cupping/components/KeywordPillRow';
 import { findFlavourKeywordPills } from '../../cupping/data/flavourKeywords';
 import { legacyCardPresentation, legacyCardScoreLayout, recordLegacyScoreMeasurement, LEGACY_SCORE_PATTERN } from './legacyCardPresentation';
 
-function Section({ title, children, scale }) {
-  return <View style={[styles.section, { padding: spacing.md * scale }]}>
+function Section({ title, children, scale, gap = spacing.sm }) {
+  return <View style={[styles.section, { padding: 14 * scale, gap }]}>
     {title ? <Text style={styles.heading}>{title}</Text> : null}{children}
   </View>;
 }
@@ -91,7 +91,9 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
     typography.text_sample_score.lineHeight, typography.text_caption.fontSize);
 
   return <View style={[styles.card, inactive && styles.inactive, { marginTop: spacing.md * scale }]}>
-    <View style={[styles.top, { paddingHorizontal: spacing.md * scale, paddingTop: spacing.sm * scale }]}>
+    <View style={{ paddingHorizontal: 16 * scale, paddingTop: 18 * scale, paddingBottom: 10 * scale, gap: 12 * scale }}>
+    <View style={{ gap: 12 * scale }}>
+    <View style={styles.top}>
       <Pressable disabled={inactive || !onPress} onPress={inactive ? undefined : onPress}
         accessibilityRole="button" accessibilityState={{ disabled: inactive || !onPress }}
         accessibilityLabel={`${inactive ? 'Legacy sample' : 'Open Legacy sample'} ${number}, ${name}, ${state}`}
@@ -104,7 +106,7 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
     {!inactive ? <Pressable disabled={!onPress} onPress={onPress} accessibilityRole="button"
       accessibilityState={{ disabled: !onPress }}
       accessibilityLabel={`Open Legacy sample ${number}. ${[...presentation.quality, { label: 'Total score', value: presentation.total }].map(score => `${score.label}: ${score.value ?? 'not scored'}`).join(', ')}`}
-      style={{ paddingHorizontal: spacing.xs * scale }}>
+      style={{ gap: 12 * scale }}>
       <View key={measurementKey} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
         pointerEvents="none" style={styles.measurementProbe}>
         {scores.map(score => <React.Fragment key={score.key}>
@@ -133,20 +135,26 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           ))}
         </View>
       </ScrollView>
-      {presentation.summaryLabel ? <Text style={[styles.summaryLabel, { margin: spacing.xs * scale }]}>{presentation.summaryLabel}</Text> : null}
-    </Pressable> : <View style={{ paddingHorizontal: spacing.md * scale, paddingBottom: spacing.md * scale }}>
-      <Text style={styles.value}>{name}</Text><Text style={styles.state}>{getProcessLabel(sample.process) || 'Process not set'}</Text>
+      {presentation.summaryLabel ? <Text style={styles.summaryLabel}>{presentation.summaryLabel}</Text> : null}
+    </Pressable> : <View>
+      <Text style={styles.identityValue}>{name}</Text><Text style={styles.identityValue}>{getProcessLabel(sample.process) || 'Process not set'}</Text>
     </View>}
+    </View>
     {!inactive ? <Pressable onPress={() => setExpanded(value => !value)} accessibilityRole="button"
       accessibilityLabel={`${expanded ? 'Collapse' : 'Expand'} sample ${number}`} accessibilityState={{ expanded }} style={styles.expand}>
-      <AppIcon name={expanded ? 'chevron-up' : 'chevron-down'} role="icon_navigation" />
+      <AppIcon name={expanded ? 'chevron-up' : 'chevron-down'} role="icon_navigation" size={22} />
     </Pressable> : null}
+    </View>
     {!inactive && expanded ? <>
-      <Section scale={scale}>
-        <Text style={styles.heading}>Coffee name / Origin</Text><Text style={styles.value}>{name}</Text>
-        <Text style={styles.heading}>Process</Text><Text style={styles.value}>{getProcessLabel(sample.process) || 'Process not set'}</Text>
+      <Section scale={scale} gap={12 * scale}>
+        <View style={styles.identityField}>
+          <Text style={styles.heading}>Coffee name / Origin</Text><Text style={[styles.identityValue, { marginTop: 2 * scale }]}>{name}</Text>
+        </View>
+        <View style={styles.identityField}>
+          <Text style={styles.heading}>Process</Text><Text style={[styles.identityValue, { marginTop: 2 * scale }]}>{getProcessLabel(sample.process) || 'Process not set'}</Text>
+        </View>
       </Section>
-      {loading || current?.failed ? <View style={[styles.section, { padding: spacing.md * scale }]}>
+      {loading || current?.failed ? <View style={[styles.section, { padding: 14 * scale, gap: spacing.sm }]}>
         <Text style={styles.state} accessibilityLiveRegion="polite">{state}</Text>
         {current?.failed ? <Pressable onPress={() => setRetry(value => value + 1)} accessibilityRole="button" style={styles.retry}>
           <Text style={styles.value}>Retry</Text>
@@ -171,16 +179,16 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           <Text style={styles.state}>Recorded observation · no score deduction</Text>
         </> : null}
       </Section> : null}
-      {presentation.final ? <Section scale={scale}>
+      {presentation.final ? <Section scale={scale} gap={0}>
         <ScoreInformation paragraphs={[presentation.resultLabel, presentation.extendedNote]} {...scoreInformation} />
-        <Text style={styles.score}>{presentation.total}</Text>
+        <Text style={[styles.score, { marginTop: 2 * scale }]}>{presentation.total}</Text>
       </Section> : null}
     </> : null}
   </View>;
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderColor: colors.border, borderRadius: 18, backgroundColor: colors.surface, overflow: 'hidden' },
+  card: { borderWidth: 1, borderColor: colors.quietBorder, borderRadius: 14, backgroundColor: colors.surface, overflow: 'hidden' },
   inactive: { backgroundColor: colors.panel },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   openArea: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
@@ -188,7 +196,7 @@ const styles = StyleSheet.create({
   state: { ...typography.text_secondary_body, color: colors.inkSoft, flexShrink: 1 },
   summaryLabel: { ...typography.text_caption, color: colors.inkSoft, letterSpacing: 0, textTransform: 'none', textAlign: 'right' },
   value: { ...typography.text_body, color: colors.ink },
-  scoreRow: { flexDirection: 'row', paddingVertical: spacing.sm },
+  scoreRow: { flexDirection: 'row' },
   caption: { ...typography.text_caption, color: colors.inkSoft, letterSpacing: 0, textAlign: 'center' },
   scoreValue: { ...typography.text_sample_score, color: colors.ink, letterSpacing: 0, fontVariant: ['tabular-nums'] },
   rotatedValueFrame: { position: 'absolute', left: '50%', top: '50%', alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '90deg' }] },
@@ -198,11 +206,13 @@ const styles = StyleSheet.create({
   finalValue: { color: colors.surface },
   totalBox: { borderColor: colors.inkSoft, borderStyle: 'dashed' },
   expand: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  section: { borderTopWidth: 1, borderTopColor: colors.border, gap: spacing.sm },
-  heading: { ...typography.text_caption, color: colors.inkSoft },
+  section: { borderTopWidth: 1, borderTopColor: colors.quietBorder },
+  heading: { ...typography.text_caption, color: colors.inkSoft, letterSpacing: 0.3 },
+  identityField: { gap: spacing.xs },
+  identityValue: { ...typography.text_body, fontSize: 16, letterSpacing: 0 },
   notes: { ...typography.text_secondary_body, letterSpacing: 0, backgroundColor: colors.panel, padding: 12 },
   defectPills: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   checkRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   retry: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', paddingHorizontal: spacing.sm },
-  score: { ...typography.text_primary_metric, color: colors.ink },
+  score: { ...typography.text_secondary_metric, fontWeight: '800', color: colors.ink, letterSpacing: 0.2 },
 });

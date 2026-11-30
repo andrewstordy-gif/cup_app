@@ -82,7 +82,7 @@ const nativeWidthsFor = (cells, factor = 1) => Object.fromEntries(cells.flatMap(
   [`${cell.key}:caption`, { width: Math.ceil((cell.caption === 'TOTAL' ? 37 : 22) * factor), height: 16 * factor }],
 ]));
 for (const width of [320, 375, 390]) {
-  const scale = Math.max(width / 616, 0.58), available = width - 32 - 2 - 12 * scale;
+  const scale = Math.max(width / 616, 0.58), available = width - 32 - 2 - 32 * scale;
   for (const row of ownerRows) {
     const cells = scoreCells(row.values, row.total), nativeWidths = nativeWidthsFor(cells);
     const layout = legacyCardScoreLayout(available, 1, scale, nativeWidths, 13, cells);
@@ -177,7 +177,7 @@ const { typography } = load('src/theme/typography.js');
 assert.deepEqual([typography.text_sample_score.fontSize, typography.text_sample_score.fontWeight, typography.text_sample_score.lineHeight], [13, '700', 16]);
 assert.equal(typography.text_sample_score.backgroundColor, 'transparent');
 assert.equal(typography.text_caption.fontSize, 12, 'caption token stays unchanged');
-assert.equal(typography.text_primary_metric.fontSize, 44, 'expanded final-score metric stays unchanged');
+assert.equal(typography.text_primary_metric.fontSize, 44, 'global primary metric stays unchanged despite the scoped Legacy final-score style');
 function expandFunctions(node) {
   if (Array.isArray(node)) return node.map(expandFunctions);
   if (!node || typeof node !== 'object') return node;
@@ -279,7 +279,7 @@ async function main() {
   assert.equal(reads, 1, 'expanding does not reread or write'); assert.equal(opens, 2);
   const rendered = strings(tree);
   for (const label of ['Coffee name / Origin', 'Process', 'Fragrance / Aroma', 'General notes', 'Defect notes', 'Cup assessment', 'Roast notes', 'Final score']) assert(rendered.includes(label), label);
-  assert.equal(findAll(tree, node => node.type === 'Text' && flatStyle(node.props.style).fontSize === 44 && node.props.children[0] === '86.00').length, 1, 'expanded final result remains 44pt, not the compact numeric token');
+  assert.equal(findAll(tree, node => node.type === 'Text' && flatStyle(node.props.style).fontSize === 30 && node.props.children[0] === '86.00').length, 1, 'expanded final result uses scoped CVA30pt style, not the compact numeric token');
   assert(rendered.indexOf('Roast notes') < rendered.indexOf('Final score'));
   assert(!rendered.includes(saved().result.label), 'closed score information keeps long provenance off the card');
   findButton('About this score').props.onPress(); render();
@@ -363,7 +363,7 @@ async function main() {
     render(); runEffects(); await flush(); drainStateQueue(); render();
     measureCurrent();
     const scroll = findAll(tree, node => node.type === 'ScrollView')[0];
-    scroll.props.onLayout({ nativeEvent: { layout: { width: 279.04 } } }); render();
+    scroll.props.onLayout({ nativeEvent: { layout: { width: 267.44 } } }); render();
     assert.equal(findAll(tree, node => node.type === 'ScrollView')[0].props.showsHorizontalScrollIndicator, false, 'actual component owner row fits 320pt once released-event native metrics settle');
     assert(strings(tree).includes(`Total score: ${row.total}`));
   }
