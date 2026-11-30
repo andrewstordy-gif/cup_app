@@ -17,11 +17,11 @@ function supportedNotes(pin, f, sessionId) {
 function cvaDrawerNoteGroups(groups, fields) {
   const input = Array.isArray(groups) ? groups : [];
   const keys = fields.find(field => field.id === 'affective_notes')?.keys || [];
-  const skeleton = Object.entries(NOTES).filter(([key]) => keys.includes(key))
+  const skeleton = Object.entries(NOTES).filter(([key]) => key === 'fragrance_aroma' && keys.includes(key))
     .map(([key, label]) => ({ key, label: `${label} notes`, notes: '' }));
   if (fields.some(field => field.id === 'general_affective_notes')) skeleton.push({ key: 'general_affective_notes', label: 'General tasting notes', notes: '' });
-  // Keep every additional existing populated group under its actual saved label.
-  return [...skeleton.map(group => input.find(saved => saved.key === group.key) || group),
-    ...input.filter(group => !skeleton.some(known => known.key === group.key) && fields.some(field => field.id === group.key && field.type === 'optional_text') && noteText(group.notes))];
+  // Mirror normal visible capture inputs only. Optional category notes stay
+  // stored under their original source; they do not add drawer sections.
+  return skeleton.map(group => input.find(saved => saved.key === group.key) || group);
 }
 module.exports = { EMPTY_NOTE, noteText, notePinKey, supportedNotes, cvaDrawerNoteGroups };

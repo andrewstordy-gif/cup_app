@@ -279,9 +279,9 @@ async function main() {
   findButton('Expand sample A1').props.onPress(); render(); runEffects();
   assert.equal(reads, 1, 'expanding does not reread or write'); assert.equal(opens, 2);
   const rendered = strings(tree);
-  for (const label of ['Coffee name / Origin', 'Process', 'Fragrance / Aroma', 'General notes', 'Defect notes', 'Cup assessment', 'Roast notes', 'Final score']) assert(rendered.includes(label), label);
+  for (const label of ['Coffee name / Origin', 'Process', 'Fragrance / Aroma', 'General notes', 'Defect notes', 'Cup assessment', 'Final score']) assert(rendered.includes(label), label);
   assert.equal(findAll(tree, node => node.type === 'Text' && flatStyle(node.props.style).fontSize === 30 && node.props.children[0] === '86.00').length, 1, 'expanded final result uses scoped CVA30pt style, not the compact numeric token');
-  assert(rendered.indexOf('Roast notes') < rendered.indexOf('Final score'));
+  assert(!rendered.includes('Roast notes')); assert(!rendered.includes('Even roast'), 'stored field without a visible input adds no summary box');
   assert(!rendered.includes(saved().result.label), 'closed score information keeps long provenance off the card');
   findButton('About this score').props.onPress(); render();
   assert(strings(tree).includes(saved().result.label), 'full canonical label remains reachable on demand');
@@ -399,16 +399,17 @@ async function main() {
   const sections = () => findAll(tree, node => node.type === 'View' && flatStyle(node.props?.style).borderTopWidth === 1);
   const textValues = node => findAll(node, child => child.type === 'Text').map(child => child.props.children[0]);
   const sectionNames = sections().map(section => textValues(section)[0]);
-  assert.deepEqual(sectionNames, ['Coffee name / Origin', 'Fragrance / Aroma', 'General notes', 'Bean defects', 'Cup assessment', 'Roast notes', 'Defect notes', 'Final score']);
+  assert.deepEqual(sectionNames, ['Coffee name / Origin', 'Fragrance / Aroma', 'General notes', 'Bean defects', 'Cup assessment', 'Roast defects', 'Defect notes', 'Final score']);
   const byTitle = title => sections().find(section => textValues(section)[0] === title);
   assert(textValues(byTitle('Coffee name / Origin')).includes('Process'));
   const pillColours = title => findAll(byTitle(title), node => node.type === 'View')
     .map(node => flatStyle(node.props?.style).backgroundColor).filter(colour => /^#[0-9a-f]{6}$/i.test(colour));
   assert.deepEqual(pillColours('Fragrance / Aroma'), ['#E61E8A', '#66BB6A'], 'aroma-only dictionary matches preserve recorded colours and deduplicate repeats');
   assert.deepEqual(pillColours('General notes'), ['#66BB6A', '#E63946'], 'general-note pills stay with their source; apple may occur independently in both notes');
+  assert(!strings(tree).includes(rich.response.roast_level_note), 'filled hidden roast source remains stored but not displayed');
   assert(textValues(byTitle('General notes')).includes(rich.response.notes), 'unknown descriptors remain fully in original text');
   assert(!strings(byTitle('General notes')).includes('floral'), 'aroma descriptors do not migrate to general notes');
-  for (const [title, icon, label] of [['Bean defects', 'defect-phenolic', 'Phenolic · Cups 1, 2'], ['Bean defects', 'defect-other-bean', 'Other · Cup 2'], ['Roast notes', 'defect-baked', 'Baked · Cup 1']]) {
+  for (const [title, icon, label] of [['Bean defects', 'defect-phenolic', 'Phenolic · Cups 1, 2'], ['Bean defects', 'defect-other-bean', 'Other · Cup 2'], ['Roast defects', 'defect-baked', 'Baked · Cup 1']]) {
     assert(textValues(byTitle(title)).includes(label));
     const sharedPill = findAll(byTitle(title), node => node.type === 'View' && node.props.accessibilityLabel === label)[0];
     assert(sharedPill?.props.accessible); assert.equal(sharedPill.props.accessibilityRole, undefined, 'real shared pill preserves exact cup label as a display-only group');
@@ -419,7 +420,7 @@ async function main() {
   assert.equal(textValues(tree).filter(value => value === 'Defect deduction').length, 1, 'canonical deduction is not duplicated under Bean defects');
   assert(textValues(byTitle('Defect notes')).includes(rich.response.defect_description));
   assert(!strings(byTitle('Bean defects')).includes(rich.response.defect_description), 'shared defect description is never bean-attributed');
-  assert(textValues(byTitle('Roast notes')).includes('Recorded observation · no score deduction'));
+  assert(textValues(byTitle('Roast defects')).includes('Recorded observation · no score deduction'));
   const canonicalView = legacyCardPresentation(rich);
   for (const check of canonicalView.checks) assert(textValues(byTitle('Cup assessment')).includes(check.value));
   assert(textValues(byTitle('Final score')).includes(rich.result.display_score));
@@ -453,37 +454,37 @@ async function main() {
   render(); runEffects(); await flush(); render();
   lateRich.resolve(rich); await flush(); render();
   assert(strings(tree).includes('Plain draft note')); assert(!strings(tree).includes('Floral floral')); assert(!strings(tree).includes('Final score'));
-  assert(textValues(byTitle('Roast notes')).includes('No notes saved yet.'), 'supported empty roast source remains visible');
+  assert(!strings(tree).includes('Roast notes'), 'unused source never adds a note surface');
   props = { ...props, inactive: true }; render(); runEffects(); assert(!strings(tree).includes('Plain draft note'));
   // Stage1: persistent core notes with truthful current-read placeholders.
   props = { ...props, inactive: false };
-  const noteTitles = ['Fragrance / Aroma', 'General notes', 'Roast notes', 'Defect notes'];
+  const noteTitles = ['Fragrance / Aroma', 'General notes', 'Defect notes'];
   const noteTexts = () => noteTitles.map(title => textValues(byTitle(title)).slice(1));
   for (const response of [null, {}, { aroma_qualities: '', notes: '' }, { aroma_qualities: '  \n ', notes: '\t ' }]) {
     let emptyReads = 0;
     const snapshot = { response, complete: false, recoveryDraft: { notes: 'UNSAVED_APPLE', aroma_qualities: 'UNSAVED_FLORAL' } };
     const beforeBytes = JSON.stringify(snapshot);
     props = { ...props, readSavedAssessment: () => { emptyReads++; return Promise.resolve(snapshot); } };
-    render(); assert.deepEqual(noteTexts(), Array(4).fill(['Loading saved notes…']), 'both note sections persist while current read is in flight');
+    render(); assert.deepEqual(noteTexts(), Array(3).fill(['Loading saved notes…']), 'both note sections persist while current read is in flight');
     assert(!strings(tree).includes('No notes saved yet.'));
     runEffects(); await flush(); render();
-    assert.deepEqual(noteTexts(), Array(4).fill(['No notes saved yet.']), 'only a successful current read establishes empty supported fields');
+    assert.deepEqual(noteTexts(), Array(3).fill(['No notes saved yet.']), 'only a successful current read establishes empty supported fields');
     for (const title of noteTitles) assert.equal(findAll(byTitle(title), node => node.type === 'View' && /^#[0-9a-f]{6}$/i.test(flatStyle(node.props?.style).backgroundColor)).length, 0, 'empty placeholders generate no coloured descriptor pills');
     assert(!strings(tree).includes('UNSAVED_')); assert.equal(JSON.stringify(snapshot), beforeBytes); assert.equal(emptyReads, 1);
   }
   const pendingEmpty = deferred(); let attempts = 0;
   props = { ...props, readSavedAssessment: () => ++attempts === 1 ? pendingEmpty.promise : Promise.resolve({ response: { aroma_qualities: 'Floral retry note', notes: 'Apple retry note' }, complete: false }) };
   render(); runEffects(); await flush(); render();
-  assert.deepEqual(noteTexts(), Array(4).fill(['Loading saved notes…']));
+  assert.deepEqual(noteTexts(), Array(3).fill(['Loading saved notes…']));
   pendingEmpty.reject(Error('PRIVATE_READ_ERROR')); await flush(); render();
-  assert.deepEqual(noteTexts(), Array(4).fill(['Saved notes unavailable.']), 'failed read is not presented as empty');
+  assert.deepEqual(noteTexts(), Array(3).fill(['Saved notes unavailable.']), 'failed read is not presented as empty');
   assert(strings(tree).includes('Saved assessment unavailable.')); assert(!strings(tree).includes('PRIVATE_READ_ERROR')); assert(!strings(tree).includes('No notes saved yet.'));
   findAll(tree, node => node.type === 'Pressable' && strings(node).includes('Retry'))[0].props.onPress(); render();
-  assert.deepEqual(noteTexts(), Array(4).fill(['Loading saved notes…']), 'retry hides failed or stale notes immediately');
+  assert.deepEqual(noteTexts(), Array(3).fill(['Loading saved notes…']), 'retry hides failed or stale notes immediately');
   runEffects(); await flush(); render();
   assert(noteTexts()[0].includes('Floral retry note')); assert(noteTexts()[1].includes('Apple retry note')); assert.equal(attempts, 2);
   props = { ...props, sessionId: null }; render(); runEffects();
-  assert.deepEqual(noteTexts(), Array(4).fill(['Saved notes unavailable.']), 'no current read context cannot certify an empty saved field');
+  assert.deepEqual(noteTexts(), Array(3).fill(['Saved notes unavailable.']), 'no current read context cannot certify an empty saved field');
   assert.equal(attempts, 2, 'unavailable context adds no read');
   findButton('Collapse sample A1').props.onPress(); render();
   assert.equal(sections().length, 0, 'collapsed cards retain note suppression');
@@ -507,12 +508,11 @@ async function main() {
     assert(byTitle('Defect notes')); if (!present) assert(textValues(byTitle('Defect notes')).includes('No notes saved yet.'));
     if (present) {
       assert(textValues(byTitle('Defect notes')).includes(description), 'original multiline whitespace bytes preserved');
-      assert(!strings(byTitle('Roast notes')).includes(description), 'shared description is not roast-attributed');
-      assert(textValues(byTitle('Roast notes')).includes('Dedicated roast source'));
+      assert(!strings(tree).includes('Dedicated roast source'), 'unused saved roast field stays out of summary');
+      assert(!byTitle('Roast notes'), 'shared description never becomes roast notes');
       assert.equal(findAll(byTitle('Defect notes'), node => node.type === 'AppIcon').length, 0);
       const names = sections().map(section => textValues(section)[0]);
-      assert(names.indexOf('Cup assessment') < names.indexOf('Roast notes'));
-      assert.deepEqual(names.slice(-3), ['Roast notes', 'Defect notes', 'Final score']);
+      assert.deepEqual(names.slice(-3), ['Cup assessment', 'Defect notes', 'Final score']);
       props = { ...props, readSavedAssessment: () => Promise.reject(Error('PRIVATE_DESCRIPTION_ERROR')) };
       render(); assert(!strings(tree).includes(description)); runEffects(); await flush(); render();
       assert(!strings(tree).includes(description)); assert(!strings(tree).includes('PRIVATE_DESCRIPTION_ERROR'));
@@ -522,7 +522,7 @@ async function main() {
     assert.equal(JSON.stringify(snapshot), beforeBytes, 'all source values stay immutable');
   }
 
-  // All supported note sources retain exact bytes. Pin transitions cannot
+  // Normally visible note sources retain exact bytes. Pin transitions cannot
   // resurrect an earlier snapshot before the new request settles (A-B-A).
   hooks = []; cursor = 0; effects = []; stateQueue = [];
   const currentPin = { f: 2, ...resolveForm(PROFILE, 2).identity };
@@ -533,8 +533,9 @@ async function main() {
   const pinReader = () => { pinReads++; return pinReply; };
   props = { ...props, inactive: false, defaultExpanded: true, sessionId: 'pin-session', formPin: currentPin, readSavedAssessment: pinReader };
   render(); runEffects(); await flush(); render();
-  for (const [title, key] of [['Fragrance / Aroma', 'aroma_qualities'], ['General notes', 'notes'], ['Roast notes', 'roast_level_note'], ['Defect notes', 'defect_description']])
+  for (const [title, key] of [['Fragrance / Aroma', 'aroma_qualities'], ['General notes', 'notes'], ['Defect notes', 'defect_description']])
     assert(textValues(byTitle(title)).includes(completeNotes.response[key]));
+  assert(!strings(tree).includes('Roast original')); assert(!byTitle('Roast notes'));
   props = { ...props, formPin: { ...currentPin } }; render(); runEffects(); await flush(); render(); assert.equal(pinReads, 1, 'equal scalar pin does not reread');
   const pendingPin = deferred(); pinReply = pendingPin.promise;
   props = { ...props, formPin: { ...currentPin, form_hash: 'unsupported' } }; render(); runEffects(); await flush();

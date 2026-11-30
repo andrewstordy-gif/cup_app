@@ -182,8 +182,7 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           <Text style={styles.state}>{check.label}</Text><Text style={styles.value}>{check.value ?? '—'}</Text>
         </View>)}
       </Section> : null}
-      {supportsNote('roast_level_note') || presentation.roastDefects.length ? <Section scale={scale}>
-        {supportsNote('roast_level_note') ? <><Text style={styles.heading}>Roast notes</Text><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.roastNotes || notesPlaceholder}</Text></> : null}
+      {presentation.roastDefects.length ? <Section scale={scale}>
         {presentation.roastDefects.length ? <><Text style={styles.heading}>Roast defects</Text>
           <DefectPills defects={presentation.roastDefects} scale={scale} />
           <Text style={styles.state}>Recorded observation · no score deduction</Text>

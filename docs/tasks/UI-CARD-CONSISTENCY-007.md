@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-007 — Mirror normally visible tasting notes
 
-- **Status:** Proposed; canonical record before source, awaiting PM approval.
+- **Status:** PM approved record 57777e2 before implementation.
 - **Authority:** Owner corrects UI006: only notes fields visible on the normal form appear in the drawer, still visible when empty. PRODUCT_SPEC §6.6 independently versioned/source-faithful forms and §6.8 current permitted saved details. Update standing AGENTS/UI guide rule accordingly; UI006 remains historical evidence.
 - **Base/branch/worktree:** clean main/origin `4e014aa1c90040d812d624630bd520545d3a78ff`; `codex/ui-card-consistency-007-visible-notes`; `output/worktrees/ui-card-consistency-007`.
 - **Objective:** Three primary note sources per current form, matching normally visible capture inputs and intersecting trusted pin support, without optional hidden-field summary boxes.
