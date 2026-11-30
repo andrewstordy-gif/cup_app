@@ -174,6 +174,10 @@ Rules:
 - Use `IconButton` for tappable icon-only controls.
 - Use the named `MenuButton`, `BackButton`, and `CloseButton` wrappers where they apply.
 - Use `AppIcon` for non-interactive visual indicators.
+- Overdeveloped uses the shared `defect-overdeveloped` semantic name, rendered
+  as the bundled neutral `flame-outline` glyph in both forms. Summary pills use
+  `icon_compact` (18) and retain the full defect label; this does not change
+  observation/scoring meaning or other defect glyphs.
 - Icon components are exempt from the yellow typography audit because they are not text content.
 - If a vector icon library is adopted later, replace glyph rendering inside `AppIcon` rather than rewriting screens.
 

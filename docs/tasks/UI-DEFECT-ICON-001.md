@@ -28,4 +28,25 @@
 
 ## Implementation / review / Definition of Done / release
 
-Pending. Record exact source/diffs/probes/bundle and all operating-model DoD PASS/N/A rationales, glyph/semantic reuse evidence, independent findings and disposition, changelog note, prospective/PR/main/postmerge references and owner handoff. No source work before this record's approval commit.
+Implementation ready for exact-source validation; independent review/integration pending.
+
+### Author handoff
+
+- Task23a811d preceded source. Only the explicit AppIcon Overdeveloped route, two-line CVA selected-roast-pill icon wiring, narrowly meaningful CVA selected/unselected/inactive regression, bounded guide and this task changed. No Legacy/picker/shared dictionary changes.
+- AppIcon defect-overdeveloped now renders existing bundled Ionicons flame-outline with unchanged caller size/colour/style overrides and accessible=false decoration. All other icon routes, including existing info and defect glyphs, unchanged. Legacy summary and shared form selectors already use this exact semantic name and naturally receive the same route.
+- CVA summary adds the same semantic icon only inside its existing selected Overdeveloped roast pill, using icon_compact18, neutral inkSoft and spacing.xs×scale right gap. Existing full uppercase label, pill styling, source/selection/visibility and other defects unchanged. No large new badge, stored field, scoring calculation, reads or data effects.
+- Baseline direct picker probe on task23a811d before runtime edits: `node scripts/defect-dialog-reachability-check.js` PASS. No inherited failure found or unrelated fixture repair performed.
+- Changelog-worthy: Overdeveloped uses a neutral outline flame consistently in both forms' existing shared controls and summaries, retaining full labels and observation meaning.
+
+### Validation / limitations
+
+Exact source/three probes/explicit candidate JS bundle evidence follows after stable commit. Independent actual bundled-glyph/control/summary narrow/enlarged review pending. No phone/VoiceOver/NFC/pilot acceptance claimed; no Metro/native/device/data operation. Owner checks both forms after PM-controlled release.
+
+### Author Definition of Done
+
+- Task acceptance/meaningful selected-state regression/existing relevant checks/bundle: pending exact-source evidence below.
+- No unrelated refactoring/product changes: PASS; semantic icon route and selected CVA wiring only. Guide updated; data/scoring/protocol contracts N/A, unchanged.
+- UI/accessibility: existing compact neutral icon token and full labels, decorative icon; independent actual-source glyph/layout review pending. Native phone/VoiceOver N/A at author software gate, explicitly unverified.
+- Security/privacy/reliability/data-loss changes N/A, no read/access/selection/storage/scoring operations. Existing relevant card/control regressions still required; broad SQLite/NFC tests N/A by proportionate task gates.
+- Independent findings, prospective current-main and exactpostmerge gates pending reviewer/Release Manager, not waived.
+- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Future styling stages await owner feedback.

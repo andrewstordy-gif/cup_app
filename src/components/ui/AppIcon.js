@@ -15,6 +15,11 @@ export function AppIcon({
   const iconSize = size || token.size;
   const iconColor = color || token.color;
 
+  if (name === "defect-overdeveloped") {
+    return <Ionicons accessible={false} name="flame-outline"
+      size={iconSize} color={iconColor} style={style} />;
+  }
+
   if (name === "info-circle") {
     return <Ionicons accessible={false} name="information-circle-outline"
       size={iconSize} color={iconColor} style={style} />;
