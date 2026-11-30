@@ -418,10 +418,12 @@ Sleeping-cup dialog:
 ### Sessions list — Quiet rows
 
 Use quiet horizontal divider rows rather than outlined floating cards. Actual
-session names wrap using text_body18; form/type, existing secondary code and
+session names wrap using text_body18; form/type and
 date use text_secondary_body15, with the existing caption12 status badge.
 Keep public title/form/type/date/state legible and never substitute coffee
-identity or treat generated Session N code as a user note. Form labels come
+identity. Do not add generated Session N ordinals; an actual session named
+Session 1 remains an ordinary public title. Stored public session references
+elsewhere are unchanged. Form labels come
 only from validated loaded session pins; unsupported pins get no guessed form.
 Open content and delete are sibling controls with at least44-point targets;
 use neutral pressed opacity, flexible row content and a wrapping date/state

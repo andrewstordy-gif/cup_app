@@ -31,11 +31,10 @@ function CuppingSessionCard({ item, scale, onPress, onDelete }) {
         onPress={() => onPress(item)}
         style={({ pressed }) => [styles.sessionOpen, { paddingVertical: 18 * scale, gap: spacing.xs * scale }, pressed && styles.sessionCardPressed]}
         accessibilityRole="button"
-        accessibilityLabel={[`Open session ${item.title}${item.code ? `, ${item.code}` : ""}`, item.formLabel, item.category, item.date, item.statusLabel, item.uploadStatusLabel].filter(Boolean).join(", ")}
+        accessibilityLabel={[`Open session ${item.title}`, item.formLabel, item.category, item.date, item.statusLabel, item.uploadStatusLabel].filter(Boolean).join(", ")}
       >
         <Text style={styles.sessionTitle}>{item.title}</Text>
         <Text style={styles.sessionCategory}>{[item.formLabel, item.category].filter(Boolean).join(" · ")}</Text>
-        {item.code ? <Text style={styles.sessionDate}>{item.code}</Text> : null}
         <View style={[styles.cardFooter, { gap: spacing.sm * scale }]}>
           <Text style={styles.sessionDate}>{item.date}</Text>
           <SessionStatusBadge status={item.statusLabel} />
@@ -48,7 +47,7 @@ function CuppingSessionCard({ item, scale, onPress, onDelete }) {
             event?.stopPropagation?.();
             onDelete(item);
           }}
-          accessibilityLabel={`Delete session ${item.title}${item.code ? `, ${item.code}` : ""}`}
+          accessibilityLabel={`Delete session ${item.title}`}
         />
       </View>
     </View>
@@ -88,7 +87,7 @@ export function CuppingSessionScreen({
       try {
         const rows = await listSessions();
         const sessionRows = await Promise.all(
-          rows.map(async (row, index) => {
+          rows.map(async (row) => {
             const [presentation, sampleStatusById] = await Promise.all([
               getLocalTastingPresentation(row.id, { purpose: 'tasting' }),
               getSessionSampleFinalStatus(row.id),
@@ -110,7 +109,6 @@ export function CuppingSessionScreen({
               id: row.id,
               canManageSetup: access.canManageSetup,
               title: visibleIdentity.sessionName || row.sessionDisplayId || "Untitled Session",
-              code: visibleIdentity.identityHidden ? `Session ${index + 1}` : "",
               category: visibleIdentity.sessionType,
               formLabel: isPinnedForm(loadedSession, 1) ? "SCA CVA" : isPinnedForm(loadedSession, 2) ? "SCA Legacy" : "",
               status: row.status || "new",
@@ -147,7 +145,6 @@ export function CuppingSessionScreen({
     return sessions.filter((session) =>
       [
         session.title,
-        session.code,
         session.category,
         session.formLabel,
         session.statusLabel,
@@ -270,7 +267,7 @@ export function CuppingSessionScreen({
         title="Delete Session?"
         message={
           deleteCandidate
-            ? `Delete "${deleteCandidate.title}${deleteCandidate.code ? ` (${deleteCandidate.code})` : ""}"? This permanently deletes this local session, its samples, saved scores and notes from this device. Physical cups, other copies and any results already uploaded remain unchanged.`
+            ? `Delete "${deleteCandidate.title}"? This permanently deletes this local session, its samples, saved scores and notes from this device. Physical cups, other copies and any results already uploaded remain unchanged.`
             : ""
         }
         okLabel="Cancel"
