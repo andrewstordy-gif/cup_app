@@ -28,6 +28,12 @@ Use CVA styling, not the previous audit's Legacy recommendation. After this note
 - Verified clean task yield/durable independent PASS **d6910d24642b7e1f90fae350f1136b352f60fde5** for exactsource **a89320d691a3ca60e967fa48832f9f0b8287f2c4**, authordocs30af74e. Conditional PM go fulfilled; only scoped changelog/task edits by Release Manager. Fresh main **044a067548606bf6d8e301da888696206b36723f** unchanged; no source/probe/guide change.
 - Proportionate prospective/postmerge gates: two existing card probes and explicit-source JSbundle. No broader DB/NFC/native/data/device/Metro actions; actual Stage2 appearance remains required before later stages. Flame icon request excluded and held for separate task after checkpoint.
 
+### Prospective validation / software approval
+
+- Before main changed, isolated prospective **75ce258a10f4d44507f049fc72fcfbc1d35c4419** validated against main **044a067548606bf6d8e301da888696206b36723f**, an ancestor; candidate/prospective tree both **80ba47057ffda9797c2458ebdffc20202f490445**, no conflict/material source change.
+- Verified Node22 existing Legacy+CVA probes **both PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **cc6f6676a5c922a647518ea2575eaa7c421a70fa4668648c5f5bb5d5c849dc96**, matches independent source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under prospective output/ui-card-consistency-003-release.
+- Software approval/DoD **PASS** scoped source acceptance/existing regressions/JSbundle, independent actual-source browser UX/accessibility review with native limits, bounded guide, no unrelated changes, clean history/handoffs/changelog and resolved independent findings. New style-only tests **N/A** (reversible styling covered by existing probes+visual check); contract/security/data/read/NFC/native/broaderSQLite changes/gates **N/A** because none changed. Actual phone appearance/VoiceOver unverified; Stage2 owner checkpoint remains prerequisite for later work, no pilot claim. Final task-only approval evidence must leave source/guide/changelog unchanged; exact protected head/base/postchecks mandatory.
+
 Implementation complete at source a89320d691a3ca60e967fa48832f9f0b8287f2c4; independent review/integration pending.
 
 ### Author handoff
