@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-007 — Mirror normally visible tasting notes
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner UI checkpoint pending. PM approved record57777e2 before implementation.
+- **Status:** Protected PR44 merged; exactpostmerge software PASS,30 November2026. Owner UI checkpoint pending. PM approved record57777e2 before implementation.
 - **Authority:** Owner corrects UI006: only notes fields visible on the normal form appear in the drawer, still visible when empty. PRODUCT_SPEC §6.6 independently versioned/source-faithful forms and §6.8 current permitted saved details. Update standing AGENTS/UI guide rule accordingly; UI006 remains historical evidence.
 - **Base/branch/worktree:** clean main/origin `4e014aa1c90040d812d624630bd520545d3a78ff`; `codex/ui-card-consistency-007-visible-notes`; `output/worktrees/ui-card-consistency-007`.
 - **Objective:** Three primary note sources per current form, matching normally visible capture inputs and intersecting trusted pin support, without optional hidden-field summary boxes.
@@ -19,6 +19,13 @@
 7. Different-instance independent QA/UX/privacy and proportionate narrow/enlarged actual-source UI review before prospective current-main validation/protected head-matched PR and exact postmerge checks. PM alone normalmain/Metro/owner handoff. No author physical/native/NFC/pilot claims.
 
 ## Handoff / evidence / review
+
+### Protected integration / exactpostmerge evidence
+
+- [PR44](https://github.com/andrewstordy-gif/cup_app/pull/44) merged exact final head **6272ee934ecf7acfbb7a6abc8d5fe6e38e7fe329** into unchanged live main **4e014aa1c90040d812d624630bd520545d3a78ff**. Final task-only delta from tested4bdbe69 preserved source/tests/guide/AGENTS/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independent93714017/executed assigned gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **aa7b052b9906f83592d9a9cf14c89ae23ed16c95**, parents4e014aa/6272ee9, tree **1dd55db4879e14ff83c9bc0d0bfeb8d9cf25a789**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: CVA+Legacy probes and unchanged UI-only parity **all PASS**, explicit candidate-relative iOSJSbundle **PASS**, SHA256 **a775d57d41c6129c93c921eb2435dc49ca16b00c15c5ea7ecf281ed6f2610389**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-card-consistency-007-prospective/output/ui-card-consistency-007-release/postmerge-* and postmerge.jsbundle; no broadSQLitematrix.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro90548 refreshed; no device/server/native/install/data operation by Release Manager. Owner visible-notes appearance/VoiceOver/NFC/fullV1 unverified. Hidden stored values/retained pills preserved; no globalprojection/input/read change. Corrected AGENTS/UIguide standing rule integrated; UI006 remains history. Taskbranch preserves postmerge evidence; main holds premerge approval snapshot.
 
 ### Release preparation
 
