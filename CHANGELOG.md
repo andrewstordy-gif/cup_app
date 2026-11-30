@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-LEGACY-010 initially expands Legacy sample details when opening a completed
+  session, matching CVA. Manual collapse/expand remains in control afterwards;
+  inactive cards, data reads and completion permissions are unchanged.
+
 - UI-SESSION-COPY-001 removes passive routine read-only footer paragraphs and
   the successful-load message from shared Session Details. Ownership checking,
   failure guidance, action errors and operation confirmations remain; access

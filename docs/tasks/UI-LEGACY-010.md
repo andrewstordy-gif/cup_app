@@ -19,6 +19,11 @@
 
 ## Handoff / evidence / review / DoD
 
+### Release preparation
+
+- Clean yield/durable independent PASS **bc014dffe0ffb929f3580dfa503db5c952160935** verified for final source/tests **7264cb7969f3aebc4de29ef27e595256992d2dc8**, runtime595e714/authordocs70b4d21. PM release go confirmed. Fresh main **5bdf765c05e5883c534eec915720dd67ba6e782f** unchanged. Scoped changelog/task release edits only; reviewed source/tests unchanged.
+- Required prospective/exactpost: Legacy+CVA+local-tasting-ui probes, **UI-only** parity extraction (no SQLite matrix), explicit candidate iOSJSbundle. No broader tests/native/data/device/server actions. PM owns normalmain/Metro delivery and owner completed-session appearance check.
+
 Record89a6493 approved before source. Implementation is exactly the optional Legacy default prop/state initializer and parent flag, plus declared existing tests. Actual mount/default/manual toggle/rerender/inactive tests preserve no-new-read behavior; local UI probe evaluates both real JSX flag bindings. Exact source/tests/bundle and independent/release evidence follow stable source. Changelog intent: completed Legacy sessions initially show expanded sample details like CVA, while respecting manual toggles and inactive suppression.
 
 Author handoff: exactly three runtime edits (optional Legacy prop, initializer, existing parent flag) implement the approved mount-only behavior. No effects/keys/status/permissions/read/callback/content/style changes. Existing Legacy tests cover omitted/false/true mount defaults, both default-flag transitions after manual choice, saved-status rerenders and inactive=true with zero reads/details; local UI test evaluates actual Legacy and CVA JSX bindings. Exact stable-source validation/bundle follows; independent review/release remain pending.
