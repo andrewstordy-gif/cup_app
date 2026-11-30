@@ -1,0 +1,43 @@
+# UI-CARD-CONSISTENCY-001 — Cross-form card styling and empty-state audit
+
+- **Status:** Read-only audit completed30 November2026; no runtime implementation begun. Andrew reports the first Legacy card lacks flavour notes, recognises the box may be empty, requests consistent boxes and a styling-difference report across Legacy/CVA. Direction: supported note boxes should remain visible when empty. Implement through a separate bounded task after audit/scope coordination.
+- **PM/reviewer:** /root source audit; different instance legacy_card_review independent audit. Neither changed production files or ran app tests for this inspection.
+- **Baseline:** clean normalmain dea72c9a12226575f878d7b81f122fcd0411e36e, source read directly. UI-LEGACY-009 drawer remains Legacy-only; CVA whole-drawer alignment/detail-refresh stage is still pending. Shared score info and canonical CVA pill gap already integrated.
+- **Authority:** PRODUCT_SPEC §6.6 independent form/source meaning and §6.8 identity/inactive/revision rules; UI_STYLE_GUIDE. Legacy response.notes is potentially mixed General notes; do not rename it Flavour-only based on input placeholder or mockup fiction. No new fields/score interpretation authorised by this audit.
+- **Owner screenshot:** `/Users/andrewstordy/Downloads/Screenshot 2026-11-30 at 11.57.41 2.png` shows Legacy Fragrance/Aroma with saved note and apple/vanilla pills, followed by Cup assessment; General notes absent. Heading-right circled i is visible as intended, but no dialog interaction acceptance inferred. Screenshot is local, not committed/hosted. Current code omits empty sections; actual phone database was not inspected to infer note contents.
+
+## Source styling differences
+
+| Aspect | Legacy | CVA |
+| --- | --- | --- |
+| Card radius / border |18 / border#dddddd|14 / quietBorder#d7dadd|
+| Section padding |16×scale|14×scale|
+| Section caption |12/600, letterspacing1.2|12/600, letterspacing0.3|
+| Coffee/process values |18/600|16/600|
+| Note text |18/600|15/600|
+| Note surface |input#f4f5f6, padding10, radius8|panel#eef0f2, padding12, radius10×scale|
+| Note-to-pill gap |10×scale|canonical10×scale; historical8×scale|
+| Expanded final score |44/800|30/800|
+| Defect pills |15/600, mixedcase, icons/exactcupnumbers|11/600, uppercase, noicons/cupnumbers|
+| Note section divisions |Separate sections/dividers per source|Groups share one containing section|
+| Empty notes |Optional aroma/general/roast sections omitted|Canonical cvaNoteGroups filters empty; historical two boxes show No notes saved yet.|
+| Expand affordance |24glyph, explicit44 minimum|22glyph, hitSlop8, noexplicit44 minimum|
+
+Already shared: rotated numeric typography, two-decimal display, coloured KeywordPillRow, trailing physical-count subtitle, and shared heading-right circled information control. Some header padding/edit-control/state differences remain; preserve permissions and source-specific states while aligning visual treatment.
+
+## Necessary form/source differences
+
+- Legacy seven quality attributes vs CVA eight; do not add/drop/recompute qualities for visual symmetry.
+- Legacy Cup assessment values have their independent canonical components; CVA has its own deductions, not that same component table.
+- Legacy aroma_qualities and mixed notes differ from canonical CVA's source-specific noteGroups (fragrance_aroma, flavor_aftertaste, acidity, sweetness, mouthfeel, overall, general_affective_notes). Preserve all recorded sources.
+- Dedicated Legacy roast_level_note may be displayed when actually saved; canonical CVA has no separate roast-notes field. Do not fabricate a CVA box implying an existing recording source.
+- Open-only Legacy and CVA Blind/Open permissions are outside styling scope. No identity exposure to obtain symmetry.
+
+## Proposed implementation order
+
+1. Use one agreed visual treatment for note typography/background/padding/radii, section spacing/headings, expanded final-score size and controls, preferably the already-reviewed Legacy drawer appearance. Apply consistently without changing input/data meaning.
+2. Always show each form's supported core note sections, including empty notes with neutral `No notes saved yet.` rather than omitting them. These are read-only summary boxes, not new editable inputs. Empty must remain distinct from loading/error; no invented pills. Do not treat missing defect judgments as assessed none.
+3. CVA drawer work explicitly includes its already-recorded detail-context refresh/cancellation dependency: current detailData.loaded prevents same-sample edits from reloading and can retain stale details if component reused. Assign/validate that boundary separately before richer defect/cup projections; do not perform incidental cache/storage fixes in a style-only task.
+4. Match defect presentation with existing glyphs/cup sources and source-faithful neutral descriptions; preserve canonical deductions/provenance. Keep roast observations before final score. No new roast-note capture/schema/versioning in presentation work.
+
+Before production work: create or approve a bounded implementation task, isolate branch, assign temporary author and different independent reviewer, record appropriate tests/visual limitations and protected-release gates. This audit does not waive those gates or represent native layout/accessibility verification. Deferred Legacy score-population feedback TF-LEG-006 remains feedback-only; this audit does not authorise that fix.
