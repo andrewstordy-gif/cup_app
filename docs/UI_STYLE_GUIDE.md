@@ -435,6 +435,16 @@ modeled upload status. Omit only the visual routine Not uploaded paragraph;
 other meaningful modeled status remains visible. Add no storage caption or
 invented queued/acknowledged indication. Shared Header/Footer/Badge stay intact.
 
+For Sessions sample counts, place `N samples` with form/type metadata, using
+`1 sample` singular and `0 samples` for a valid empty local copy. Include the
+same count in the open action's public accessibility label. Count distinct local
+sample membership: creator assigned roster includes unscanned gray samples;
+participant activation excludes explicitly inactive retained records, while
+historical no-activation local rows remain counted. Do not use own-tasting
+activeCount, cup counts, score/completion coverage or announced host totals.
+Unknown/malformed projections say `Count unavailable`; never guess zero. Keep
+metadata wrapping at enlarged text; add no count badge, query or search field.
+
 ### Active Session Rows
 
 Use a restrained, information-dense layout:
