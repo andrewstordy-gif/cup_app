@@ -175,10 +175,11 @@ async function main() {
   // operational states; copy cleanup must not suppress actionable feedback.
   const details = fs.readFileSync(path.join(root, 'src/features/cupping/screens/CuppingSessionDetailsScreen.js'), 'utf8');
   const detailsAst = parse(details, { sourceType: 'module', plugins: ['jsx'] });
-  const expansionBindings = {};
+  const expansionBindings = {}, cardBindings = {};
   function collectExpansionBindings(node) {
     if (!node || typeof node !== 'object') return;
     if (node.type === 'JSXOpeningElement' && ['LegacySampleCard', 'CoffeeSampleCard'].includes(node.name.name)) {
+      cardBindings[node.name.name] = node;
       expansionBindings[node.name.name] = node.attributes.find(attribute => attribute.name?.name === 'defaultExpanded')?.value?.expression;
     }
     for (const value of Object.values(node)) for (const child of Array.isArray(value) ? value : [value]) collectExpansionBindings(child);
@@ -191,6 +192,68 @@ async function main() {
       assert.equal(actual, status === 'complete', `${name} receives the same explicit session-completion default`);
     }
   }
+  for (const [name, expected] of Object.entries({ sessionId: "sessionStatusBadgeLabel === 'Draft' ? null : sessionId", refreshKey: 'presentationRevision', detailStatusState: 'cvaDetailStatusState' })) {
+    const bindings = cardBindings.CoffeeSampleCard.attributes.filter(attribute => attribute.name?.name === name);
+    assert.equal(bindings.length, 1); assert.equal(generate(bindings[0].value.expression).code, expected);
+  }
+  // Execute the existing parent status loader and its new presentation tag.
+  // Header/permission consumers keep the original status map; detail readiness
+  // additionally requires exact session/IDs/revision/map identity.
+  const readiness = declaration(detailsAst, 'cvaDetailStatusState').init;
+  const statusLoader = declaration(detailsAst, 'loadSampleStatuses').init;
+  let generationGuard;
+  function findGeneration(node) {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'IfStatement' && generate(node.test).code.includes('statusRequestContext.sessionId')) generationGuard = node;
+    for (const value of Object.values(node)) for (const child of Array.isArray(value) ? value : [value]) findGeneration(child);
+  }
+  findGeneration(detailsAst); assert(generationGuard);
+  let rawMap = { sample: { noteGroups: [{ notes: 'OLD_PARENT_NOTE' }] } }, statusContext = null, storedRequestContext = null, statusMessage = '', statusReads = 0;
+  const key = { sessionId: 'parent-A', sampleIdsKey: 'sample', presentationRevision: 1 };
+  const parentState = (override = {}) => {
+    const deps = { ...key, sampleStatusById: rawMap, sampleStatusContext: statusContext, storedStatusRequestContext: storedRequestContext,
+      setStoredStatusRequestContext: value => { storedRequestContext = value; }, ...override };
+    return new Function(...Object.keys(deps), `let statusRequestContext=storedStatusRequestContext; ${generate(generationGuard).code};return {context:statusRequestContext,state:(${generate(readiness).code})};`)(...Object.values(deps));
+  };
+  const detailState = override => parentState(override).state;
+  const response = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
+  const request = (captured, reply) => {
+    const context = parentState(captured).context;
+    return new Function('getSessionSampleFinalStatus', 'setSampleStatusById', 'setSampleStatusContext', 'setScanStatusMessage', 'logAppError', 'statusRequestContext', ...Object.keys(captured),
+      `let isCancelled=false; const run=(${generate(statusLoader).code}); return {run,cancel(){isCancelled=true;}};`)(
+        () => { statusReads++; return reply; }, value => { rawMap = value; }, value => { statusContext = value; }, value => { statusMessage = value; }, () => {}, context, ...Object.values(captured));
+  };
+  assert.equal(detailState(), 'loading'); const stableContext = parentState().context;
+  assert.strictEqual(parentState().context, stableContext, 'unchanged parent render keeps stable request dependency');
+  const currentMap = { sample: { revision: 2, noteGroups: [{ notes: 'CURRENT_PARENT_NOTE' }] } };
+  await request(key, Promise.resolve(currentMap)).run();
+  assert.strictEqual(rawMap, currentMap); assert.strictEqual(statusContext.statusMap, currentMap); assert.equal(detailState(), 'ready');
+  for (const mismatch of [{ sessionId: 'parent-B' }, { sampleIdsKey: 'another' }, { presentationRevision: 2 }, { sampleStatusById: { ...rawMap } }]) assert.equal(detailState(mismatch), 'loading', 'obsolete status context fails closed before effects');
+  await request(key, Promise.resolve(currentMap)).run(); assert.equal(detailState(), 'ready');
+  // A→B→A must not revive the old A tag before a NEW A request succeeds.
+  const waitingB = response(), requestB = request({ ...key, sessionId: 'parent-B' }, waitingB.promise), pendingB = requestB.run();
+  assert.equal(detailState({ sessionId: 'parent-B' }), 'loading');
+  assert.equal(detailState(), 'loading', 'parent ABA is suppressed synchronously before effects/new A reply');
+  requestB.cancel(); await request(key, Promise.resolve(currentMap)).run(); assert.equal(detailState(), 'ready');
+  waitingB.resolve({ sample: { notes: 'LATE_B_NOTE' } }); await pendingB; assert.strictEqual(rawMap, currentMap);
+  const old = response(), older = request(key, old.promise), pending = older.run(); older.cancel();
+  const newMap = { sample: { revision: 3 } }; await request({ ...key, presentationRevision: 2 }, Promise.resolve(newMap)).run();
+  old.resolve({ sample: { notes: 'LATE_PRIVATE_PARENT_NOTE' } }); await pending;
+  assert.strictEqual(rawMap, newMap); assert.equal(detailState({ presentationRevision: 2 }), 'ready');
+  await request({ ...key, presentationRevision: 2 }, Promise.reject(Error('PRIVATE_STATUS_FAILURE'))).run();
+  assert.equal(detailState({ presentationRevision: 2 }), 'unavailable'); assert.equal(statusMessage, 'Could not load sample completion status.');
+  assert.strictEqual(rawMap, newMap, 'failure preserves existing header/permission map while details become unavailable');
+  await request({ ...key, presentationRevision: 2 }, Promise.resolve(null)).run();
+  assert.equal(detailState({ presentationRevision: 2 }), 'ready', 'empty successful maps share the exact tagged fallback reference');
+  const beforeNoSession = statusReads; await request({ ...key, sessionId: null }, Promise.resolve({})).run();
+  assert.equal(statusReads, beforeNoSession); assert.equal(statusContext, null); assert.equal(detailState({ sessionId: null }), 'unavailable');
+  let statusEffect;
+  function findStatusEffect(node) {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'CallExpression' && node.callee.name === 'useEffect' && generate(node.arguments[0]).code.includes('const loadSampleStatuses')) statusEffect = node;
+    for (const value of Object.values(node)) for (const child of Array.isArray(value) ? value : [value]) findStatusEffect(child);
+  }
+  findStatusEffect(detailsAst); assert.deepEqual(statusEffect.arguments[1].elements.map(node => node.name), ['sessionId', 'sampleIdsKey', 'presentationRevision', 'statusRequestContext']);
   const footerExpressions = [];
   function collectFooter(node) {
     if (!node || typeof node !== 'object') return;
