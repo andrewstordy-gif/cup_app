@@ -463,6 +463,9 @@ and Legacy extended-scale provenance in the on-demand, scrollable neutral dialog
 with top-right close and Done. Keep historical/unsupported/unknown CVA warnings
 visible in the ordinary header. Closed dialogs expose no hidden explanation,
 and collapse/inactive/sample/result context changes dismiss them immediately.
+Canonical CVA note groups keep spacing.sm between the note surface and their
+source-matched pills, matching the Legacy drawer; layout scale applies to this
+gap, never to typography.
 Legacy expanded drawers label identity and process separately. Fragrance /
 Aroma and General notes retain their distinct saved sources, neutral note
 surfaces and source-local dictionary-coloured descriptor pills. Derive pills

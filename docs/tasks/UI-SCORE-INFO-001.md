@@ -30,7 +30,7 @@
 
 ## Handoff / review / Definition of Done / release
 
-Implementation ready for exact-source validation and independent review.
+Implementation complete at amended source a4610df969c5ed56a4ce0c87ba87f8952b54bc95; independent review and integration pending.
 
 ### Author handoff
 
@@ -43,13 +43,23 @@ Implementation ready for exact-source validation and independent review.
 
 ### Validation / limitations
 
-Exact source/five probe/bundle evidence follows after stable commit. Actual native phone/VoiceOver/NFC not performed; no native build/install/Metro/data operation. Independent actual-source320/enlarged dialog review pending; software/browser evidence is not physical or pilot acceptance. Owner checks Legacy then CVA after PM-controlled integration.
+Exact amended source **a4610df969c5ed56a4ce0c87ba87f8952b54bc95**, clean while checked. This supersedes41d2ac8 and includes the owner spacing request. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation runtime). All commands exited0:
+
+- `node scripts/legacy-sample-card-check.js`: PASS real shared info component/hook/modal and Legacy wiring; exact canonical/extended/zero/negative explanations reachable only on request; all four dismissals and collapse/reopen/current-snapshot guards plus original notes/pills/canonical/lifecycle/geometry regressions.
+- `node scripts/cva-sample-card-check.js`: PASS real shared info component/hook/modal and CVA wiring; ordinary provenance on demand, preserved visible historical/unsupported warnings, full before-completion reachability, all dismissals/no parent navigation/removal, revision guards and original header/geometry/default ScoreRow tests. Actual canonical card source-specific descriptors confirm spacing.sm margin with unchanged note text/groups/colours.
+- `node scripts/participant-parity-finish-check.js`: PASS both-form two-device SQLite ownership/lifecycle/callback fences and exact parent bindings.
+- `node scripts/creator-scan-activation-check.js`: PASS actual SQLite/restart + Details/card/scan/Nav access/activation assertions, with authorized new-leaf compatibility mock only.
+- `node scripts/pending-blind-card-check.js`: PASS actual SQLite + screen/card masking and source preservation, with authorized leaf mock only.
+- `git diff --check`: PASS. WarningDialog unchanged, so existing consumers/defaults require no changed behavior validation.
+- Explicit candidate-source iOS JavaScript bundle: PASS773modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/score-info-entry.js --platform ios --bundle-output output/ui-score-info-001-ios/main.jsbundle --assets-dest output/ui-score-info-001-ios --dev false`. Ignored entry imports registerRootComponent from expo and App from ../App, then registers App, avoiding the main AppEntry behind shared node_modules. Bundle SHA256 **d38e0ebb5e7c59c516aedbf753f4911fc4f04fce2b66c175b3fe097434867aa6**. Ignored validation artifacts only; no package/native/config edits.
+
+ Actual native phone/VoiceOver/NFC not performed; no native build/install/Metro/data operation. Independent actual-source320/enlarged dialog review pending; software/browser evidence is not physical or pilot acceptance. Owner checks Legacy then CVA after PM-controlled integration.
 
 ### Author Definition of Done
 
-- Acceptance, meaningful updated automated checks, existing relevant checks and candidate bundle: pending exact-source evidence below.
+- Acceptance, meaningful updated automated checks, existing relevant checks and candidate bundle: PASS author software evidence above; independent visual/privacy review and physical appearance remain separate.
 - Scope/no unrelated behavior or refactoring: PASS. UI guide updated for approved info pattern. Contract/protocol changes N/A, none made.
 - UI/accessibility: existing neutral typography/icon/control tokens; conditional dialog and explicit accessible controls with scrolling. Independent visual/privacy review pending. Native accessibility certification N/A at author software gate and explicitly unverified.
 - Security/privacy/reliability: no data/access/network operations; inactive/context/result privacy tests retained and extended. Data-loss/persistence migration/NFC validation N/A because unchanged.
 - Independent findings, prospective and exact postmerge gates: pending reviewer/Release Manager, not waived.
-- Clean inspectable source history/handoff/changelog: implementation/evidence commits follow; note supplied above. Release Manager owns changelog.
+- Clean inspectable source history/handoff/changelog: PASS source41d2ac8, approved amendment a4610df and evidence-only follow-up; note supplied above. Release Manager owns changelog.
