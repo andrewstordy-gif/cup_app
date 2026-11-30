@@ -1,6 +1,6 @@
 # UI-SCORE-INFO-003 — Circled score information at heading right
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner phone appearance pending. Andrew selected Heading right from UI-SCORE-INFO-002 and explicitly requested implementation on both forms.
+- **Status:** Protected PR32 merged; exact postmerge software PASS,30 November2026. Owner phone appearance pending. Andrew selected Heading right from UI-SCORE-INFO-002 and explicitly requested implementation on both forms.
 - **Objective:** Shared ScoreInformation heading uses full available width, Final score label at leading edge and neutral circled i at trailing edge. Keep22-point visible icon within44-point action target, same on both cards.
 - **Authority:** PRODUCT_SPEC §6.6 scoring provenance/meaning and §6.8 card permissions; UI_STYLE_GUIDE neutral tokens/dialogs/accessibility; owner-approved preview score-info-position.html. No scoring or NDEF contract change.
 - **Base/branch/worktree:** clean normalmain/origin a6e8b0f99cbee1ac5be3ebc8f2456b6efd7ec2cf; codex/ui-score-info-003-heading-right; output/worktrees/ui-score-info-003.
@@ -17,6 +17,13 @@
 5. PM sync clean normalmain/reload existingMetro37900. Owner phone appearance remains pending until reported. No reinstall/native/versioning/data operation. Preserve deferred performance feedback TF-LEG-006 and staged CVA drawer checkpoint.
 
 ## Handoff / review / DoD / release
+
+### Protected integration / exactpostmerge evidence
+
+- [PR32](https://github.com/andrewstordy-gif/cup_app/pull/32) merged exact final head **ea580a59fe200c5216989d1e3b61a4cc5cd54b43** into unchanged live main **a6e8b0f99cbee1ac5be3ebc8f2456b6efd7ec2cf**. Final task-only evidence delta from testede8dbcfe preserved source/guide/changelog. Connected PR metadata non-draft/mergeable/exact head/base; empty combined statuses not treated as approval. Durable independent3d43a9c/executed scoped gates supplied software evidence.
+- Live protection enforced admins/PR rule, no forcepush/delete, technical reviewcount0/no requiredCI. Normal head-matched merge without admin bypass/direct main push produced **dea72c9a12226575f878d7b81f122fcd0411e36e**, parentsa6e8b0f/ea580a5, tree **8c9c2263a02f3aa60e814fbd3dfcb838f8a3bab0**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: existing Legacy+CVA actual-component probes **both PASS**, explicit-source iOS JS bundle **PASS**, SHA256 **b84d4c7aebb9702698f001124226bb1bda26fbc1eb1d5f5ce2f1c1b1654c0d94**, identical to independently reviewed/prospective source. Clean checkout/diffcheck PASS. Logs/results/bundle ignored under output/worktrees/ui-score-info-003-prospective/output/ui-score-info-003-release/postmerge-* and postmerge.jsbundle. No broader suites run; no new concern justified them.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified it may sync normalmain and refresh existingMetro37900. No native/install/data/device/server operation by Release Manager. Owner physical appearance/touch/VoiceOver still unverified; no pilot claim. TF-LEG-006 and staged CVA drawer remain deferred. Postmerge evidence retained on task branch; main holds premerge approval snapshot.
 
 ### Release preparation
 
