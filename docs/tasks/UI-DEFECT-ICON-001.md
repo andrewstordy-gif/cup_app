@@ -28,7 +28,7 @@
 
 ## Implementation / review / Definition of Done / release
 
-Implementation ready for exact-source validation; independent review/integration pending.
+Implementation complete at source8cdcbc8521129dd3fa45fb5a8f6457e443d25f2d; independent review/integration pending.
 
 ### Author handoff
 
@@ -40,13 +40,21 @@ Implementation ready for exact-source validation; independent review/integration
 
 ### Validation / limitations
 
-Exact source/three probes/explicit candidate JS bundle evidence follows after stable commit. Independent actual bundled-glyph/control/summary narrow/enlarged review pending. No phone/VoiceOver/NFC/pilot acceptance claimed; no Metro/native/device/data operation. Owner checks both forms after PM-controlled release.
+Exact source **8cdcbc8521129dd3fa45fb5a8f6457e443d25f2d**, clean while checked. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation tooling). All commands exited0:
+
+- `node scripts/legacy-sample-card-check.js`: PASS existing actual Legacy notes/empty states/defect cups/info/geometry and context regressions, no Legacy test edits.
+- `node scripts/cva-sample-card-check.js`: PASS actual selected/unselected Overdeveloped icon/full label and inactive suppression plus all existing header/notes/source spacing/info/default ScoreRow/geometry regressions.
+- `node scripts/defect-dialog-reachability-check.js`: PASS shared defect dialog/control choice wiring, also passed unchanged baseline before implementation.
+- `git diff --check`: PASS.
+- Explicit candidate-source iOS JS bundle: PASS772modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/defect-icon-entry.js --platform ios --bundle-output output/ui-defect-icon-001-ios/main.jsbundle --assets-dest output/ui-defect-icon-001-ios --dev false`. Ignored validation entry imports registerRootComponent from expo and App from ../App, then registers App, so candidate App/src is bundled rather than main AppEntry behind shared dependencies. SHA256 **85864cbe65ed5b03191b7b95c8ef17048a2410130923b6942489e366abf177ff**. No native/package/config/dependency edits.
+
+ Independent actual bundled-glyph/control/summary narrow/enlarged review pending. No phone/VoiceOver/NFC/pilot acceptance claimed; no Metro/native/device/data operation. Owner checks both forms after PM-controlled release.
 
 ### Author Definition of Done
 
-- Task acceptance/meaningful selected-state regression/existing relevant checks/bundle: pending exact-source evidence below.
+- Task acceptance/meaningful selected-state regression/existing relevant checks/bundle: PASS author software evidence above; independent actual-glyph review and owner appearance remain separate.
 - No unrelated refactoring/product changes: PASS; semantic icon route and selected CVA wiring only. Guide updated; data/scoring/protocol contracts N/A, unchanged.
 - UI/accessibility: existing compact neutral icon token and full labels, decorative icon; independent actual-source glyph/layout review pending. Native phone/VoiceOver N/A at author software gate, explicitly unverified.
 - Security/privacy/reliability/data-loss changes N/A, no read/access/selection/storage/scoring operations. Existing relevant card/control regressions still required; broad SQLite/NFC tests N/A by proportionate task gates.
 - Independent findings, prospective current-main and exactpostmerge gates pending reviewer/Release Manager, not waived.
-- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Future styling stages await owner feedback.
+- Clean inspectable history/handoff/changelog: PASS source8cdcbc8 and evidence-only follow-up; changelog note supplied above, Release Manager owns file. Future styling stages await owner feedback.
