@@ -20,6 +20,11 @@
 
 ## Handoff / evidence / review
 
+### Release preparation
+
+- Clean yield/durable independent QA/UX/privacy PASS **937140172cb9fcf56506f7016f54728d1dc53d54** verified for source **86f09113d18c605d07279916dd1e709d3eccef6a**, authordocs7391d40; PM go fulfilled. Fresh main **4e014aa1c90040d812d624630bd520545d3a78ff** unchanged. Only scoped changelog/task release edits; source/tests/guide/AGENTS unchanged.
+- Required prospective/exactpost: CVA+Legacy existing probes, unchanged UI-only parity and explicit-source JSbundle. No broadSQLite/native/data/device/server operations. Owner corrected visible-notes appearance remains pending; hidden stored values preserved and old UI006 rule retained as historical evidence.
+
 Pending PM approval, implementation, exact-source evidence and DoD, separate review disposition and protected release references. Changelog intent: expanded summaries show the normal form's visible notes, including empty states, without optional category or unused Legacy roast-note boxes. No additional product decision required.
 
 ### Author handoff — 30 November 2026
