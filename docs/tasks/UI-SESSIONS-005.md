@@ -1,6 +1,6 @@
 # UI-SESSIONS-005 — Local sample count with form details
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner phone checkpoint pending. PM approved record95d1a8b before implementation.
+- **Status:** Protected PR47 merged; exactpostmerge software PASS,30 November2026. Owner phone checkpoint pending. PM approved record95d1a8b before implementation.
 - **Authority/design:** Owner approves With form details and phone implementation; UI-SESSIONS-004 design at011000d and thread sessions-sample-count-proposal.html. PRODUCT_SPEC §6.8 local creator roster/independent participant membership and truthful privacy-preserving UI; existing Quiet rows guide.
 - **Base/branch/worktree:** clean main/origin `162fd3f3558e3ed6a5e95f2c9fe98cec4221833a`; `codex/ui-sessions-005-local-count`; `output/worktrees/ui-sessions-005`.
 - **Objective:** Quiet `0 samples`, `1 sample`, `N samples` beside existing form/type metadata and in spoken open-row label, counting local session membership only.
@@ -18,6 +18,13 @@
 6. Exact-source gates: updated session-card-upload-label-check, unchanged session-name-visibility-check, unchanged candidate-root UI-only participant parity, explicit candidate-entry iOS JS bundle/diff check. Different-instance QA/UX/privacy/read-boundary and actual-source320/390/200% long-name/large-count visual check before Release Manager prospective current-main/head-matched protected PR and separate exact postmerge validation. PM coordinates phone checkpoint. No native/physical/pilot certification implied.
 
 ## Handoff / evidence / review
+
+### Protected integration / exactpostmerge evidence
+
+- [PR47](https://github.com/andrewstordy-gif/cup_app/pull/47) merged exact final head **2356a848b790c4e562c4aa7f6d07b3861019017c** into unchanged live main **162fd3f3558e3ed6a5e95f2c9fe98cec4221833a**. Final task-only delta from tested1bf47f9 preserved source/probe/guide/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independent7a483304/executed scoped gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **b3337a10005177560c74b7f189cc27de945ac8bf**, parents162fd3f/2356a84, tree **87752e1ba61513fbefdbb17cca389b6897918809**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: actual-screen/namevisibility/UI-onlyparity **all three PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **a9f14c04e83726d823b976388285e6d228be7b9846e7f49c2a4a845b6311a0a5**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-sessions-005-prospective/output/ui-sessions-005-release/postmerge-* and postmerge.jsbundle; no broadSQLitematrix.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro90548 refreshed; no device/server/native/install/data operation by Release Manager. Owner count appearance/VoiceOver/NFC/fullV1 unverified. No new query/selection/search or global roster inference; taskbranch preserves postmerge evidence, main premerge approval snapshot.
 
 ### Release preparation
 
