@@ -1,6 +1,6 @@
 # UI-SCORE-INFO-001 — On-demand score information and CVA note-pill spacing
 
-- **Status:** Independent software review PASS, 30 November 2026; protected integration and owner appearance checks pending. Andrew inspected expanded Legacy and requested the long scoring explanation behind an information button, then explicitly requested the same treatment for CVA.
+- **Status:** Protected PR31 merged; exact post-merge software PASS, 30 November 2026. Owner info/spacing appearance pending. Andrew inspected expanded Legacy and requested the long scoring explanation behind an information button, then explicitly requested the same treatment for CVA.
 - **Objective:** Clean Final score sections on both sample cards with a small neutral information button beside the heading, opening the full scoring/provenance explanation on demand. Keep totals and compact adaptation/count header qualifiers visible. Owner-approved bounded addition: separate canonical CVA note boxes and their source-matched pills using the same spacing.sm layout gap as Legacy.
 - **Authority:** PRODUCT_SPEC §6.6 preserves independent form meaning and distinguishes adapted/extended scores; §6.8 blind/inactive/revision behaviour; FR-013/014/035. UI_STYLE_GUIDE shared icon/touch/dialog/typography rules. Approved presentation refinement, no scoring-contract or stored-data change.
 - **Base/branch/worktree:** clean main/origin53d3c907ba20af1b634c579a74ec933df3324e59, codex/ui-score-info-001, output/worktrees/ui-score-info-001. Current owner phone runs reviewedDebug5/currentmain via Metro37900.
@@ -29,6 +29,13 @@
 - Reproduced creator activation, pending-blind and participant-parity loader failures: new ScoreInformation JSX is sent through their non-JSX helper loader, producing BABEL_PARSE_ERROR at ScoreInformation.js:34. As preauthorized above, add only the new ScoreInformation/useScoreInformation leaf mock to pending-blind's shared card mocks and creator activation's Legacy-specific loader. Preserve every assertion; real component/hook/modal is executed by Legacy+CVA focused probes. Participant parity inherits the pending-blind loader so requires no direct edit.
 
 ## Handoff / review / Definition of Done / release
+
+### Protected integration / exact post-merge evidence
+
+- [PR31](https://github.com/andrewstordy-gif/cup_app/pull/31) merged final exact head **c65f38f00758d143c5c6be2200ec7d8693d430c7** into unchanged live main **53d3c907ba20af1b634c579a74ec933df3324e59**. Final head differed from tested bf3363e only by task evidence; source/tests/guide/changelog unchanged. Connected metadata confirmed non-draft/mergeable/exact base/head, combined statuses empty. Durable independent PASS and executed gates supply approval, not empty checks.
+- Live protection enforced administrators/PR rule, no force pushes/deletions; technical review count0/no required CI. Normal `gh pr merge --merge --match-head-commit` used, no bypass/direct main push. Exact remote merge **a6e8b0f99cbee1ac5be3ebc8f2456b6efd7ec2cf**, parents53d3c907/c65f38f, tree **a037cda8f441d9944f53fc44347e6441e05fad5e**, exactly the validated final prospective tree.
+- Isolated checkout of exact a6e8b0f: all five scoped probes **PASS**, including participant parity8; explicit candidate-relative iOS JS bundle **PASS**, SHA256 **d38e0ebb5e7c59c516aedbf753f4911fc4f04fce2b66c175b3fe097434867aa6**, identical to independently reviewed/prospective source. Clean checkout/diffcheck PASS. Ignored exact logs/results/bundle: output/worktrees/ui-score-info-001-prospective/output/ui-score-info-001-release/postmerge-* and postmerge.jsbundle.
+- Protected integration/exact postmerge software DoD **PASS**. PM notified it may sync normal main and refresh existing Metro37900; Release Manager performed no device/server/native/install/data/backup operation. Actual Legacy/CVA information/spacing appearance and native focus/VoiceOver remain unverified; no pilot certification. Remaining CVA drawer/cache stage is separate. Final evidence retained on task branch; main contains pre-merge approval snapshot.
 
 ### Release preparation
 
