@@ -1,6 +1,6 @@
 # UI-CVA-011 — Optional saved CVA Defect notes summary
 
-- **Status:** Prepared for PM approval before source work,30 November2026. Owner confirms CVA note changes work, accepting the UI-CVA-010 freshness checkpoint in current838aec69 context only; not full-release/device certification. Owner explicitly approves the missing neutral Defect notes section next.
+- **Status:** PM approved2f703b4 before source work,30 November2026. Owner confirms CVA note changes work, accepting the UI-CVA-010 freshness checkpoint in current838aec69 context only; not full-release/device certification. Owner explicitly approves the missing neutral Defect notes section next.
 - **Authority:** PRODUCT_SPEC §6.6 independent/source-faithful defect observations, §6.8 current saved/local/Blind boundaries; UI_STYLE_GUIDE existing note surfaces/quiet neutral copy. No protocol/schema/scoring change.
 - **Base/branch/worktree:** clean normalmain/origin838aec69d63240f5146a1c3f8653cbe7dbb7a99d; codex/ui-cva-011-defect-notes; output/worktrees/ui-cva-011.
 - **Objective:** Show an existing saved shared defect description in expanded CVA details, neutrally labelled Defect notes, after bean/roast groups and before Final Score.
@@ -19,4 +19,4 @@
 
 ## Handoff / evidence / DoD
 
-Record-only checkpoint: clean main/origin838aec69 verified, shared description/current detailsReady placement inspected; no source edits yet, await PM approval. Exact source/probe/bundle, operating-model DoD PASS/N/A rationales, independent disposition, changelog and protected release references follow implementation. Changelog intent: CVA sample details now include saved shared Defect notes without attributing them solely to bean or roast observations. CVA empty-note boxes remain separately scoped.
+Record2f703b4 approved before source. Current successful shared description now renders as a separate optional neutral section; trim only tests presence and original saved text is rendered. No read/source/freshness/style change. Actual source tests cover canonical/historical text, no selected types, missing/empty/whitespace omission, no descriptor generation, order/immutability/read count and inherited failure/context suppression. Stable exact-source evidence follows. Exact source/probe/bundle, operating-model DoD PASS/N/A rationales, independent disposition, changelog and protected release references follow implementation. Changelog intent: CVA sample details now include saved shared Defect notes without attributing them solely to bean or roast observations. CVA empty-note boxes remain separately scoped.

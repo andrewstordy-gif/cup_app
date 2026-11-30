@@ -328,7 +328,7 @@ async function main() {
   reset(); reads = 0; readLog = [];
   const parts = name => ({ feedback: { Fragrance: [{ score: 8, comments: `${name}_HIST_AROMA` }], Flavour: [{ score: 9, comments: `${name}_HIST_FLAVOUR` }] },
     pills: [{ keyword: `${name}_PILL`, colour: '#E61E8A', sourceField: 'fragrance_aroma' }],
-    defects: { latest: { overdeveloped: name === 'A', phenolic: name !== 'A' } } });
+    defects: { latest: { overdeveloped: name === 'A', phenolic: name !== 'A', defectDescription: `${name}_DEFECT_NOTE` } } });
   const contexts = Object.fromEntries(['A', 'B', 'C', 'D', 'E'].map(name => [name, parts(name)]));
   const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } };
   Object.values(contexts).forEach(freeze); const contextBytes = JSON.stringify(contexts);
@@ -338,10 +338,10 @@ async function main() {
     { key: 'general_affective_notes', label: 'General tasting notes', notes: `${name}_GENERAL` },
   ] });
   const from = name => (kind, id) => { assert.equal(id, props.sample.id); return contexts[name][kind]; };
-  const noDetails = name => { for (const marker of [`${name}_CANONICAL`, `${name}_PILL`, `${name}_HIST_AROMA`]) assert(!json(tree).includes(marker), `old ${marker} suppressed`); };
+  const noDetails = name => { for (const marker of [`${name}_CANONICAL`, `${name}_PILL`, `${name}_HIST_AROMA`, `${name}_DEFECT_NOTE`]) assert(!json(tree).includes(marker), `old ${marker} suppressed`); };
   detailRead = from('A'); props = { ...base, sessionId: 'session-A', refreshKey: 0, defaultExpanded: true, status: statusFor('A', 1) };
   render(); assert(json(tree).includes('Loading saved details')); noDetails('A'); await settleDetails();
-  assert.equal(reads, 3); assert(json(tree).includes('A_CANONICAL')); assert(json(tree).includes('A_PILL')); assert(json(tree).includes('A_ACIDITY')); assert(json(tree).includes('A_GENERAL'));
+  assert.equal(reads, 3); assert(json(tree).includes('A_CANONICAL')); assert(json(tree).includes('A_PILL')); assert(json(tree).includes('A_ACIDITY')); assert(json(tree).includes('A_GENERAL')); assert(json(tree).includes('A_DEFECT_NOTE'));
   for (let i = 0; i < 3; i++) render(); assert.equal(reads, 3, 'unchanged context never loops reads');
   all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   props = { ...props, refreshKey: 1, detailStatusState: 'loading' }; render();
@@ -391,6 +391,30 @@ async function main() {
   lateFailure.reject(Error('LATE_PRIVATE_FAILURE')); await flush(); render();
   assert(json(tree).includes('B_HIST_AROMA')); assert(!json(tree).includes('LATE_PRIVATE_FAILURE')); assert(!json(tree).includes('unavailable. Close'), 'late failed collapsed generation cannot replace newer success');
   assert.equal(JSON.stringify(contexts), contextBytes, 'all committed source payloads remain immutable'); detailRead = null;
+  // Shared saved description is optional and neutral, independent of which
+  // bean/roast flags exist. Exact text is not a new descriptor source.
+  for (const canonicalCva of [true, false]) {
+    for (const description of [undefined, null, '', '  \n\t ', '  Apple, burnt roast and a medicinal observation.\nExact second line.  ']) {
+      reset(); noteObservations = [];
+      const entry = { defectDescription: description }, source = { latest: entry };
+      const beforeBytes = JSON.stringify(source); Object.freeze(entry); Object.freeze(source); savedDefects = source;
+      props = { ...base, defaultExpanded: true, status: { ...base.status, canonicalCva } };
+      const beforeReads = reads; render(); assert.equal(textNodes('Defect notes').length, 0, 'description is hidden until current batch succeeds'); await settleDetails();
+      const present = typeof description === 'string' && description.trim().length > 0;
+      assert.equal(textNodes('Defect notes').length, present ? 1 : 0);
+      if (present) {
+        assert.equal(textNodes(description).length, 1, 'saved description bytes displayed unchanged');
+        const sections = all(tree, node => node.type === 'View' && all(node, child => child.type === 'Text' && child.props.children[0] === 'Defect notes').length && all(node, child => child.type === 'Text' && child.props.children[0] === description).length);
+        const ownSection = sections[sections.length - 1];
+        assert.equal(all(ownSection, node => node.type === 'KeywordPillRow' || node.type === 'AppIcon').length, 0, 'description never creates pills/icons or category attribution');
+        const order = all(tree, node => node.type === 'Text').map(node => node.props.children[0]);
+        assert(order.indexOf('Roast Defects') < order.indexOf('Defect notes')); assert(order.indexOf('Defect notes') < order.indexOf('Final Score'));
+        assert.equal(all(tree, node => node.props?.accessibilityLabel === 'Overdeveloped').length, 0, 'description visible without selected roast/bean types');
+        all(tree, node => node.props?.accessibilityLabel === 'Collapse sample')[0].props.onPress(); render(); assert.equal(textNodes(description).length, 0);
+      }
+      assert.equal(reads - beforeReads, 3, 'Defect notes adds no read'); assert.equal(JSON.stringify(source), beforeBytes);
+    }
+  }
   console.log('PASS CVA header saved/draft/count1/2/5/8/fallback/warnings/provenance/inactive/controls plus compact summary: two-decimal display-only1–9, immutable/per-item fill, exact default ScoreRow parity, actual parent opt-in/inactive/blind masking, native rotatedW/H bounds,48/56minimums, queued released-event/stale callbacks and normal/enlarged geometry. Software only; owner-phone acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
