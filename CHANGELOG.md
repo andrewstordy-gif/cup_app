@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CARD-CONSISTENCY-002 keeps Legacy Fragrance / Aroma and General notes
+  summary boxes visible when empty, with distinct loading/unavailable messages.
+  Populated notes/pills and existing styling remain unchanged. Later visual
+  alignment to CVA waits for the owner's check of this first stage.
+
 - UI-SCORE-INFO-003 places the same small circled information icon at the right
   of each form's Final score heading. Existing scoring explanations, dismissal
   behavior and other icon consumers are unchanged.

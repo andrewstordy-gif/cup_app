@@ -28,6 +28,11 @@
 
 ## Handoff / review / DoD / release
 
+### Release preparation
+
+- Durable independent PASS **d55b6fe96475cbb903f5c4e783794b525596f73a** covers finalsource **bf73ac398d4674f5c3ce1a53d88423a4ffe106da**/authordocs3d7d7c6; task clean/yielded, conditional PM go fulfilled. Fresh main **dea72c9a12226575f878d7b81f122fcd0411e36e** unchanged. Release Manager owns only scoped changelog/task edits, no source/probe/guide changes.
+- Proportionate prospective/exactpost gates: existing Legacy+CVA probes plus explicit candidate iOS JS bundle. No unrelated DB/NFC/native/data/device/server actions. Actual owner empty+populated appearance check remains prerequisite for later consistency stages; approved CVA visual direction retained.
+
 Implementation complete at source bf73ac398d4674f5c3ce1a53d88423a4ffe106da; independent review and integration pending.
 
 ### Author handoff
