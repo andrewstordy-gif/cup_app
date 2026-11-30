@@ -28,7 +28,7 @@
 
 ## Handoff / review / DoD / release
 
-Implementation ready for exact-source validation and independent review.
+Implementation complete at source bf73ac398d4674f5c3ce1a53d88423a4ffe106da; independent review and integration pending.
 
 ### Author handoff
 
@@ -40,13 +40,20 @@ Implementation ready for exact-source validation and independent review.
 
 ### Validation / limitations
 
-Exact source/two probes/bundle evidence follows after stable commit. Independent320/enlarged empty-versus-filled source review pending. Owner appearance checkpoint remains pending until reported. No phone/VoiceOver/NFC/pilot claim, native build/install/Metro/data operation or future-stage work.
+Exact source **bf73ac398d4674f5c3ce1a53d88423a4ffe106da**, clean while checked. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation tooling). All commands exited0:
+
+- `node scripts/legacy-sample-card-check.js`: PASS actual populated/empty/missing/whitespace/loading/error/retry/unavailable/collapse/inactive/current-context notes, immutable saved/recovery data, one read per requested snapshot and all existing descriptor/defect/canonical/info/score geometry/lifecycle checks.
+- `node scripts/cva-sample-card-check.js`: PASS unchanged actual CVA/default ScoreRow/header/info/spacing/geometry regressions.
+- `git diff --check`: PASS.
+- Explicit candidate-source iOS JS bundle: PASS773modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/card-consistency-entry.js --platform ios --bundle-output output/ui-card-consistency-002-ios/main.jsbundle --assets-dest output/ui-card-consistency-002-ios --dev false`. Ignored validation entry imports registerRootComponent from expo and App from ../App, then registers App, ensuring candidate App/src rather than main AppEntry behind shared dependencies. Bundle SHA256 **b187d969b6c1c5ab160b01b36ce9d566e4deffdf43e8d22e31b1b91de8348753**. Validation artifacts ignored; no native/package/config changes.
+
+ Independent320/enlarged empty-versus-filled source review pending. Owner appearance checkpoint remains pending until reported. No phone/VoiceOver/NFC/pilot claim, native build/install/Metro/data operation or future-stage work.
 
 ### Author Definition of Done
 
-- Task acceptance/meaningful tests/existing relevant regressions/bundle: pending exact-source evidence below.
+- Task acceptance/meaningful tests/existing relevant regressions/bundle: PASS author software evidence above; independent source visual review and owner appearance remain separate.
 - No unrelated refactoring/product/data changes: PASS; stage1 placeholder presentation only. Guide updated; contract/protocol docs N/A because unchanged.
 - UI/accessibility: existing note surfaces and tokens preserved, truthful read states; independent visual review pending. Physical phone/VoiceOver N/A at author software gate, explicitly unverified.
 - Security/privacy/reliability: unchanged read contexts/cancellation/inactive suppression exercised; independent read-boundary review pending. New storage/NFC/network/data-loss changes N/A, none made. Broader SQLite/NFC suites N/A by this task's proportionate gates.
 - Independent findings, prospective and exactpostmerge gates: pending reviewer/Release Manager, not waived.
-- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Future stages stop until owner feedback as required.
+- Clean inspectable history/handoff/changelog: PASS source bf73ac3 and evidence-only follow-up; changelog note supplied above, Release Manager owns file. Future stages stop until owner feedback as required.
