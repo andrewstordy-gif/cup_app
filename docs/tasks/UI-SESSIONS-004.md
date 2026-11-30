@@ -11,4 +11,6 @@
 
 ## Handoff
 
-Pending mockup and local responsive/interaction checks. No native/VoiceOver/NFC or full product acceptance implied. Production review/release gates N/A to the design artifact, remain mandatory for later implementation.
+Proposal ready at `/Users/andrewstordy/.codex/visualizations/2026/10/01/01a0f756-62fe-7000-ad2f-08245b4001db/sessions-sample-count-proposal.html`: With form details (PM recommendation) versus Beside date. Both keep Quiet rows and omit the removed generated ordinal and storage caption. Counts are illustrative4/6/1, with1sample singular; mock draft creation sets0samples and missing/invalid count says Count unavailable rather than inventing zero.
+
+Local isolated Chrome/CDP validation PASS: both count placements, exact fixture count wording, absence of old captions/Session2 example, search/open/local-delete warning/Cancel, 320px outer preview (288px product) and larger text without horizontal overflow, retained44-point delete targets. PM inspected the narrow form-details view. Shared behavior retained; browser controls do not establish native behavior. Temporary QA images/scripts are under `/private/tmp`; durable design fragment is above. Owner placement approval remains pending. No native/VoiceOver/NFC or full product acceptance implied. Production review/release gates N/A to the design artifact, remain mandatory for later implementation; app/main/Metro/phone unchanged.
