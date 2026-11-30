@@ -1,6 +1,6 @@
 # UI-SESSION-COPY-001 — Quiet routine Session Details footer copy
 
-- **Status:** PM approved cab4da4 before implementation,30 November2026. Owner approved removing passive read-only footer explanations and routine Loaded saved session message on both forms. Record cab4da4 preceded all source edits; PM explicitly approved its scope before implementation.
+- **Status:** Independent software review PASS,30 November2026; protected integration and owner screen check pending. PM approved cab4da4 before implementation. Owner approved removing passive read-only footer explanations and routine Loaded saved session message on both forms. Record cab4da4 preceded all source edits; PM explicitly approved its scope before implementation.
 - **Product Specification references:** PRODUCT_SPEC §6.8 per-session role/permissions/local state and blind identity; FR-013/014/035. UI_STYLE_GUIDE quiet professional language and existing feedback/actions. Removing passive explanation does not change access policy.
 - **Technical specification references:** N/A, no protocol/scoring/data/storage contract change. Existing operating model and task template followed.
 - **Objective:** Remove normal other-profile and tasting-started read-only explanation paragraphs at bottom of shared Session Details, and routine successful-load notification. Keep useful checking/failure feedback and all actionable operation guidance, errors and confirmations.
@@ -51,8 +51,8 @@ Prospective and exactpostmerge checks remain separately required. No native/devi
 
 ## Review findings
 
-- **Outcome:** Pending stable implementation and independent review.
-- **Findings by severity / required corrections:** Pending.
+- **Outcome:** PASS — independent review of exact42d56f4, detailed below.
+- **Findings by severity / required corrections:** None unresolved in assigned scope.
 
 ## Definition of Done
 
@@ -74,3 +74,16 @@ Prospective and exactpostmerge checks remain separately required. No native/devi
 - **Author source commit:**42d56f40460d5db513c6ae442cddd1b6d8e9cc97.
 - **Final commit:** Pending independent review/release.
 - **Merge reference:** Pending.
+
+
+## Independent review —30 November2026
+
+**Reviewer:** /root/legacy_card_review, separate instance from author. **Software PASS** for code, QA, UX/copy and permission-boundary review at runtime **42d56f40460d5db513c6ae442cddd1b6d8e9cc97**. Author evidence **abfb93f** is task-documentation-only; tree clean before this record. No unresolved findings in the approved scope.
+
+- Independently ran exact-source `local-tasting-ui-check.js`, `draft-recovery-load-check.js` and `pending-blind-card-check.js` using existing verified Node22: **all PASS**. Full actual Details-load/SQLite/restart/journal/race checks remain; successful loads are quiet and cancellation now preserves an explicitly seeded prior status exactly, strengthening the earlier missing-success-string check. No unrelated fixture repair/suite expansion.
+- Runtime diff is exactly the two assigned screen fragments: successful load sets empty status at the same existing cancellation-protected point, and only the passive ownership footer is limited to checking/failed cases. Permission/role computation, editability, action callbacks, load timing, source projection, styles and all other status setters/renderers are unchanged. Same-prefix actual action-denial errors at the existing handlers remain. Dedicated unfinished addition/removal/reassignment guidance, errors, verification/save feedback and completion controls are preserved; this is not a change in access policy.
+- Independent review of the actual JSX state matrix confirms absent/mismatched ownership shows checking, current failed ownership shows the complete reopen/retry explanation, current normal foreign/started-creator states omit passive paragraphs, and owned/no-session states add no ownership message. Independent scan-status errors/confirmations and removal/reassignment messages still render. Existing ActiveSessionScreen assertions are retained unchanged; its copy was outside scope. No blanket read-only string removal or weakening of permission/privacy assertions.
+- Explicit candidate iOS JS bundle SHA256 independently verified **9f3566ca3668e4e24306e6c46b73948487f935328fac15c8bde191f0b7fdd356**, matching author774-module/four-asset export. No duplicate bundle/native build. `git diff --check` PASS; only assigned screen/two probes/task changed. No new persistence/access/network/NFC operation or data-loss/migration risk introduced; corresponding new architecture/native/signing gates N/A. This does not establish pilot readiness.
+- UI evidence is source-derived execution of the actual affected JSX and actual load effects, with existing native/SQLite test adapters. No separate browser screenshot was necessary for removing two passive paragraphs without changing styles/controls; no browser/full-screen/phone/VoiceOver/NFC verification is claimed. Owner's actual screen appearance remains a later checkpoint.
+
+**Yield:** Task record yielded to Release Manager after this documentation commit. Required current-main prospective three-check/bundle validation, protected head-matched PR process and exactpostmerge validation remain mandatory and distinct from this review. PM owns normal-main/Metro refresh and owner handoff. No implementation, push/merge, native/data or Metro operation by reviewer.
