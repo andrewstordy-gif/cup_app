@@ -22,6 +22,8 @@ import { KeywordPillRow } from "./KeywordPillRow";
 import { ScoreInformation, useScoreInformation } from "./ScoreInformation";
 import { cvaCardHeaderPresentation } from "./cvaCardHeaderPresentation";
 
+import { EMPTY_NOTE, noteText, notePinKey, supportedNotes, cvaDrawerNoteGroups } from "./sampleNotePresentation";
+
 const EMPTY_DETAILS = { feedbackRowsByField: null, flavourObservations: [], defects: null };
 
 const FRAGRANCE_AROMA_FIELDS = ["Fragrance", "Aroma"];
@@ -44,7 +46,7 @@ function buildFeedbackStateFromSavedRows(rowsByField = {}) {
 
 function getGroupComments(feedback, fields) {
   const firstWithComments = fields.find((field) => String(feedback?.[field]?.comments || "").trim());
-  return firstWithComments ? String(feedback?.[firstWithComments]?.comments || "").trim() : "";
+  return firstWithComments ? String(feedback?.[firstWithComments]?.comments || "") : "";
 }
 
 function getObservationSourceFields(observation) {
@@ -109,11 +111,15 @@ export function CoffeeSampleCard({
   inactive = false,
   sessionId = null,
   refreshKey = null,
+  formPin = null,
   detailStatusState = 'loading',
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [detailSnapshot, setDetailSnapshot] = useState(null);
-  const detailInputs = [sessionId, sample.id, status, status?.revision, refreshKey, detailStatusState, expanded, inactive];
+  const pinKey = notePinKey(formPin);
+  const noteFields = supportedNotes(formPin, 1, sessionId);
+  const supportsDefectNotes = noteFields.some(field => field.id === "defect_description");
+  const detailInputs = [pinKey, sessionId, sample.id, status, status?.revision, refreshKey, detailStatusState, expanded, inactive];
   const [storedDetailContext, setStoredDetailContext] = useState({ inputs: detailInputs });
   let detailContext = storedDetailContext;
   if (!detailInputs.every((value, index) => Object.is(value, storedDetailContext.inputs[index]))) {
@@ -315,19 +321,19 @@ export function CoffeeSampleCard({
               { paddingHorizontal: 14 * scale, paddingVertical: 14 * scale, gap: 16 * scale },
             ]}
           >
-            {status?.canonicalCva ? (status.noteGroups || []).map(group => <View key={group.key}>
+            {status?.canonicalCva ? cvaDrawerNoteGroups(status.noteGroups, noteFields).map(group => <View key={group.key}>
               <Text style={styles.sectionLabel}>{group.label}</Text>
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
-                <Text style={styles.notesBoxText}>{group.notes}</Text>
+                <Text style={styles.notesBoxText}>{noteText(group.notes) || EMPTY_NOTE}</Text>
               </View>
-              <KeywordPillRow pills={detailData.flavourObservations.filter(observation => observation.sourceField === group.key)} scale={scale} style={{ marginTop: spacing.sm * scale }} />
-            </View>) : <><View>
+              <KeywordPillRow pills={noteText(group.notes) ? detailData.flavourObservations.filter(observation => observation.sourceField === group.key) : []} scale={scale} style={{ marginTop: spacing.sm * scale }} />
+            </View>) : noteFields.some(field => field.id === "affective_notes") ? <><View>
               <Text style={styles.sectionLabel}>Fragrance / Aroma Notes</Text>
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
                 <Text style={styles.notesBoxText}>{fragranceAromaNotes || "No notes saved yet."}</Text>
               </View>
               <KeywordPillRow
-                pills={fragranceAromaPills}
+                pills={noteText(fragranceAromaNotes) ? fragranceAromaPills : []}
                 scale={scale}
                 style={{ marginTop: 8 * scale }}
               />
@@ -337,8 +343,8 @@ export function CoffeeSampleCard({
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
                 <Text style={styles.notesBoxText}>{flavourNotes || "No notes saved yet."}</Text>
               </View>
-              <KeywordPillRow pills={flavourPills} scale={scale} style={{ marginTop: 8 * scale }} />
-            </View></>}
+              <KeywordPillRow pills={noteText(flavourNotes) ? flavourPills : []} scale={scale} style={{ marginTop: 8 * scale }} />
+            </View></> : null}
           </View>
 
           <View style={styles.divider} />
@@ -369,12 +375,12 @@ export function CoffeeSampleCard({
             </View>
           </View>
 
-          {defectNotes.trim() ? <>
+          {supportsDefectNotes ? <>
             <View style={styles.divider} />
             <View style={[styles.section, { paddingHorizontal: 14 * scale, paddingVertical: 14 * scale }]}>
               <Text style={styles.sectionLabel}>Defect notes</Text>
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
-                <Text style={styles.notesBoxText}>{defectNotes}</Text>
+                <Text style={styles.notesBoxText}>{noteText(defectNotes) || EMPTY_NOTE}</Text>
               </View>
             </View>
           </> : null}

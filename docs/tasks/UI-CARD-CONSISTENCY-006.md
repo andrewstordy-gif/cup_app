@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-006 — All supported notes remain visible
 
-- **Status:** Proposed; record before implementation, awaiting PM approval.
+- **Status:** PM approved record 58bd0c9 before implementation.
 - **Authority:** PRODUCT_SPEC §6.6 version/source-faithful forms and §6.8 permitted current saved details; owner explicitly requires every supported notes field to remain visible even empty, for both cards and all future expandable cupping drawers. This supersedes earlier optional-empty presentation decisions without altering their historical records.
 - **Base/branch/worktree:** clean main/origin `ec6beac56ec1586e4e4ceb62970fdde51729bda5`; `codex/ui-card-consistency-006-notes`; `output/worktrees/ui-card-consistency-006`.
 - **Objective:** Consistent read-only notes surfaces for every field supported by the trusted form pin; successful current empty/whitespace notes show `No notes saved yet.`. Loading/unavailable remain truthful, and all filled source text remains intact.
@@ -24,3 +24,8 @@
 Parent sessionForm already contains trusted loaded-session pin; neither canonical status nor unscored Legacy reader envelope exposes complete pin, so parent-only prop wiring is necessary. Existing canonical cvaNoteGroups filters empty values; local skeleton avoids altering global source/save/descriptor semantics. Current contract resolves Legacy4 only; historical Legacy pins are deliberately rejected. CVA manifests expose six affective keys, v1.1 adds description and v2/v3 add general. No CVA dedicated roast-note field exists.
 
 Implementation/evidence/DoD, independent disposition and protected release references pending PM approval and scoped work. Changelog intent: expanded sample drawers keep all supported notes visible with truthful empty states and original saved text. No physical verification or pilot readiness implied.
+
+
+### Working review corrections
+
+Reviewer identified two pre-handoff issues, corrected within approved scope: additional populated canonical groups now require manifest field support (v1 must not acquire general text); Legacy pin changes use render-owned generation identity, preventing A-ready→B-pending→A from reviving the earlier snapshot before a fresh A request succeeds. Actual-card regressions cover both. No global projection, source API or freshness policy rewrite.

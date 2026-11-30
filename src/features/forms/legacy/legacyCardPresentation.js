@@ -7,7 +7,7 @@ const QUALITY_FIELDS = [
 ];
 const BEAN_TYPES = [['moldy', 'Mouldy', 'defect-mouldy'], ['phenolic', 'Phenolic', 'defect-phenolic'], ['potato', 'Potato', 'defect-potato'], ['otherBean', 'Other', 'defect-other-bean']];
 const ROAST_TYPES = [['underdeveloped', 'Underdeveloped', 'defect-underdeveloped'], ['baked', 'Baked', 'defect-baked'], ['unevenRoast', 'Uneven roast', 'defect-uneven-roast'], ['overdeveloped', 'Overdeveloped', 'defect-overdeveloped']];
-const text = value => typeof value === 'string' ? value.trim() : '';
+const text = value => typeof value === 'string' && value.trim() ? value : '';
 function defectDescriptions(masks, types) {
   return types.flatMap(([key, label, icon]) => {
     const cups = masks?.[key];

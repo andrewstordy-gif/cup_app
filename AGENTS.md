@@ -32,6 +32,7 @@ Use the Home and Cupping screens as visual references. Preserve the established 
 
 - Prefer existing theme tokens, shared components, and established component patterns.
 - Do not introduce arbitrary colours, spacing values, border radii, button treatments, or typography styles. Check the style guide first and update it with any genuinely new approved pattern.
+- In every expandable cupping drawer, retain every notes field supported by its trusted pinned form even when empty. Only a successful current read may show `No notes saved yet.`; loading/unavailable are distinct. Preserve original saved text and source attribution, derive no pills from placeholders, and never invent unsupported fields or weaken privacy guards.
 - Keep sample colours as small identification markers, not large backgrounds.
 - Use flavour-pill colours only for recorded flavour data.
 - When touching an older screen, move it incrementally toward the style guide without changing unrelated behaviour.

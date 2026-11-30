@@ -13,6 +13,8 @@ import { KeywordPillRow } from '../../cupping/components/KeywordPillRow';
 import { findFlavourKeywordPills } from '../../cupping/data/flavourKeywords';
 import { legacyCardPresentation, legacyCardScoreLayout, recordLegacyScoreMeasurement, LEGACY_SCORE_PATTERN } from './legacyCardPresentation';
 
+import { notePinKey, supportedNotes } from '../../cupping/components/sampleNotePresentation';
+
 function Section({ title, children, scale, gap = spacing.sm }) {
   return <View style={[styles.section, { padding: 14 * scale, gap }]}>
     {title ? <Text style={styles.heading}>{title}</Text> : null}{children}
@@ -36,28 +38,37 @@ function DefectPills({ defects, scale }) {
 // Legacy has seven exact quarter-point marks, not CVA's eight integer ratings.
 export function LegacySampleCard({ sample, index, status, scale = 1, fontScale = 1,
   sessionId = null, refreshKey = null, readSavedAssessment, onPress, onRemove,
-  canRemove = false, showRemove = false, inactive = false, defaultExpanded = false }) {
+  canRemove = false, showRemove = false, inactive = false, formPin = null, defaultExpanded = false }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [snapshot, setSnapshot] = useState(null);
   const [retry, setRetry] = useState(0);
   const [rowWidth, setRowWidth] = useState(0);
   const sampleId = sample.id;
+  const pinKey = notePinKey(formPin);
+  const [storedPinContext, setPinContext] = useState({ key: pinKey });
+  let pinContext = storedPinContext;
+  if (storedPinContext.key !== pinKey) {
+    pinContext = { key: pinKey };
+    setPinContext(pinContext);
+  }
+  const noteFields = supportedNotes(formPin, 2, sessionId);
+  const supportsNote = id => noteFields.some(field => field.id === id);
   const canRead = Boolean(!inactive && sessionId && sampleId && readSavedAssessment);
   useEffect(() => {
     if (!canRead) return undefined;
     let cancelled = false;
-    const context = { sessionId, sampleId, status, refreshKey, retry, reader: readSavedAssessment };
+    const context = { pinContext, sessionId, sampleId, status, refreshKey, retry, reader: readSavedAssessment };
     Promise.resolve().then(() => cancelled ? null : readSavedAssessment(sessionId, sampleId)).then(saved => {
       if (!cancelled) setSnapshot({ ...context, saved });
     }).catch(() => {
       if (!cancelled) setSnapshot({ ...context, failed: true });
     });
     return () => { cancelled = true; };
-  }, [canRead, sessionId, sampleId, status, refreshKey, retry, readSavedAssessment]);
+  }, [canRead, pinContext, sessionId, sampleId, status, refreshKey, retry, readSavedAssessment]);
 
   // Hide old data during render, before effect cleanup can run. A note-only
   // edit still replaces the parent's status snapshot/presentation revision.
-  const current = canRead && snapshot?.sessionId === sessionId && snapshot?.sampleId === sampleId &&
+  const current = canRead && snapshot?.pinContext === pinContext && snapshot?.sessionId === sessionId && snapshot?.sampleId === sampleId &&
     snapshot?.status === status && snapshot?.refreshKey === refreshKey && snapshot?.retry === retry &&
     snapshot?.reader === readSavedAssessment ? snapshot : null;
   const presentation = legacyCardPresentation(current?.saved);
@@ -160,8 +171,8 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           <Text style={styles.value}>Retry</Text>
         </Pressable> : null}
       </View> : null}
-      <NoteSection title="Fragrance / Aroma" note={presentation.aromaNotes} placeholder={notesPlaceholder} scale={scale} />
-      <NoteSection title="General notes" note={presentation.generalNotes} placeholder={notesPlaceholder} scale={scale} />
+      {supportsNote('aroma_qualities') ? <NoteSection title="Fragrance / Aroma" note={presentation.aromaNotes} placeholder={notesPlaceholder} scale={scale} /> : null}
+      {supportsNote('notes') ? <NoteSection title="General notes" note={presentation.generalNotes} placeholder={notesPlaceholder} scale={scale} /> : null}
       {presentation.beanDefects.length || presentation.scoredDefect ? <Section title="Bean defects" scale={scale}>
         <DefectPills defects={presentation.beanDefects} scale={scale} />
         {presentation.scoredDefect ? <Text style={styles.state}>{presentation.scoredDefect}</Text> : null}
@@ -171,14 +182,14 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           <Text style={styles.state}>{check.label}</Text><Text style={styles.value}>{check.value ?? '—'}</Text>
         </View>)}
       </Section> : null}
-      {presentation.roastNotes || presentation.roastDefects.length ? <Section scale={scale}>
-        {presentation.roastNotes ? <><Text style={styles.heading}>Roast notes</Text><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.roastNotes}</Text></> : null}
+      {supportsNote('roast_level_note') || presentation.roastDefects.length ? <Section scale={scale}>
+        {supportsNote('roast_level_note') ? <><Text style={styles.heading}>Roast notes</Text><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.roastNotes || notesPlaceholder}</Text></> : null}
         {presentation.roastDefects.length ? <><Text style={styles.heading}>Roast defects</Text>
           <DefectPills defects={presentation.roastDefects} scale={scale} />
           <Text style={styles.state}>Recorded observation · no score deduction</Text>
         </> : null}
       </Section> : null}
-      {presentation.defectNotes ? <Section title="Defect notes" scale={scale}><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.defectNotes}</Text></Section> : null}
+      {supportsNote('defect_description') ? <Section title="Defect notes" scale={scale}><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.defectNotes || notesPlaceholder}</Text></Section> : null}
       {presentation.final ? <Section scale={scale} gap={0}>
         <ScoreInformation paragraphs={[presentation.resultLabel, presentation.extendedNote]} {...scoreInformation} />
         <Text style={[styles.score, { marginTop: 2 * scale }]}>{presentation.total}</Text>
