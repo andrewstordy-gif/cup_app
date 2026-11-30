@@ -1,6 +1,6 @@
 # UI-SESSION-COPY-001 — Quiet routine Session Details footer copy
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner screen check pending. PM approved cab4da4 before implementation. Owner approved removing passive read-only footer explanations and routine Loaded saved session message on both forms. Record cab4da4 preceded all source edits; PM explicitly approved its scope before implementation.
+- **Status:** Protected PR38 merged; exactpostmerge software PASS,30 November2026. Owner screen check pending. PM approved cab4da4 before implementation. Owner approved removing passive read-only footer explanations and routine Loaded saved session message on both forms. Record cab4da4 preceded all source edits; PM explicitly approved its scope before implementation.
 - **Product Specification references:** PRODUCT_SPEC §6.8 per-session role/permissions/local state and blind identity; FR-013/014/035. UI_STYLE_GUIDE quiet professional language and existing feedback/actions. Removing passive explanation does not change access policy.
 - **Technical specification references:** N/A, no protocol/scoring/data/storage contract change. Existing operating model and task template followed.
 - **Objective:** Remove normal other-profile and tasting-started read-only explanation paragraphs at bottom of shared Session Details, and routine successful-load notification. Keep useful checking/failure feedback and all actionable operation guidance, errors and confirmations.
@@ -70,6 +70,13 @@ Prospective and exactpostmerge checks remain separately required. No native/devi
 - Independent findings/resolution/handoff: author handoff PASS; independent outcome and protected release remain pending. No self-approval or completed-release claim.
 
 ## Final references
+
+### Protected integration / exactpostmerge evidence
+
+- [PR38](https://github.com/andrewstordy-gif/cup_app/pull/38) merged exact final head **ea7369891eb16fb96d2518eeb97ef6240e68c839** into unchanged live main **565b1e7f2f499b23201e85eb16d2859625f21d44**. Final task-only delta from testeda5a1947 preserved source/probes/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not treated as approval. Durable independent8640938/executed gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Initial ordinary gh merge transiently returned401; read-only auth/PR/main checks confirmed authenticated personal account, PR stillopen and base/head unchanged. One retry of same normal head-matched command succeeded without token changes/bypass/directmainpush. Exact merge **5bdf765c05e5883c534eec915720dd67ba6e782f**, parents565b1e7/ea736989, tree **6aeb214d03eee7cfd8894cd9da2f9e0774d27681**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: local-tasting-ui, draft-recovery-load and pending-blind-card **all three PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **9f3566ca3668e4e24306e6c46b73948487f935328fac15c8bde191f0b7fdd356**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-session-copy-001-prospective/output/ui-session-copy-001-release/postmerge-* and postmerge.jsbundle. No unrelated tests.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro refreshed. Release Manager made no device/server/native/install/data operation. Actual owner screen appearance/VoiceOver/NFC/pilot unverified; Sessionslist futuredesign outside scope. Postmerge task evidence retained on branch; main holds premerge approval snapshot.
 
 ### Release preparation
 
