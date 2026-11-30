@@ -415,6 +415,24 @@ Sleeping-cup dialog:
 - Secondary action: `QUICK CUPPING`
 - Use the newer blue/charcoal button language.
 
+### Sessions list — Quiet rows
+
+Use quiet horizontal divider rows rather than outlined floating cards. Actual
+session names wrap using text_body18; form/type, existing secondary code and
+date use text_secondary_body15, with the existing caption12 status badge.
+Keep public title/form/type/date/state legible and never substitute coffee
+identity or treat generated Session N code as a user note. Form labels come
+only from validated loaded session pins; unsupported pins get no guessed form.
+Open content and delete are sibling controls with at least44-point targets;
+use neutral pressed opacity, flexible row content and a wrapping date/state
+line. Use18×layout-scale vertical open padding, spacing.xs content gaps and the
+existing16×scale list inset. Typography is never responsively scaled.
+Retain search, original deletion warning/handlers and Add Session. The row's
+explicit accessibility label includes public form/type/date/state and truthful
+modeled upload status. Omit only the visual routine Not uploaded paragraph;
+other meaningful modeled status remains visible. Add no storage caption or
+invented queued/acknowledged indication. Shared Header/Footer/Badge stay intact.
+
 ### Active Session Rows
 
 Use a restrained, information-dense layout:
