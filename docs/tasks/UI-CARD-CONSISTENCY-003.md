@@ -23,4 +23,25 @@ Use CVA styling, not the previous audit's Legacy recommendation. After this note
 
 ## Handoff / review / DoD / release
 
-Pending exact source/visual/probe/bundle evidence, operating-model DoD PASS/N/A rationales, independent disposition, changelog note and prospective/PR/main/postmerge references. Stage1 owner check is evidence above; Stage2 actual phone appearance pending. No fullV1/pilot/VoiceOver/NFC certification.
+Implementation ready for exact-source validation; independent review/integration pending.
+
+### Author handoff
+
+- Task2a9e3ed preceded all changes. Interrupted edits were inspected and preserved before resuming; no tests or bundle had started before that interruption. Only existing Legacy note style and three rendered note-radius assignments changed, plus bounded guide/task. No test/helper/framework/shared file edits.
+- Existing Fragrance / Aroma and General note boxes, their Stage1 placeholders, optional Defect notes and optional Roast notes now use the exact CVA reference treatment: inherited text_secondary_body15/600/inkSoft, letterSpacing0, panel background, padding12, radius10×scale. Typography remains unscaled.
+- Every note field, placeholder state, descriptor source/palette/gap, optional section, heading, container, final score, header/score/info geometry, icon, handler and read/context path remains unchanged. No data/scoring/persistence/inputs/NFC/native changes. Future icon and CVA stages remain outside this task and await separate checkpoints.
+- No new style-mirroring tests; existing actual Legacy+CVA probes and candidate-source JS bundle provide proportionate regression evidence, with independent empty/filled/enlarged source visual review.
+- Changelog-worthy: Legacy read-only note boxes now use CVA-matching text and neutral surfaces, including saved defect/roast notes, without changing saved content or note state behavior.
+
+### Validation / limits
+
+Exact source/two probe/bundle evidence follows after stable commit. Independent actual-source320/390/enlarged empty/filled review pending. Stage1 owner checks are recorded above; Stage2 phone appearance is still pending. No phone/VoiceOver/NFC/pilot certification, native build/install/Metro/data operation or later-stage implementation.
+
+### Author Definition of Done
+
+- Acceptance/existing automated regressions/bundle: pending exact-source evidence below. New style-mirroring tests N/A for this low-impact reversible styling change; existing semantic/lifecycle probes retained.
+- Scope/no unrelated refactoring/product changes: PASS, note styling only. Guide updated; behavioral/protocol contract docs N/A, unchanged.
+- UI/accessibility: existing CVA typography and neutral colours, no font scaling, no clipping rules; independent source visual review pending. Physical phone/VoiceOver N/A at author software gate and explicitly unverified.
+- Security/privacy/reliability/data-loss changes N/A: no data/access/read/context/handler mutations. Existing card boundary regressions still run; broader SQLite/NFC suites N/A per approved proportionate gates.
+- Independent findings, prospective and exactpostmerge gates pending reviewer/Release Manager; no gate waived.
+- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Later stages held until owner check.

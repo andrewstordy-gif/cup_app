@@ -474,8 +474,10 @@ Active expanded Legacy cards retain both core Fragrance / Aroma and General
 notes surfaces even when empty. A successful current saved read may show
 `No notes saved yet.`; loading and unavailable states must be labelled as such,
 never misrepresented as empty. Derive no descriptor pills from placeholders.
-This first consistency stage retains current Legacy styling; later CVA-style
-visual alignment waits for a separate owner checkpoint.
+Legacy note surfaces now match the CVA reference: `text_secondary_body` (15/600,
+inkSoft), letter spacing 0, panel background, padding 12 and radius 10×layout scale.
+Apply this only to note summaries, including existing saved Defect/Roast notes;
+other card styling remains a separately checked stage.
 Legacy expanded drawers label identity and process separately. Fragrance /
 Aroma and General notes retain their distinct saved sources, neutral note
 surfaces and source-local dictionary-coloured descriptor pills. Derive pills
