@@ -24,6 +24,12 @@
 - Clean yield/durable independent QA/UX/privacy/read-boundary PASS **7a483304febd81b6ab55dc4a1111c96b519d9c42** verified for finalsource **b6a4b8d998c64164955bdfc24368ba747d1a57b9**, authordocs0ac5338; sparse/array-row finding resolved. PM conditional go fulfilled. Fresh main **162fd3f3558e3ed6a5e95f2c9fe98cec4221833a** unchanged. Only scoped changelog/task release edits; source/probe/guide unchanged.
 - Prospective/exactpost gates: actual screen/namevisibility/unchanged UI-onlyparity plus explicit JSbundle. No newqueries/selection/search-policy or broadSQLite/native/data/device/server action; owner count appearance remains pending after PM normalmain/Metro delivery.
 
+### Prospective validation / software approval
+
+- Isolated prospective **1bf47f9bd4954acec665734792297b330112bc15** validated before main changed against fresh main **162fd3f3558e3ed6a5e95f2c9fe98cec4221833a**, an ancestor. Candidate/prospective merge tree both **6d13234c727b0c045a81dff605aa6a08e6f3353e**, no conflict/material source change.
+- Verified Node22 **all three assigned checks PASS** (actualscreen/namevisibility/UI-onlyparity, noSQLitematrix). Explicit candidate-relative iOSJSbundle **PASS**, SHA256 **a9f14c04e83726d823b976388285e6d228be7b9846e7f49c2a4a845b6311a0a5**, matches independent source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under prospective output/ui-sessions-005-release.
+- Integration approval/software DoD **PASS** scoped count-source acceptance/meaningful helper/actualscreen regressions/current checks/bundle, independent QA/UX/privacy and source-row visuals with limits, bounded guide, resolved sparse-row finding, no unrelated changes, clean history/handoffs/changelog. New queries/storage/membership/ownership/scoring/protocol/native/NFC/broaderDB gates **N/A**, none changed. Owner appearance/VoiceOver/NFC/fullV1 unverified; defensive largecount layout not capacity claim. Final task-only evidence preserves source/probe/guide/changelog; protected exacthead/base/exactpost mandatory.
+
 Implementation held for PM approval. Exact-source tests/bundle/DoD, separate reviewer disposition and protected release references follow. Changelog intent: Sessions rows show truthful distinct local membership sample count with form details, preserving creator assigned roster versus participant included membership semantics. No data/selection change.
 
 ### Author handoff — 30 November 2026
