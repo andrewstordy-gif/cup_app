@@ -1,6 +1,6 @@
 # UI-SESSIONS-004 — Sample-count design proposal
 
-- **Status:** Design only; owner requests a proposal, 30 November2026. Implementation not authorized by this record.
+- **Status:** Owner approved With form details and explicitly requested implementation. UI-SESSIONS-005 integrated through PR47 at main b3337a10005177560c74b7f189cc27de945ac8bf; owner phone-count check pending. Original design phase below is historical.
 - **Authority:** PRODUCT_SPEC §6.8 independent local session membership and truthful UI; approved Quiet rows and UI-SESSIONS-003 ordinal removal; existing UI style guide.
 - **Objective:** Add a quiet `N samples` count to each existing Quiet rows list item, with correct singular/zero wording and accessible text. Compare placement with form/type versus alongside date/state, without restoring generated ordinal or storage captions.
 - **Scope:** PM-owned thread visualization and this design record only. No app source, repository/data API, phone, Metro, release or persistent cupping-data changes.
@@ -10,6 +10,8 @@
 - **Acceptance:** Two focused Quiet rows placement variants; no new large badge or icon; original date/state/name/form/type/delete/search/Add visible, count text wraps on small widths and enlarged text. Design evidence and owner choice follow.
 
 ## Handoff
+
+**Implementation checkpoint,30 November:** Owner chose With form details after the stress preview. UI-SESSIONS-005 implements that placement, with distinct saved local creator-roster count (including unscanned own-tasting samples) versus participant currently included local membership; no announced host total, cup count, completion count or new queries. Independent QA/UX/privacy and source-layout review, prospective current-main and exact postmerge three-probe/JS-bundle checks passed. Normal Metro checkout is synchronized to b3337a1. Native count appearance remains for Andrew to verify; this is not full V1/pilot acceptance. Earlier design-only/unstarted descriptions refer to the proposal stage, not current progress.
 
 **Owner-requested stress test,30 November:** Test both placements with long spaced and unbroken/multilingual session names, deliberately exaggerated sample counts, zero/singular wording, narrow widths and200% row text. No absolute finite maximum is claimed without a source limit; this is defensive prototype layout testing, not a new product capacity promise. Keep original normal examples available separately; author a stress-preview copy and record failures/corrections and actual test widths.
 

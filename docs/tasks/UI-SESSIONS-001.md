@@ -11,6 +11,8 @@
 
 ## Handoff / evidence
 
+**Implementation progress,30 November:** Quiet rows integrated via UI-SESSIONS-002/PR45/main62c93fb; generated ordinal labels removed via UI-SESSIONS-003/PR46/main162fd3f without changing real names/stored public references. Owner then approved With form details sample-count proposal (UI-SESSIONS-004), implemented as UI-SESSIONS-005/PR47/mainb3337a10005177560c74b7f189cc27de945ac8bf after independent and protected integration gates. Current screen remains Quiet rows, no storage caption/generated SessionN, with local sample counts. Owner phone appearance/count interaction checkpoints remain open; mockup alternatives below are design history, not unimplemented approved runtime scope.
+
 **Owner design choice,30 November:** Andrew selects Quiet rows (“I think quiet rows is best for now”). Use the latest Quiet rows proposal, retaining removal of “Saved on this phone”. Compact cards and Grouped by date remain alternatives only. Next proposed implementation is a separately bounded Sessions-list visual task, preserving search, original session names/notes, form/type/date/state, deletion access/warnings, Add Session and truthful upload semantics. No app source changes or release action performed by recording this choice; normal implementation/review/protected-integration gates remain required.
 
 **Owner refinement,30 November:** Remove “Saved on this phone” from both mockup options for a cleaner screen. Applied to the shared template and removed unused label styling. Earlier storage-caption recommendation below is superseded; search, session states, simulated delete warning and other interactions are unchanged. This authorizes a mockup refinement only, not app implementation or any misleading upload status.
