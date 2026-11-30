@@ -23,6 +23,12 @@
 - Clean task yielded with durable independent PASS **3d43a9cea197649b0c47eed3ff692c9a14f01624** for source **b49cfaf2e74e8801cf582c3663cf6416e4bb0faf**, documentation8e546c2; conditional PM go fulfilled. Fresh main **a6e8b0f99cbee1ac5be3ebc8f2456b6efd7ec2cf** unchanged. Release Manager edits only scoped changelog/task; reviewed source/guide unchanged.
 - Proportionate required prospective/exactpost gates: existing Legacy+CVA card probes and explicit candidate JS bundle. SQLite/NFC/native/data/server/device actions N/A for no-data/no-flow visual change; owner phone appearance remains pending after PM normalmain/Metro37900 refresh.
 
+### Prospective validation / software approval
+
+- Isolated prospective **e8dbcfeec869ed544940e41f2d8dba83ead4d43d** checked before main changed against current main **a6e8b0f99cbee1ac5be3ebc8f2456b6efd7ec2cf**, an ancestor. Candidate/prospective merge tree both **24638a0f7b4ac135bb578568611a4d95d6b386ba**, no conflict or material change.
+- Verified Node22 existing Legacy+CVA actual-component probes **both PASS**; explicit candidate-relative iOS JS bundle **PASS**, SHA256 **b84d4c7aebb9702698f001124226bb1bda26fbc1eb1d5f5ce2f1c1b1654c0d94**, matches independent source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle under prospective output/ui-score-info-003-release.
+- Integration software approval **PASS**: independent3d43a9c/no findings, scoped acceptance/existing behavior checks, bundled icon/source visual UX/accessibility review with native limits, bundle, guide/changelog/handoffs/clean history. New style-mirroring tests **N/A** (reversible presentation covered by existing probes plus visual review). Contract/security/storage/NFC/native and broader SQLite gates **N/A** (no data/flow/runtime boundary changes). Actual phone touch/VoiceOver/appearance remains unverified. Exact protected head/base and postmerge gates still required; final task-only evidence preserves source/guide/changelog.
+
 Implementation complete at source b49cfaf2e74e8801cf582c3663cf6416e4bb0faf; independent review/release pending.
 
 ### Author handoff
