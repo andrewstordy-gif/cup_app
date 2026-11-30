@@ -32,6 +32,7 @@
 
 - Andrew reported **yes i see a box with "No notes saved yet"..** on the same first Legacy card after current main044a067/Metro46022 handoff. **PASS — empty General notes box visibly present.** This is owner physical appearance evidence for that observation only, not full-stage acceptance, loading/error behavior, NFC or VoiceOver certification.
 - Populated note/pill preservation owner check remains pending; PM is asking the next single step. **Later consistency stages remain held until that populated check.** No source/test/build/release/Metro/device rerun or operation accompanies this evidence-only update.
+- Subsequent owner checkpoint: Andrew answered **yes** to PM's populated notes/pills preservation check after the empty-box confirmation. **PASS — Stage1 empty and populated appearance checkpoint complete.** This supersedes the earlier pending populated check and permits the separately scoped Stage2 UI-CARD-CONSISTENCY-003; it does not certify NFC/VoiceOver or authorize unrecorded later stages. Evidence-only update, no reruns/runtime operations.
 
 ### Protected integration / exactpostmerge evidence
 
