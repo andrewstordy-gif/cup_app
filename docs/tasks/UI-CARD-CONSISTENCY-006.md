@@ -21,6 +21,11 @@
 
 ## Audit / handoff
 
+### Release preparation
+
+- Clean yield/durable independent QA/UX/privacy/version PASS **b1adb126d213194e0090e257212491ef5d5dca47** verified for finalsource **1eb9b3d147aad05b43e4c50734bf71c46a88bd97**, authordocs8d60633. Superseded0a6f928 not final approval. Unsupported extras, Legacy pin ABA and recorded-pill visibility findings all independently resolved. PM go fulfilled; fresh main **ec6beac56ec1586e4e4ceb62970fdde51729bda5** unchanged. Only scoped changelog/task release edits; source/tests/guide/AGENTS unchanged.
+- Required prospective/exactpost: existing CVA+Legacy probes, UI-only parity and explicit-source JSbundle. No broad SQLite/native/data/device/server operations. Owner supported-notes appearance pending; no global cvaNoteGroups/save/API change or unsupported pin reactivation claimed.
+
 Parent sessionForm already contains trusted loaded-session pin; neither canonical status nor unscored Legacy reader envelope exposes complete pin, so parent-only prop wiring is necessary. Existing canonical cvaNoteGroups filters empty values; local skeleton avoids altering global source/save/descriptor semantics. Current contract resolves Legacy4 only; historical Legacy pins are deliberately rejected. CVA manifests expose six affective keys, v1.1 adds description and v2/v3 add general. No CVA dedicated roast-note field exists.
 
 Implementation/evidence/DoD, independent disposition and protected release references pending PM approval and scoped work. Changelog intent: expanded sample drawers keep all supported notes visible with truthful empty states and original saved text. No physical verification or pilot readiness implied.
