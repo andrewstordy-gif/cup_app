@@ -19,6 +19,33 @@
 7. Exact-source scoped Legacy+CVA card probes, current participant parity, creator activation, pending blind and explicit candidate iOSJSbundle. Independent actual-source small-screen/enlarged dialog review with mock/browser/native limits stated. Preserve passed default WarningDialog consumers if optional prop added. No unrelated fixture repair. Durable independent PASS, prospective current-main gates before protected exact-head PR integration, exactpostmerge checks.
 8. PM sync clean normalmain and reload existingMetro37900 after release; no reinstall. Owner checks info button on Legacy then CVA; successful source bundle is not physical UI/VoiceOver/NFC acceptance. UI-LEGACY-009 appearance checkpoint and remaining CVA expanded stage remain open until user reports them.
 
+## Bounded implementation decisions
+
+- PM approved using the same neutral Modal/CloseButton/FullPageButton pattern in the new shared ScoreInformation, with a bounded scroll body. WarningDialog itself remains unchanged: its fixed Text body cannot safely fit long enlarged provenance, and a ScrollView inside Text would be invalid. No redesign/default-consumer change.
+- Reproduced creator activation, pending-blind and participant-parity loader failures: new ScoreInformation JSX is sent through their non-JSX helper loader, producing BABEL_PARSE_ERROR at ScoreInformation.js:34. As preauthorized above, add only the new ScoreInformation/useScoreInformation leaf mock to pending-blind's shared card mocks and creator activation's Legacy-specific loader. Preserve every assertion; real component/hook/modal is executed by Legacy+CVA focused probes. Participant parity inherits the pending-blind loader so requires no direct edit.
+
 ## Handoff / review / Definition of Done / release
 
-Pending. Record exact files, canonical content preservation/warning distinctions/context lifetime, tested source commits and commands, required DoD PASS/N/A rationales, findings/disposition and changelog note, prospective/PR/main/postmerge provenance and owner handoff. This JS-only change does not establish fullV1/pilot/encryption/NFC conformance or native accessibility certification.
+Implementation ready for exact-source validation and independent review.
+
+### Author handoff
+
+- Task22d5ab5 preceded source work. Both existing card Final score sections now use shared ScoreInformation and its render-context visibility hook. No accepted header/row/notes/scoring/source read changes. WarningDialog and all existing consumers unchanged. Only permitted card/probe/guide/task files, new shared component and reproduced leaf mocks changed.
+- Totals and compact physical-count/adapted captions stay visible. Legacy full resultLabel and extendedNote, and CVA full provenance, are passed unchanged into a conditionally mounted dialog only when requested. Historical/unsupported/unknown CVA header warnings remain visible through unchanged cvaCardHeaderPresentation. No new calculation, parsing or explanation invention.
+- Neutral existing info glyph uses icon_status token/44-point target beside the heading. Same neutral Modal/backdrop/CloseButton/FullPageButton pattern, with bounded shrinkable ScrollView body for long/enlarged explanations, explicit top-right close and Done plus backdrop/native-back dismissal. Closed explanation is absent from rendered/accessibility tree.
+- Dialog state stores only opaque object-identity symbols and primitive context identities/revisions, no response/coffee data. Render-time eligibility/context comparison suppresses and clears old open state on collapse, inactive, sample/status/revision changes and saved Legacy reply/CVA detail reply replacement. Late callbacks cannot display stale content; no new effects/reads/writes. Broader CVA lazy-cache and performance observations remain out of scope.
+- Focused tests execute the real shared component/hook/modal with native/control leaf hosts, not a mocked information component. Existing visible-provenance assertions now prove closed absence and exact on-demand reachability, including extended/zero/negative/adapted and historical cases. All dismissals, collapse/reopen, replacement and no-parent-action paths are covered. Compatibility probes only mock the newly imported leaf after reproduced parse failures, retaining all original assertions.
+- Changelog-worthy: both forms now keep long scoring provenance behind the Final score information control, retaining visible totals/adapted qualifiers and CVA safety warnings.
+
+### Validation / limitations
+
+Exact source/five probe/bundle evidence follows after stable commit. Actual native phone/VoiceOver/NFC not performed; no native build/install/Metro/data operation. Independent actual-source320/enlarged dialog review pending; software/browser evidence is not physical or pilot acceptance. Owner checks Legacy then CVA after PM-controlled integration.
+
+### Author Definition of Done
+
+- Acceptance, meaningful updated automated checks, existing relevant checks and candidate bundle: pending exact-source evidence below.
+- Scope/no unrelated behavior or refactoring: PASS. UI guide updated for approved info pattern. Contract/protocol changes N/A, none made.
+- UI/accessibility: existing neutral typography/icon/control tokens; conditional dialog and explicit accessible controls with scrolling. Independent visual/privacy review pending. Native accessibility certification N/A at author software gate and explicitly unverified.
+- Security/privacy/reliability: no data/access/network operations; inactive/context/result privacy tests retained and extended. Data-loss/persistence migration/NFC validation N/A because unchanged.
+- Independent findings, prospective and exact postmerge gates: pending reviewer/Release Manager, not waived.
+- Clean inspectable source history/handoff/changelog: implementation/evidence commits follow; note supplied above. Release Manager owns changelog.

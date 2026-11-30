@@ -7,6 +7,7 @@ import { colors } from '../../../theme/colors';
 import { spacing } from '../../../theme/spacing';
 import { typography } from '../../../theme/typography';
 import { getProcessLabel } from '../../cupping/constants/sessionDetails';
+import { ScoreInformation, useScoreInformation } from '../../cupping/components/ScoreInformation';
 import { KeywordPillRow } from '../../cupping/components/KeywordPillRow';
 import { findFlavourKeywordPills } from '../../cupping/data/flavourKeywords';
 import { legacyCardPresentation, legacyCardScoreLayout, recordLegacyScoreMeasurement, LEGACY_SCORE_PATTERN } from './legacyCardPresentation';
@@ -67,6 +68,7 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
     snapshot?.reader === readSavedAssessment ? snapshot : null;
   const presentation = legacyCardPresentation(current?.saved);
   const loading = canRead && !current;
+  const scoreInformation = useScoreInformation([!inactive && expanded && presentation.final, sessionId, sampleId, status, refreshKey, current]);
   const number = sample.sampleCode || sample.sampleNumber || index + 1;
   const name = sample.coffeeNameOrigin || 'Unnamed sample';
   const state = inactive ? 'Scan cup to include in your tasting' : loading ? 'Loading saved assessment…' :
@@ -173,9 +175,9 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           <Text style={styles.state}>Recorded observation · no score deduction</Text>
         </> : null}
       </Section> : null}
-      {presentation.final ? <Section title="Final score" scale={scale}>
-        <Text style={styles.score}>{presentation.total}</Text><Text style={styles.state}>{presentation.resultLabel}</Text>
-        {presentation.extendedNote ? <Text style={styles.state}>{presentation.extendedNote}</Text> : null}
+      {presentation.final ? <Section scale={scale}>
+        <ScoreInformation paragraphs={[presentation.resultLabel, presentation.extendedNote]} {...scoreInformation} />
+        <Text style={styles.score}>{presentation.total}</Text>
       </Section> : null}
     </> : null}
   </View>;

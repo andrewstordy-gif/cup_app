@@ -434,7 +434,7 @@ orientation measurements. Expanded Final score retains its 44-point metric.
 For scored Legacy cards, use a trailing caption `Adapted · N cup(s)` for valid
 non-five physical counts and `5 cups` for five. Derive the count from the
 validated saved result, never selected judgments; retain full canonical result
-and extended-scale provenance in expanded Final score. If the physical count
+and extended-scale provenance through the Final score information control. If the physical count
 is unavailable, keep the canonical label rather than inventing a count.
 CVA Session Details sample cards adopt the same numeric pattern for eight
 attributes (`FR`, `AR`, `FL`, `AF`, `AC`, `SW`, `MF`, `OV`) through an opt-in
@@ -447,15 +447,22 @@ with a neutral `Saved` status only for a supported committed final result. Use
 the same trailing physical-count caption as Legacy from the sample's validated
 1–8 cup count; never infer it from assessment selections. Keep historical,
 unsupported or unrecognised result warnings visible in the collapsed card.
-Full canonical scoring provenance belongs alongside expanded Final Score,
-including saved results available before explicit local session completion.
+Full canonical scoring provenance is available through the information control
+beside expanded Final Score, including results available before explicit local
+session completion.
 For either summary,
 retain full attribute names in accessibility labels. At enlarged text sizes,
 allow horizontal scrolling rather than clipping or shrinking precision. A
 separate 44-point chevron expands saved details; tapping the permitted header
 or score region opens the tasting form. Inactive cards show no saved scores or
 notes. Keep optional details grouped by their actual saved source, with roast
-details above the final score and its canonical result/provenance label.
+details above the final score. Both forms use a neutral info glyph beside the
+Final score heading with a minimum44-point touch target. Keep the total and
+compact adapted/count qualifier visible; put full canonical scoring explanation
+and Legacy extended-scale provenance in the on-demand, scrollable neutral dialog
+with top-right close and Done. Keep historical/unsupported/unknown CVA warnings
+visible in the ordinary header. Closed dialogs expose no hidden explanation,
+and collapse/inactive/sample/result context changes dismiss them immediately.
 Legacy expanded drawers label identity and process separately. Fragrance /
 Aroma and General notes retain their distinct saved sources, neutral note
 surfaces and source-local dictionary-coloured descriptor pills. Derive pills

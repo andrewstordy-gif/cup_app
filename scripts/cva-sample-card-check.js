@@ -67,11 +67,12 @@ function compile(file, source) {
   const mod = new Module(file, module); mod.filename = file; mod.paths = Module._nodeModulePaths(path.dirname(file));
   mod.require = request => {
     if (request === 'react') return react;
-    if (request === 'react-native') return { View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView',
+    if (request === 'react-native') return { View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', Modal: 'Modal',
       useWindowDimensions: () => ({ width: 390, height: 844, fontScale }), StyleSheet: { create: styles => styles } };
     if (request.endsWith('TypographyAuditText')) return { TypographyAuditText: 'Text' };
+    if (request.endsWith('full_page_button')) return { full_page_button: 'FullPageButton' };
     if (request.endsWith('AppIcon')) return { AppIcon: 'AppIcon' };
-    if (request.endsWith('IconButton')) return { IconButton: 'IconButton' };
+    if (request.endsWith('IconButton')) return { IconButton: 'IconButton', CloseButton: 'CloseButton' };
     if (request === '@expo/vector-icons/AntDesign') return 'AntDesign';
     if (request.endsWith('KeywordPillRow')) return { KeywordPillRow: 'KeywordPillRow' };
     if (request.endsWith('sessionDetails')) return { getProcessLabel: () => 'Washed (Wet)' };
@@ -192,7 +193,10 @@ async function main() {
     assert.equal(style(textNodes(label)[0].props.style).textAlign, 'right');
     assert.equal(textNodes(ordinary).length, 0, 'ordinary provenance is compact until expanded');
     all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render();
-    assert.equal(textNodes(props.status.resultLabel).length, 1, 'full interpretation provenance survives expanded');
+    assert.equal(textNodes(props.status.resultLabel).length, 0, 'full interpretation provenance is hidden until requested');
+    all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
+    assert.equal(textNodes(props.status.resultLabel).length, 1, 'full interpretation provenance is reachable on demand');
+    all(tree, node => node.props?.accessibilityLabel === 'Done')[0].props.onPress(); render();
     assert.equal(all(tree, node => node.props?.accessibilityLabel === 'Edit sample A1').length, 1);
     assert.equal(all(tree, node => node.props?.accessibilityLabel === 'Remove sample A1').length, 1);
   }
@@ -208,7 +212,9 @@ async function main() {
     assert.equal(textNodes(warning).length, 1); assert.equal(textNodes('Saved').length, 0);
     props = { ...props, status: { ...props.status, isComplete: false } }; render();
     all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render();
-    assert.equal(textNodes(warning).length, 2, 'warning survives both collapsed header and expanded result before completion');
+    assert.equal(textNodes(warning).length, 1, 'historical warning remains visible outside information');
+    all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
+    assert.equal(textNodes(warning).length, 2, 'full warning remains reachable before completion');
     props = { ...props, inactive: true }; render();
     assert.equal(textNodes(warning).length, 0); assert.equal(textNodes('Saved').length, 0);
     assert.equal(textNodes('88.75').length, 0);
@@ -231,16 +237,42 @@ async function main() {
   assert.equal(all(tree, node => node.props?.accessibilityLabel === 'Remove sample A1')[0].props.disabled, true);
   reset(); props = { ...base, defaultExpanded: true, status: { ...base.status, isComplete: false, finalScore: null,
     resultLabel: 'Unsupported saved calculation · total unavailable' } }; render();
+  assert.equal(textNodes('Unsupported saved calculation · total unavailable').length, 1);
+  all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   assert.equal(textNodes('Unsupported saved calculation · total unavailable').length, 2);
   assert.equal(textNodes('Final Score').length, 1, 'unavailable total retains expanded safety provenance');
   for (const value of [0, -8.5]) {
-    reset(); props = { ...base, status: { ...base.status, finalScore: value } }; render();
+    reset(); props = { ...base, defaultExpanded: true, status: { ...base.status, finalScore: value } }; render();
     assert.equal(textNodes('Saved').length, 1, 'finite canonical zero/negative final is saved');
+    const info = all(tree, node => node.props?.accessibilityLabel === 'About this score')[0];
+    assert.deepEqual([style(info.props.style).minWidth, style(info.props.style).minHeight], [44, 44]);
+    info.props.onPress(); render(); assert.equal(textNodes(ordinary).length, 1);
+    all(tree, node => node.props?.accessibilityLabel === 'Done')[0].props.onPress(); render();
   }
   reset(); props = { ...base, status: { ...base.status, isComplete: false }, defaultExpanded: true }; render();
-  assert.equal(textNodes(ordinary).length, 1, 'full provenance visible expanded without local completion');
+  assert.equal(textNodes(ordinary).length, 0, 'ordinary provenance stays on demand before local completion');
+  all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
+  assert.equal(textNodes(ordinary).length, 1, 'full provenance reachable without local completion');
   props = { ...props, sample: { ...props.sample, id: 'other', cupNumber: 5 }, status: { isComplete: false, finalScore: null } }; render();
   assert.equal(textNodes('Saved').length, 0); assert.equal(textNodes(ordinary).length, 0); assert(!json(tree).includes('Adapted ·'));
+  // Real shared dialog dismissals do not trigger card navigation/removal.
+  reset(); props = { ...base, defaultExpanded: true }; render();
+  for (const dismissal of ['Done', 'Close score information', 'Dismiss score information', 'native-back']) {
+    const beforeOpened = opened, beforeRemoved = removed;
+    all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress({ stopPropagation() {} }); render();
+    assert.equal(all(tree, node => node.type === 'Modal').length, 1);
+    if (dismissal === 'native-back') all(tree, node => node.type === 'Modal')[0].props.onRequestClose();
+    else all(tree, node => node.props?.accessibilityLabel === dismissal)[0].props.onPress({ stopPropagation() {} });
+    render(); assert.equal(all(tree, node => node.type === 'Modal').length, 0); assert.equal(textNodes(ordinary).length, 0);
+    assert.equal(opened, beforeOpened); assert.equal(removed, beforeRemoved);
+  }
+  all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
+  all(tree, node => node.props?.accessibilityLabel === 'Collapse sample')[0].props.onPress(); render();
+  all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render();
+  assert.equal(all(tree, node => node.type === 'Modal').length, 0);
+  all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
+  props = { ...props, status: { ...props.status, revision: 42 } }; render();
+  assert.equal(all(tree, node => node.type === 'Modal').length, 0, 'revision/status replacement suppresses old information synchronously');
   console.log('PASS CVA header saved/draft/count1/2/5/8/fallback/warnings/provenance/inactive/controls plus compact summary: two-decimal display-only1–9, immutable/per-item fill, exact default ScoreRow parity, actual parent opt-in/inactive/blind masking, native rotatedW/H bounds,48/56minimums, queued released-event/stale callbacks and normal/enlarged geometry. Software only; owner-phone acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
