@@ -326,14 +326,14 @@ export function CoffeeSampleCard({
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
                 <Text style={styles.notesBoxText}>{noteText(group.notes) || EMPTY_NOTE}</Text>
               </View>
-              <KeywordPillRow pills={noteText(group.notes) ? detailData.flavourObservations.filter(observation => observation.sourceField === group.key) : []} scale={scale} style={{ marginTop: spacing.sm * scale }} />
+              <KeywordPillRow pills={detailData.flavourObservations.filter(observation => observation.sourceField === group.key)} scale={scale} style={{ marginTop: spacing.sm * scale }} />
             </View>) : noteFields.some(field => field.id === "affective_notes") ? <><View>
               <Text style={styles.sectionLabel}>Fragrance / Aroma Notes</Text>
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
                 <Text style={styles.notesBoxText}>{fragranceAromaNotes || "No notes saved yet."}</Text>
               </View>
               <KeywordPillRow
-                pills={noteText(fragranceAromaNotes) ? fragranceAromaPills : []}
+                pills={fragranceAromaPills}
                 scale={scale}
                 style={{ marginTop: 8 * scale }}
               />
@@ -343,7 +343,7 @@ export function CoffeeSampleCard({
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
                 <Text style={styles.notesBoxText}>{flavourNotes || "No notes saved yet."}</Text>
               </View>
-              <KeywordPillRow pills={noteText(flavourNotes) ? flavourPills : []} scale={scale} style={{ marginTop: 8 * scale }} />
+              <KeywordPillRow pills={flavourPills} scale={scale} style={{ marginTop: 8 * scale }} />
             </View></> : null}
           </View>
 

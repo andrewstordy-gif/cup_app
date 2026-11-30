@@ -29,3 +29,5 @@ Implementation/evidence/DoD, independent disposition and protected release refer
 ### Working review corrections
 
 Reviewer identified two pre-handoff issues, corrected within approved scope: additional populated canonical groups now require manifest field support (v1 must not acquire general text); Legacy pin changes use render-owned generation identity, preventing A-ready→B-pending→A from reviving the earlier snapshot before a fresh A request succeeds. Actual-card regressions cover both. No global projection, source API or freshness policy rewrite.
+
+PM/reviewer clarification: placeholders must not generate descriptors; separately saved source-matched observations are independent recorded data and retain their previous visibility even when text is empty. Removed the preliminary text-presence guards around CVA saved observation rows and added canonical/historical empty-text plus saved-observation coverage.

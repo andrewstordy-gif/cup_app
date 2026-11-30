@@ -428,7 +428,7 @@ async function main() {
   detailRead = null; noteObservations = []; savedDefects = {};
   for (const [name, expected] of versions) {
     for (const blank of ['', ' \n\t ']) {
-      reset(); noteObservations = [{ keyword: 'not a recorded note', sourceField: 'fragrance_aroma' }]; props = { ...base, formPin: pinFor(name), defaultExpanded: true,
+      reset(); noteObservations = []; props = { ...base, formPin: pinFor(name), defaultExpanded: true,
         status: { ...base.status, noteGroups: [...Object.entries(NOTES).map(([key, label]) => ({ key, label: `${label} notes`, notes: blank })),
           { key: 'general_affective_notes', label: 'General tasting notes', notes: name.startsWith('cva-v1') ? 'UNSUPPORTED_GENERAL' : blank },
           { key: 'invented', label: 'UNSUPPORTED_LABEL', notes: 'UNSUPPORTED_TEXT' }] } };
@@ -439,10 +439,17 @@ async function main() {
       assert.equal(reads - beforeReads, 3);
     }
   }
-  reset(); savedDefects = {}; noteObservations = [{ keyword: 'stale', sourceField: 'Fragrance' }];
+  reset(); savedDefects = {}; noteObservations = [];
   props = { ...base, defaultExpanded: true, formPin: pinFor('cva-v1.1'), status: { ...base.status, canonicalCva: false } };
   render(); await settleDetails(); assert.equal(textNodes('No notes saved yet.').length, 3, 'historical summary retains its two sources and supported shared defect');
   assert(all(tree, node => node.type === 'KeywordPillRow').every(row => row.props.pills.length === 0));
+  for (const canonicalCva of [true, false]) {
+    reset(); const recorded = { keyword: 'independently saved apple', sourceField: canonicalCva ? 'fragrance_aroma' : 'Fragrance', colour: '#66BB6A' };
+    noteObservations = [recorded]; props = { ...base, defaultExpanded: true, status: { ...base.status, canonicalCva, noteGroups: [] } };
+    render(); await settleDetails();
+    const preserved = all(tree, node => node.type === 'KeywordPillRow').flatMap(row => row.props.pills);
+    assert.deepEqual(preserved, [recorded], 'empty note text cannot hide independently saved source-matched descriptors');
+  }
   reset(); noteObservations = [];
   const filledGroups = Object.entries(NOTES).map(([key, label]) => ({ key, label: `${label} notes`, notes: `  ${key} saved.\nSecond line.  ` }));
   filledGroups.push({ key: 'general_affective_notes', label: 'General tasting notes', notes: '  Mixed general source.  ' });
