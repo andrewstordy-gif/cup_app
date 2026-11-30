@@ -76,6 +76,12 @@ Prospective and exactpostmerge checks remain separately required. No native/devi
 - Clean yielded task/durable independent PASS **864093844bc88ef76a4f6c92a785db8ffc033400** verified for source **42d56f40460d5db513c6ae442cddd1b6d8e9cc97**, authordocsabfb93f; PM release go confirmed. Fresh main **565b1e7f2f499b23201e85eb16d2859625f21d44** unchanged. Release edits scoped changelog/task only; reviewed source/probes unchanged.
 - Required prospective/exactpost gates: local-tasting-ui, draft-recovery-load, pending-blind-card and explicit candidate iOSJSbundle. No unrelated card/DB/NFC tests/native/data/device/server operations. PM owns normalmain/Metro delivery and owner appearance; Sessionslist futuredesign excluded.
 
+### Prospective validation / software approval
+
+- Isolated prospective **a5a1947c0fc4e335455c75c0b0fd332fd36cd6c3** validated before main changed against freshly fetched main **565b1e7f2f499b23201e85eb16d2859625f21d44**, an ancestor. Candidate/prospective merge tree both **71fcda67a3c38a3e54de35ba48d76fa4593dda4e**, no conflict/material source change.
+- Verified Node22 **all three assigned probes PASS**: local-tasting-ui, draft-recovery-load, pending-blind-card. Explicit candidate-relative iOSJSbundle **PASS**, SHA256 **9f3566ca3668e4e24306e6c46b73948487f935328fac15c8bde191f0b7fdd356**, matches independent source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle under prospective output/ui-session-copy-001-release.
+- Integration approval/software DoD **PASS** scoped acceptance/meaningful actual-footer and load/cancellation tests/existing regressions/JSbundle, independent code/QA/UX/permission review, no unrelated changes, resolved findings/clean history/handoffs/changelog. Separate browser imagery/new guide **N/A** (only passive copy removed, no style/control/pattern change; actual JSX executed). New architecture/scoring/protocol/data/native/NFC/broader suites **N/A** (none changed). Owner actual appearance/VoiceOver unverified, no pilot claim. Final task-only approval evidence preserves source/probes/changelog; protected exacthead/base/exactpost gates remain mandatory.
+
 - **Author source commit:**42d56f40460d5db513c6ae442cddd1b6d8e9cc97.
 - **Final commit:** Pending independent review/release.
 - **Merge reference:** Pending.
