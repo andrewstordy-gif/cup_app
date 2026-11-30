@@ -398,7 +398,7 @@ async function main() {
   const sections = () => findAll(tree, node => node.type === 'View' && flatStyle(node.props?.style).borderTopWidth === 1);
   const textValues = node => findAll(node, child => child.type === 'Text').map(child => child.props.children[0]);
   const sectionNames = sections().map(section => textValues(section)[0]);
-  assert.deepEqual(sectionNames, ['Coffee name / Origin', 'Fragrance / Aroma', 'General notes', 'Bean defects', 'Defect notes', 'Cup assessment', 'Roast notes', 'Final score']);
+  assert.deepEqual(sectionNames, ['Coffee name / Origin', 'Fragrance / Aroma', 'General notes', 'Bean defects', 'Cup assessment', 'Roast notes', 'Defect notes', 'Final score']);
   const byTitle = title => sections().find(section => textValues(section)[0] === title);
   assert(textValues(byTitle('Coffee name / Origin')).includes('Process'));
   const pillColours = title => findAll(byTitle(title), node => node.type === 'View')
@@ -447,7 +447,7 @@ async function main() {
   const lateRich = deferred();
   props = { ...props, refreshKey: 'refresh-rich', readSavedAssessment: () => lateRich.promise };
   render(); assert.equal(findAll(tree, node => node.type === 'Modal').length, 0, 'snapshot replacement immediately suppresses old information'); runEffects(); await flush();
-  for (const secret of ['Floral floral', 'Phenolic · Cups', 'Flat dull roast', '#E61E8A']) assert(!strings(tree).includes(secret), 'new context hides previous note/pill/defect during loading');
+  for (const secret of ['Floral floral', 'Phenolic · Cups', 'Flat dull roast', 'Shared bean or roast description.', '#E61E8A']) assert(!strings(tree).includes(secret), 'new context hides previous note/pill/defect during loading');
   props = { ...props, sample: { ...props.sample, id: 'new-sample' }, readSavedAssessment: () => Promise.resolve({ response: { notes: 'Plain draft note' }, complete: false }) };
   render(); runEffects(); await flush(); render();
   lateRich.resolve(rich); await flush(); render();
@@ -490,6 +490,36 @@ async function main() {
   props = { ...props, inactive: true }; render(); runEffects();
   assert.equal(sections().length, 0, 'inactive cards retain note suppression');
   assert(!strings(tree).includes('Saved notes unavailable.')); assert(!strings(tree).includes('No notes saved yet.'));
+
+  // Shared description preserves original bytes and is independent of selected
+  // types. Dedicated roast notes remain a different saved source.
+  for (const description of [undefined, null, 42, {}, '', '  \n\t ', '  Apple, shared bean or roast note.\nExact second line.  ']) {
+    hooks = []; cursor = 0; effects = []; stateQueue = []; deferUpdaters = false;
+    const snapshot = saved(2);
+    Object.assign(snapshot.response, { defect_description: description, roast_level_note: 'Dedicated roast source',
+      bean_defect_type_masks: {}, roast_defect_type_masks: {} });
+    const beforeBytes = JSON.stringify(snapshot); freeze(snapshot); let descriptionReads = 0;
+    props = { ...props, inactive: false, defaultExpanded: true, sessionId: 'description-session',
+      readSavedAssessment: () => { descriptionReads++; return Promise.resolve(snapshot); } };
+    render(); assert(!strings(tree).includes('Defect notes')); runEffects(); await flush(); render();
+    const present = typeof description === 'string' && description.trim().length > 0;
+    assert.equal(Boolean(byTitle('Defect notes')), present);
+    if (present) {
+      assert(textValues(byTitle('Defect notes')).includes(description), 'original multiline whitespace bytes preserved');
+      assert(!strings(byTitle('Roast notes')).includes(description), 'shared description is not roast-attributed');
+      assert(textValues(byTitle('Roast notes')).includes('Dedicated roast source'));
+      assert.equal(findAll(byTitle('Defect notes'), node => node.type === 'AppIcon').length, 0);
+      const names = sections().map(section => textValues(section)[0]);
+      assert(names.indexOf('Cup assessment') < names.indexOf('Roast notes'));
+      assert.deepEqual(names.slice(-3), ['Roast notes', 'Defect notes', 'Final score']);
+      props = { ...props, readSavedAssessment: () => Promise.reject(Error('PRIVATE_DESCRIPTION_ERROR')) };
+      render(); assert(!strings(tree).includes(description)); runEffects(); await flush(); render();
+      assert(!strings(tree).includes(description)); assert(!strings(tree).includes('PRIVATE_DESCRIPTION_ERROR'));
+      props = { ...props, inactive: true }; render(); runEffects(); assert(!strings(tree).includes(description));
+    }
+    assert.equal(descriptionReads, 1, 'description adds no reads');
+    assert.equal(JSON.stringify(snapshot), beforeBytes, 'all source values stay immutable');
+  }
 
   // Match CVA's mount-only default; later props never override user toggles.
   for (const initial of [undefined, false, true]) {
