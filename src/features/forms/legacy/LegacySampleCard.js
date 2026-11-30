@@ -21,7 +21,7 @@ function Section({ title, children, scale }) {
 // Descriptors are a read-only view of this exact committed note source.
 function NoteSection({ title, note, placeholder, scale }) {
   return <Section title={title} scale={scale}>
-    <Text style={styles.notes}>{note || placeholder}</Text>
+    <Text style={[styles.notes, { borderRadius: 10 * scale }]}>{note || placeholder}</Text>
     <KeywordPillRow pills={note ? findFlavourKeywordPills(note) : []} scale={scale} />
   </Section>;
 }
@@ -164,14 +164,14 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
         <DefectPills defects={presentation.beanDefects} scale={scale} />
         {presentation.scoredDefect ? <Text style={styles.state}>{presentation.scoredDefect}</Text> : null}
       </Section> : null}
-      {presentation.defectNotes ? <Section title="Defect notes" scale={scale}><Text style={styles.notes}>{presentation.defectNotes}</Text></Section> : null}
+      {presentation.defectNotes ? <Section title="Defect notes" scale={scale}><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.defectNotes}</Text></Section> : null}
       {presentation.hasSavedResponse ? <Section title="Cup assessment" scale={scale}>
         {presentation.checks.map(check => <View key={check.key} style={styles.checkRow}>
           <Text style={styles.state}>{check.label}</Text><Text style={styles.value}>{check.value ?? '—'}</Text>
         </View>)}
       </Section> : null}
       {presentation.roastNotes || presentation.roastDefects.length ? <Section scale={scale}>
-        {presentation.roastNotes ? <><Text style={styles.heading}>Roast notes</Text><Text style={styles.notes}>{presentation.roastNotes}</Text></> : null}
+        {presentation.roastNotes ? <><Text style={styles.heading}>Roast notes</Text><Text style={[styles.notes, { borderRadius: 10 * scale }]}>{presentation.roastNotes}</Text></> : null}
         {presentation.roastDefects.length ? <><Text style={styles.heading}>Roast defects</Text>
           <DefectPills defects={presentation.roastDefects} scale={scale} />
           <Text style={styles.state}>Recorded observation · no score deduction</Text>
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   expand: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   section: { borderTopWidth: 1, borderTopColor: colors.border, gap: spacing.sm },
   heading: { ...typography.text_caption, color: colors.inkSoft },
-  notes: { ...typography.text_body, color: colors.ink, backgroundColor: colors.input, padding: spacing.sm, borderRadius: 8 },
+  notes: { ...typography.text_secondary_body, letterSpacing: 0, backgroundColor: colors.panel, padding: 12 },
   defectPills: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   defectPill: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: colors.border, maxWidth: '100%' },
   defectIcon: { backgroundColor: colors.input, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

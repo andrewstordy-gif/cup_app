@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CARD-CONSISTENCY-003 matches Legacy read-only note surfaces to CVA's
+  quieter text and panel treatment. Note content, placeholders and descriptor
+  pills retain their existing meaning. This second stage waits for its own
+  owner appearance check before further card changes.
+
 - UI-CARD-CONSISTENCY-002 keeps Legacy Fragrance / Aroma and General notes
   summary boxes visible when empty, with distinct loading/unavailable messages.
   Populated notes/pills and existing styling remain unchanged. Later visual
