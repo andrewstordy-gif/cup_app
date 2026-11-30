@@ -22,6 +22,7 @@ import {
 } from "../constants/sessionDetails";
 import { SessionStatusBadge } from "../../style-guide/components/SessionStatusBadge";
 import { isPinnedForm } from "../../forms/sessionFormRoute";
+import { sessionSampleCountLabel } from "./sessionSampleCount";
 import { projectSavedSessionIdentity } from "./savedSessionIdentity";
 
 function CuppingSessionCard({ item, scale, onPress, onDelete }) {
@@ -31,10 +32,10 @@ function CuppingSessionCard({ item, scale, onPress, onDelete }) {
         onPress={() => onPress(item)}
         style={({ pressed }) => [styles.sessionOpen, { paddingVertical: 18 * scale, gap: spacing.xs * scale }, pressed && styles.sessionCardPressed]}
         accessibilityRole="button"
-        accessibilityLabel={[`Open session ${item.title}`, item.formLabel, item.category, item.date, item.statusLabel, item.uploadStatusLabel].filter(Boolean).join(", ")}
+        accessibilityLabel={[`Open session ${item.title}`, item.formLabel, item.category, item.sampleCountLabel, item.date, item.statusLabel, item.uploadStatusLabel].filter(Boolean).join(", ")}
       >
         <Text style={styles.sessionTitle}>{item.title}</Text>
-        <Text style={styles.sessionCategory}>{[item.formLabel, item.category].filter(Boolean).join(" · ")}</Text>
+        <Text style={styles.sessionCategory}>{[item.formLabel, item.category, item.sampleCountLabel].filter(Boolean).join(" · ")}</Text>
         <View style={[styles.cardFooter, { gap: spacing.sm * scale }]}>
           <Text style={styles.sessionDate}>{item.date}</Text>
           <SessionStatusBadge status={item.statusLabel} />
@@ -110,6 +111,7 @@ export function CuppingSessionScreen({
               canManageSetup: access.canManageSetup,
               title: visibleIdentity.sessionName || row.sessionDisplayId || "Untitled Session",
               category: visibleIdentity.sessionType,
+              sampleCountLabel: sessionSampleCountLabel(presentation),
               formLabel: isPinnedForm(loadedSession, 1) ? "SCA CVA" : isPinnedForm(loadedSession, 2) ? "SCA Legacy" : "",
               status: row.status || "new",
               statusLabel,

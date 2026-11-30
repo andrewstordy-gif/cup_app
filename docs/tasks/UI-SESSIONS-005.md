@@ -1,6 +1,6 @@
 # UI-SESSIONS-005 — Local sample count with form details
 
-- **Status:** Proposed; canonical record before implementation, awaiting PM approval.
+- **Status:** PM approved record 95d1a8b before implementation.
 - **Authority/design:** Owner approves With form details and phone implementation; UI-SESSIONS-004 design at011000d and thread sessions-sample-count-proposal.html. PRODUCT_SPEC §6.8 local creator roster/independent participant membership and truthful privacy-preserving UI; existing Quiet rows guide.
 - **Base/branch/worktree:** clean main/origin `162fd3f3558e3ed6a5e95f2c9fe98cec4221833a`; `codex/ui-sessions-005-local-count`; `output/worktrees/ui-sessions-005`.
 - **Objective:** Quiet `0 samples`, `1 sample`, `N samples` beside existing form/type metadata and in spoken open-row label, counting local session membership only.
