@@ -1,6 +1,6 @@
 # UI-SESSION-COPY-001 — Quiet routine Session Details footer copy
 
-- **Status:** Prepared for PM approval,30 November2026. Owner approved removing passive read-only footer explanations and routine Loaded saved session message on both forms. Record committed BEFORE implementation; source edits wait explicit PM approval.
+- **Status:** PM approved cab4da4 before implementation,30 November2026. Owner approved removing passive read-only footer explanations and routine Loaded saved session message on both forms. Record cab4da4 preceded all source edits; PM explicitly approved its scope before implementation.
 - **Product Specification references:** PRODUCT_SPEC §6.8 per-session role/permissions/local state and blind identity; FR-013/014/035. UI_STYLE_GUIDE quiet professional language and existing feedback/actions. Removing passive explanation does not change access policy.
 - **Technical specification references:** N/A, no protocol/scoring/data/storage contract change. Existing operating model and task template followed.
 - **Objective:** Remove normal other-profile and tasting-started read-only explanation paragraphs at bottom of shared Session Details, and routine successful-load notification. Keep useful checking/failure feedback and all actionable operation guidance, errors and confirmations.
@@ -26,20 +26,20 @@
 
 - Source at565b1e7 contains one successful-load setter at screen line531 and one passive ownership footer conditional around2317. Actual read-only action errors at1032/1081/1488 are preserved. Existing dedicated draft-removal/reassignment guidance and scanStatusMessage rendering remain untouched.
 - Existing local-tasting-ui-check hardcodes both passive footer strings. Existing draft-recovery-load-check expects Loaded saved session on success and uses absence of that string as cancellation evidence. Update only the intended expectations; cancelled load must preserve a seeded status sentinel exactly, not pass a weakened empty-string comparison.
-- Minimal screen-only copy change. No style guide amendment needed because no design pattern changes. Initial record is not implementation approval; await PM confirmation.
+- Minimal screen-only copy change. No style guide amendment needed because no design pattern changes. PM explicitly approved cab4da4 as written before source implementation.
 
 ## Implementation handoff
 
-- **Files changed:** Task record only at preparation checkpoint.
-- **Implementation summary:** Pending PM approval; no source edits yet.
-- **Tests/checks run:** Clean normalmain/origin and isolated branch provenance verified. Implementation probes/bundle pending.
+- **Files changed:** Shared CuppingSessionDetailsScreen.js two copy locations; directly affected local-tasting-ui-check.js and draft-recovery-load-check.js; this record.
+- **Implementation summary:** Only normal passive ownership footer paragraphs suppressed; unresolved/current-failed ownership still renders original checking/retry copy. Successful-load setter now clears routine notification at the same existing point. Operational status renderers, same-prefix action denials, permissions, effects and recovery branches unchanged.
+- **Tests/checks run:** Actual footer JSX state table added to existing local UI probe for both forms: pending/mismatched/failed/current foreign/current started/owned/no-session plus action status/removal/reassignment feedback. Existing ActiveSessionScreen assertions retained. Recovery probe quiet-success expectation updated, cancellation now requires exact seeded-status preservation. Exact source/probes/bundle follow stable commit.
 - **Known limitations:** Shared source review/software checks do not establish phone or native accessibility behavior.
-- **Unresolved issues:** None; PM scope approval pending.
+- **Unresolved issues:** None from author implementation; independent review/integration pending.
 - **Changelog-worthy information:** Session Details omits passive read-only and routine successful-load paragraphs while retaining operational status/feedback.
 
 ## Tests and evidence
 
-Preparation only: normalmain/origin565b1e7f2f499b23201e85eb16d2859625f21d44 verified clean. Task-branch exact source/probe/bundle, prospective and postmerge evidence to follow after approval/implementation; none implied by this preparation.
+Normalmain/origin565b1e7f2f499b23201e85eb16d2859625f21d44 verified clean before isolation; record cab4da4 approved before source. Exact task-source/probes/bundle follow stable source commit. Prospective and exactpostmerge checks remain separately required. No native/device/data actions performed.
 
 ## Review findings
 

@@ -41,7 +41,7 @@ async function main(){
    const env=fixture(path.join(dir,`${form}-${kind}-${phase}.db`));await empty(env,form);let pending=null;
    if(kind==='addition')pending=await addition(env,form,phase);if(kind==='removal')pending=await removal(env,form,phase);
    for(const restart of [false,true]){if(restart)env.restart();const before=snapshot(env),loaded=fullLoad(env,form);await loaded.done();
-    assert.equal(loaded.h.setupAccess.canManageSetup,true,`${form}/${kind}/${phase} restored setup ownership`);assert.notEqual(loaded.h.setupAccess.failed,true);assert.equal(loaded.h.scanStatusMessage,'Loaded saved session.');assert.equal(loaded.h.sessionStatus,'new');assert.equal(loaded.h.writes.length,0);assert.equal(loaded.h.reads,0);assert.equal(loaded.h.cupReassignment,null);assert.equal(snapshot(env),before,'full reopen performs no member/code/history/journal writes');
+    assert.equal(loaded.h.setupAccess.canManageSetup,true,`${form}/${kind}/${phase} restored setup ownership`);assert.notEqual(loaded.h.setupAccess.failed,true);assert.equal(loaded.h.scanStatusMessage,'','successful load is quiet');assert.equal(loaded.h.sessionStatus,'new');assert.equal(loaded.h.writes.length,0);assert.equal(loaded.h.reads,0);assert.equal(loaded.h.cupReassignment,null);assert.equal(snapshot(env),before,'full reopen performs no member/code/history/journal writes');
     if(kind==='addition'){assert.equal(loaded.h.pendingAdditionRef.current.operationId,pending.operationId);assert.equal(loaded.h.pendingAdditionRef.current.phase,phase==='verified'?'verified':'check');assert.equal(loaded.h.pendingAdditionRef.current.writeCompleted,phase!=='staged');assert.equal(loaded.h.sheetCoffeeNameOrigin,'Restored coffee');assert.equal(loaded.h.sheetProcess,'2');assert.equal(loaded.h.sheetCupNumber,2);assert.equal(loaded.h.sheetCuppingMode,form===2?'open':'blind');}
     if(kind==='removal'){assert.equal(loaded.h.draftRemovalRef.current.operationId,pending.operationId);assert.equal(loaded.h.draftRemoval.phase,phase);assert.equal(loaded.h.pendingAdditionRef.current,null);}
    }env.sqlite.close();
@@ -79,7 +79,7 @@ async function main(){
   env.sqlite.close();
  }
  {const env=fixture(path.join(dir,'cancel-load.db'));await empty(env,1);await addition(env,1,'staged');const before=snapshot(env),get=env.repo.getCupReassignment;let view;
-  env.repo.getCupReassignment=async args=>{env.afterCommit(()=>view.cleanup());return get(args);};view=fullLoad(env,1);await view.done();assert.notEqual(view.h.setupAccess?.failed,true);assert.notEqual(view.h.scanStatusMessage,'Loaded saved session.');assert.equal(snapshot(env),before);assert.equal(view.h.writes.length,0);env.sqlite.close();}
+  env.repo.getCupReassignment=async args=>{env.afterCommit(()=>view.cleanup());return get(args);};view=fullLoad(env,1);view.h.scanStatusMessage='STATUS_BEFORE_CANCEL';await view.done();assert.notEqual(view.h.setupAccess?.failed,true);assert.equal(view.h.scanStatusMessage,'STATUS_BEFORE_CANCEL','cancelled load cannot overwrite an existing status');assert.equal(snapshot(env),before);assert.equal(view.h.writes.length,0);env.sqlite.close();}
  console.log('PASS red baseline/full actual Details effect then both-form plain/addition staged/written/verified/removal staged/writing/written/verified recovery before+after disk restart; no false ownership, duplicate/member/code/history or native effects; strict reassignment recovery and actor/current/incarnation/appearance/replacement/damaged-row races denied.');
 }
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});

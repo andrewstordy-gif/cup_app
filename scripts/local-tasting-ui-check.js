@@ -166,11 +166,51 @@ async function main() {
     assert.match(source, /<LocalTastingActions showCompletion=\{false\}/);
     assert.doesNotMatch(source, /onCompleted=/, 'assessment no longer owns session completion');
   }
-  for (const relative of ['src/features/cupping/screens/ActiveSessionScreen.js', 'src/features/cupping/screens/CuppingSessionDetailsScreen.js']) {
+  for (const relative of ['src/features/cupping/screens/ActiveSessionScreen.js']) {
     const source = fs.readFileSync(path.join(root, relative), 'utf8');
     assert.match(source, /Tasting has already begun, so session setup is read-only/);
     assert.match(source, /Session setup is read-only on this profile/);
   }
+  // Evaluate the actual shared Details footer JSX against ownership and
+  // operational states; copy cleanup must not suppress actionable feedback.
+  const details = fs.readFileSync(path.join(root, 'src/features/cupping/screens/CuppingSessionDetailsScreen.js'), 'utf8');
+  const detailsAst = parse(details, { sourceType: 'module', plugins: ['jsx'] });
+  const footerExpressions = [];
+  function collectFooter(node) {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'JSXExpressionContainer' && node.expression.type === 'ConditionalExpression' &&
+        node.expression.consequent.type === 'JSXElement' && node.expression.consequent.openingElement.name.name === 'Text') footerExpressions.push(node.expression);
+    for (const value of Object.values(node)) for (const child of Array.isArray(value) ? value : [value]) collectFooter(child);
+  }
+  collectFooter(detailsAst);
+  const selectedFooters = ['Checking local session ownership', 'Removal is unfinished', 'Cup reassignment is unfinished', 'scanStatusMessage'].map(fragment => {
+    const expression = footerExpressions.find(node => generate(node).code.includes(fragment)); assert(expression, fragment); return expression;
+  });
+  function renderFooter(state) {
+    return selectedFooters.map(expression => {
+      const code = transformSync(`const result = (${generate(expression).code});`, { babelrc: false, configFile: false, plugins: ['@babel/plugin-transform-react-jsx'] }).code;
+      return new Function('React', 'Text', 'styles', ...Object.keys(state), `${code};return result;`)(react, 'Text', {}, ...Object.values(state));
+    });
+  }
+  const failure = 'Local ownership could not be checked. Session setup is unavailable; reopen the session to retry.';
+  for (const form of [1, 2]) {
+    const base = { sessionId: 'current', ownsSavedSetup: false, setupAccess: { sessionId: 'current' }, draftRemoval: null, cupReassignment: null, scanStatusMessage: '', isLegacy: form === 2 };
+    for (const [access, expected] of [[null, 'Checking local session ownership…'], [{ sessionId: 'old', failed: true }, 'Checking local session ownership…'],
+      [{ sessionId: 'current', failed: true }, failure], [{ sessionId: 'current', isLocalCreator: false }, null], [{ sessionId: 'current', isLocalCreator: true, started: true }, null]]) {
+      const output = renderFooter({ ...base, setupAccess: access });
+      assert.equal(output[0]?.props.children[0] ?? null, expected);
+      assert(!JSON.stringify(output).includes('You can still'), 'passive read-only explanations are absent');
+    }
+    assert.equal(renderFooter({ ...base, ownsSavedSetup: true })[0], null);
+    assert.equal(renderFooter({ ...base, sessionId: null })[0], null);
+    for (const message of ['Failed to load session.', 'Session setup is read-only on this profile.', 'Session saved locally.', 'Cup verified successfully.']) {
+      const output = renderFooter({ ...base, scanStatusMessage: message }); assert.equal(output[3].props.children[0], message);
+    }
+    for (const phase of ['verified', 'writing']) assert(renderFooter({ ...base, draftRemoval: { phase } })[1]);
+    for (const purpose of ['direct', 'other']) assert(renderFooter({ ...base, cupReassignment: { purpose } })[2]);
+  }
+  assert.doesNotMatch(details, /Loaded saved session\./);
+  assert.match(details, /setScanStatusMessage\("Session setup is read-only on this profile\."\)/, 'actual action-denial feedback remains');
   console.log('Local tasting UI checks passed: actual confirmation callbacks, cancel, exact tokens, stale actor/source, duplicates, incomplete, foreign, navigation and unchanged one-row score layout.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
