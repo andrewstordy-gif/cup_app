@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CVA-011 displays existing saved shared Defect notes in current CVA sample
+  details, without assigning them solely to bean or roast observations. Empty
+  descriptions remain omitted; no new reads, fields or descriptor pills.
+
 - UI-CVA-010 refreshes expanded CVA details for the current saved session/sample
   context and suppresses obsolete notes, pills, defects and score information
   during context changes or failed reads. Loading and unavailable feedback stay

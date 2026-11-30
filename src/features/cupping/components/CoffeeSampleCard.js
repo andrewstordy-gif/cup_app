@@ -157,6 +157,7 @@ export function CoffeeSampleCard({
     observationMatchesFields(observation, FLAVOUR_FIELDS)
   );
   const latestDefectEntry = getLatestDefectEntry(detailData.defects);
+  const defectNotes = typeof latestDefectEntry?.defectDescription === "string" ? latestDefectEntry.defectDescription : "";
   const beanDefects = getSelectedDefects(latestDefectEntry, BEAN_DEFECT_OPTIONS);
   const roastDefects = getSelectedDefects(latestDefectEntry, ROAST_DEFECT_OPTIONS);
 
@@ -367,6 +368,16 @@ export function CoffeeSampleCard({
               </View>
             </View>
           </View>
+
+          {defectNotes.trim() ? <>
+            <View style={styles.divider} />
+            <View style={[styles.section, { paddingHorizontal: 14 * scale, paddingVertical: 14 * scale }]}>
+              <Text style={styles.sectionLabel}>Defect notes</Text>
+              <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
+                <Text style={styles.notesBoxText}>{defectNotes}</Text>
+              </View>
+            </View>
+          </> : null}
 
           {finalScore != null || header.provenance ? (
             <>
