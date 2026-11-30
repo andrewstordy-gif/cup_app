@@ -1,6 +1,6 @@
 # UI-SESSIONS-002 — Quiet rows Sessions list
 
-- **Status:** Proposed; record before implementation, awaiting PM approval.
+- **Status:** PM approved record 0c727e7 before implementation.
 - **Authority/design:** PRODUCT_SPEC §6.8 actual session names, independent local roles/states/removal and truthful upload semantics; UI_STYLE_GUIDE quiet professional references. Owner selects Quiet rows and requests phone implementation; UI-SESSIONS-001 owner decision at29c6aeb. Approved artifact `/Users/andrewstordy/.codex/visualizations/2026/10/01/01a0f756-62fe-7000-ad2f-08245b4001db/sessions-list-proposal.html` Quiet rows only, with storage caption removed.
 - **Base/branch/worktree:** clean main/origin `aa7b052b9906f83592d9a9cf14c89ae23ed16c95`; `codex/ui-sessions-002-quiet-rows`; `output/worktrees/ui-sessions-002`.
 - **Objective:** Compact quiet divider rows with wrapped actual names, form/type metadata, existing secondary code, date/state, separate delete control, existing search and Add Session.
@@ -23,3 +23,6 @@
 Existing list loader already has loadedSession and projects public identity via projectSavedSessionIdentity. Existing Session N code is generated for hidden identity, not a note. Current row nests delete inside open and clips title; target makes sibling controls and wrapping. Current uploadStatusLabel has only routine Not uploaded for eligible local states; preserve that model/accessibility and hide only its visual paragraph. Existing test locks imports/styles/filter intentionally, so update those limited visual/new-metadata expectations while keeping query/handler/badge checks. No source changes until PM approval.
 
 Implementation/evidence/DoD, independent disposition and protected release references pending. Changelog intent: Sessions list uses Quiet rows with legible names, pinned form metadata and separate deletion targets; existing local behavior and truthful upload accessibility remain.
+
+
+**PM-approved row accessibility clarification:** Explicit Pressable labels mask grouped child text in native accessibility. Append existing public form/type/date/tasting state while preserving the original Open-name/code prefix and truthful upload label meaning. Actual-row probe asserts these metadata/state labels. No extra read, policy or accessibility framework introduced.

@@ -21,24 +21,28 @@ import {
   getSessionStatusBadgeLabel,
 } from "../constants/sessionDetails";
 import { SessionStatusBadge } from "../../style-guide/components/SessionStatusBadge";
+import { isPinnedForm } from "../../forms/sessionFormRoute";
 import { projectSavedSessionIdentity } from "./savedSessionIdentity";
 
 function CuppingSessionCard({ item, scale, onPress, onDelete }) {
   return (
-    <Pressable
-      onPress={() => onPress(item)}
-      style={({ pressed }) => [
-        styles.sessionCard,
-        { padding: 16 * scale },
-        pressed && styles.sessionCardPressed,
-      ]}
-      accessibilityRole="button"
-      accessibilityLabel={`Open session ${item.title}${item.code ? `, ${item.code}` : ""}${item.uploadStatusLabel ? `, ${item.uploadStatusLabel}` : ""}`}
-    >
-      <View style={styles.cardTop}>
-        <Text style={styles.sessionTitle} numberOfLines={1}>
-          {item.title}
-        </Text>
+    <View style={styles.sessionRow}>
+      <Pressable
+        onPress={() => onPress(item)}
+        style={({ pressed }) => [styles.sessionOpen, { paddingVertical: 18 * scale, gap: spacing.xs * scale }, pressed && styles.sessionCardPressed]}
+        accessibilityRole="button"
+        accessibilityLabel={[`Open session ${item.title}${item.code ? `, ${item.code}` : ""}`, item.formLabel, item.category, item.date, item.statusLabel, item.uploadStatusLabel].filter(Boolean).join(", ")}
+      >
+        <Text style={styles.sessionTitle}>{item.title}</Text>
+        <Text style={styles.sessionCategory}>{[item.formLabel, item.category].filter(Boolean).join(" · ")}</Text>
+        {item.code ? <Text style={styles.sessionDate}>{item.code}</Text> : null}
+        <View style={[styles.cardFooter, { gap: spacing.sm * scale }]}>
+          <Text style={styles.sessionDate}>{item.date}</Text>
+          <SessionStatusBadge status={item.statusLabel} />
+        </View>
+        {item.uploadStatusLabel && item.uploadStatusLabel !== "Not uploaded" ? <Text style={styles.sessionDate}>{item.uploadStatusLabel}</Text> : null}
+      </Pressable>
+      <View style={{ marginTop: 10 * scale }}>
         <IconButton name="close" color={colors.inkSoft}
           onPress={(event) => {
             event?.stopPropagation?.();
@@ -47,14 +51,7 @@ function CuppingSessionCard({ item, scale, onPress, onDelete }) {
           accessibilityLabel={`Delete session ${item.title}${item.code ? `, ${item.code}` : ""}`}
         />
       </View>
-      <Text style={styles.sessionCategory}>{item.category}</Text>
-      {item.code ? <Text style={styles.sessionDate}>{item.code}</Text> : null}
-      <View style={styles.cardFooter}>
-        <Text style={styles.sessionDate}>{item.date}</Text>
-        <SessionStatusBadge status={item.statusLabel} />
-      </View>
-      {item.uploadStatusLabel ? <Text style={styles.sessionDate}>{item.uploadStatusLabel}</Text> : null}
-    </Pressable>
+    </View>
   );
 }
 
@@ -115,6 +112,7 @@ export function CuppingSessionScreen({
               title: visibleIdentity.sessionName || row.sessionDisplayId || "Untitled Session",
               code: visibleIdentity.identityHidden ? `Session ${index + 1}` : "",
               category: visibleIdentity.sessionType,
+              formLabel: isPinnedForm(loadedSession, 1) ? "SCA CVA" : isPinnedForm(loadedSession, 2) ? "SCA Legacy" : "",
               status: row.status || "new",
               statusLabel,
               uploadStatusLabel: presentation.tasting?.activeSelection === true && typeof presentation.tasting?.isLocalCreator === 'boolean' &&
@@ -151,6 +149,7 @@ export function CuppingSessionScreen({
         session.title,
         session.code,
         session.category,
+        session.formLabel,
         session.statusLabel,
         session.date,
       ].some((value) => String(value || "").toLowerCase().includes(normalizedQuery))
@@ -198,7 +197,6 @@ export function CuppingSessionScreen({
         variant="back"
         onBackPress={onBackPress}
         backAccessibilityLabel="Back"
-        debugTag="CuppingSessionScreen"
       />
 
       <View
@@ -228,9 +226,9 @@ export function CuppingSessionScreen({
           styles.listContent,
           {
             paddingHorizontal: 16 * scale,
-            paddingTop: 16 * scale,
+            paddingTop: 0,
             paddingBottom: 48 * scale,
-            gap: 12 * scale,
+            gap: 0,
           },
         ]}
       >
@@ -321,32 +319,29 @@ const styles = StyleSheet.create({
     letterSpacing: 0,
   },
 
-  // Session card
-  sessionCard: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.quietBorder,
-    borderRadius: 12,
-    gap: spacing.sm,
-  },
-  sessionCardPressed: {
-    opacity: 0.7,
-  },
-  cardTop: {
+  // Quiet divider rows; open and delete are separate controls.
+  sessionRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: "flex-start",
+    borderBottomWidth: 1,
+    borderBottomColor: colors.quietBorder,
   },
+  sessionOpen: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 44,
+    alignItems: "stretch",
+  },
+  sessionCardPressed: { opacity: 0.7 },
   cardFooter: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: 2,
   },
   sessionTitle: {
-    ...typography.text_section_title,
+    ...typography.text_body,
     letterSpacing: 0,
-    flex: 1,
+    flexShrink: 1,
   },
   sessionCategory: {
     ...typography.text_secondary_body,
