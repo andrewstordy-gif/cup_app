@@ -15,6 +15,11 @@ export function AppIcon({
   const iconSize = size || token.size;
   const iconColor = color || token.color;
 
+  if (name === "info-circle") {
+    return <Ionicons accessible={false} name="information-circle-outline"
+      size={iconSize} color={iconColor} style={style} />;
+  }
+
   if (name === "upload" || name === "cloud-check") {
     return <Ionicons accessible={false} name={name === "upload" ? "cloud-upload-outline" : "cloud-done-outline"}
       size={iconSize} color={iconColor} style={style} />;

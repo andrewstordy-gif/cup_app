@@ -34,7 +34,7 @@ export function ScoreInformation({ heading = 'Final score', paragraphs = [], vis
   return <>
     <View style={styles.headingRow}>
       <Text style={styles.heading}>{heading}</Text>
-      {content.length ? <IconButton name="info" role="icon_status" color={colors.inkSoft}
+      {content.length ? <IconButton name="info-circle" role="icon_status" color={colors.inkSoft}
         accessibilityLabel="About this score" onPress={onOpen} style={styles.infoButton} /> : null}
     </View>
     {visible && content.length ? <Modal transparent visible animationType="fade" onRequestClose={onDismiss}>
@@ -56,9 +56,9 @@ export function ScoreInformation({ heading = 'Final score', paragraphs = [], vis
 // Same neutral dialog/control pattern as WarningDialog; the bounded scroll body
 // is local because long provenance must remain readable with enlarged text.
 const styles = StyleSheet.create({
-  headingRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  headingRow: { width: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs },
   heading: { ...typography.text_caption, color: colors.inkSoft, flexShrink: 1 },
-  infoButton: { minWidth: 44, minHeight: 44 },
+  infoButton: { minWidth: 44, minHeight: 44, flexShrink: 0 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.35)', justifyContent: 'center', padding: spacing.md },
   dialog: { maxHeight: '90%', borderWidth: 1, borderColor: colors.border, borderRadius: 14,
     backgroundColor: colors.surface, padding: spacing.md, gap: spacing.sm },

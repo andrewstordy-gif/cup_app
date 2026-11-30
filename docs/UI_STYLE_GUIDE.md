@@ -457,7 +457,11 @@ separate 44-point chevron expands saved details; tapping the permitted header
 or score region opens the tasting form. Inactive cards show no saved scores or
 notes. Keep optional details grouped by their actual saved source, with roast
 details above the final score. Both forms use a neutral info glyph beside the
-Final score heading with a minimum44-point touch target. Keep the total and
+Final score heading with a minimum44-point touch target. The full-width heading
+places its label at the leading edge and a 22-point neutral circled info glyph
+at the trailing edge; the caption can wrap and the action target stays 44 points.
+Use explicit info-circle for this pattern; existing info glyph consumers remain
+unchanged. Keep the total and
 compact adapted/count qualifier visible; put full canonical scoring explanation
 and Legacy extended-scale provenance in the on-demand, scrollable neutral dialog
 with top-right close and Done. Keep historical/unsupported/unknown CVA warnings

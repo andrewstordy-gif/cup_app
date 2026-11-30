@@ -18,4 +18,20 @@
 
 ## Handoff / review / DoD / release
 
-Pending source/exact checks/independent source visual review and protected release evidence. Record each operating-model DoD PASS or N/A with rationale, final source/PR/main and device limits. This small visual task is not fullV1/pilot/native-accessibility certification.
+Implementation ready for exact-source validation; independent review/release pending.
+
+### Author handoff
+
+- Task35978af preceded source work. Only shared ScoreInformation heading row/icon name and an additive AppIcon route changed, plus bounded guide/task. Heading row now uses full width and space-between; caption can shrink/wrap, icon target cannot shrink and retains44-point minimum. Existing icon_status token supplies22-point glyph/44-point target. No card, modal, hooks, text content, event, notes, geometry or data changes.
+- New explicit AppIcon info-circle route uses existing bundled Ionicons information-circle-outline, preserving accessible=false decoration and existing size/colour/style props. Existing info and all other routes/consumers unchanged; no new dependency/asset/theme values.
+- No new style-mirroring tests added, as task directs. Exact existing Legacy+CVA behavioral probes and explicit candidate-source iOS JS bundle follow after stable source. Independent actual-source320/390/enlarged glyph/layout inspection pending.
+- Changelog: both sample cards place a small neutral circled information icon at the trailing edge of Final score heading, preserving the original scoring-information interactions.
+
+### Definition of Done at author handoff
+
+- Acceptance/automated regressions/bundle: pending exact-source evidence below. New tests N/A, reversible heading/icon styling covered by existing behavior probes and independent visual review.
+- No unrelated refactoring/product/data changes: PASS. Guide updated for approved placement; behavioral/protocol contract docs N/A, unchanged.
+- UI/accessibility: existing caption/icon_status tokens, wrapping caption and unshrinking44-point target; independent visual review pending. Physical phone/VoiceOver N/A at author software gate, explicitly unverified.
+- Security/privacy/reliability/data-loss specialist changes N/A: no data/reads/mutations/permission/lifecycle changes; existing actual card privacy/context regressions still required. SQLite/NFC suites N/A by proportionate task gates, unchanged systems.
+- Independent review/findings, prospective and exact postmerge gates: pending reviewer/Release Manager, not waived.
+- Clean inspectable history/handoff/changelog: source and evidence commits follow; changelog note supplied above. No main/push/Metro/device/data operations. Deferred TF-LEG-006 and CVA drawer checkpoints remain unchanged.
