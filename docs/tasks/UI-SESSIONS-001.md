@@ -11,6 +11,8 @@
 
 ## Handoff / evidence
 
+**Owner refinement,30 November:** Remove “Saved on this phone” from both mockup options for a cleaner screen. Applied to the shared template and removed unused label styling. Earlier storage-caption recommendation below is superseded; search, session states, simulated delete warning and other interactions are unchanged. This authorizes a mockup refinement only, not app implementation or any misleading upload status.
+
 Mockup authored at `/Users/andrewstordy/.codex/visualizations/2026/10/01/01a0f756-62fe-7000-ad2f-08245b4001db/sessions-list-proposal.html`. Quiet rows and Compact cards alternatives preserve names, optional notes, type/form/date, neutral session state, search, delete and Add Session. Current all-local state is stated once; no uploaded/queued status invented. PM recommends Quiet rows; owner design choice remains pending.
 
 PM isolated Chrome/CDP checks PASS: both variants render three examples; search filters Origami correctly; open/close works; contextual delete warning explains local scores/notes and unchanged cup/other phones; Cancel retains items; 320px outer preview (288px product width) fits without horizontal overflow and delete targets remain44px; larger-text preview fits. Different reviewer instance independently checked search, cancel AND confirmed mock deletion for each variant, normal/larger320px layout, local-state truthfulness and actual names: no design blocker. Only fixture data in the prototype was changed; no app data operations. Reviewer prefers Quiet rows. Local preview cannot verify host-provided Lucide glyph loading; host-supplied icon placeholders follow the visualization contract.
