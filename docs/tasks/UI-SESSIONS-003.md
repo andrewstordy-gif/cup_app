@@ -1,6 +1,6 @@
 # UI-SESSIONS-003 — Remove generated list ordinals
 
-- **Status:** Proposed; record before implementation, awaiting PM approval.
+- **Status:** PM approved record ffe2f3f before implementation.
 - **Authority:** Owner explicitly removes generated Session N labels from Sessions list. PRODUCT_SPEC §6.8 actual public session names/identity privacy and existing controls. UI-SESSIONS-002 Quiet rows works on phone at62c93fb; wider appearance approval still pending.
 - **Base/branch/worktree:** clean main/origin `62c93fb28ede36a56da57c02ca51b71f40a877c7`; `codex/ui-sessions-003-remove-ordinal`; `output/worktrees/ui-sessions-003`.
 - **Objective:** Remove generated ordinal row code from visual list, accessibility, search and delete dialog name; retain actual titles including a user name Session 1.

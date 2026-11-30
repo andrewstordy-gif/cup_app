@@ -22,7 +22,7 @@ const render=()=>{cursor=0;return expand(mod.exports.CuppingSessionScreen(props)
 async function load(fixture){
  hooks=[];effects=[];calls=[];opened=[];
  rows=fixture.map((f,i)=>({id:'row-'+i,status:f.status,sessionDisplayId:'fallback',cuppingForm:f.rowForm}));
- presentations=Object.fromEntries(fixture.map((f,i)=>{const pin=f.pin===undefined?formIdentity(f.form||1):f.pin;return ['row-'+i,{session:{id:'row-'+i,status:f.status,sessionName:f.title||'Session '+i,hidden:f.hidden,
+ presentations=Object.fromEntries(fixture.map((f,i)=>{const pin=f.pin===undefined?formIdentity(f.form||1):f.pin;return ['row-'+i,{session:{id:'row-'+i,status:f.status,sessionName:Object.hasOwn(f,'title')?f.title:'Session '+i,hidden:f.hidden,
  cuppingForm:pin?.f,formKey:pin?.form_key,formVersion:pin?.form_version,formHash:pin?.form_hash,samples:f.status==='new'?[]:[{id:'sample'}]},tasting:f.flags}];}));
  statuses=Object.fromEntries(fixture.map((f,i)=>['row-'+i,f.status==='in_progress'?{sample:{hasAnyFeedback:true}}:{}]));render();effects.forEach(fn=>fn());await new Promise(resolve=>setImmediate(resolve));return render();
 }
@@ -52,18 +52,24 @@ async function main(){
  const filterNode=ast=>all(ast,n=>n.type==='VariableDeclarator'&&n.id?.name==='filteredSessions')[0];
  const normalized=JSON.parse(JSON.stringify(filterNode(tree)));
  for(const array of all(normalized,n=>n.type==='ArrayExpression'))array.elements=array.elements.filter(node=>generate(node).code!=='session.formLabel');
- assert.equal(generate(normalized).code,generate(filterNode(base)).code,'search adds only form label');
+ const priorFilter=JSON.parse(JSON.stringify(filterNode(base)));for(const array of all(priorFilter,n=>n.type==='ArrayExpression'))array.elements=array.elements.filter(node=>generate(node).code!=='session.code');
+ assert.equal(generate(normalized).code,generate(priorFilter).code,'search adds only form label and removes generated ordinal');
  const longTitle='A long session title with enough words to wrap on a narrow phone without losing its ending';
  rendered=await load([{status:'pending',form:1,title:longTitle,hidden:true},{status:'complete',form:2},
   {status:'pending',pin:null,rowForm:1},{status:'pending',pin:{...formIdentity(1),form_hash:'invalid'},rowForm:1}]);
  items=cards(rendered);const titleNode=nodes(items[0],n=>n.type==='Text'&&n.props.children.includes(longTitle))[0];assert(titleNode);assert.equal(titleNode.props.numberOfLines,undefined);assert.equal(titleNode.props.style.fontSize,18);
  assert(nodes(items[0],n=>n.type==='Text'&&n.props.children.includes('SCA CVA · Quality Control')).length);assert(nodes(items[1],n=>n.type==='Text'&&n.props.children.includes('SCA Legacy · Quality Control')).length);
  for(const item of items.slice(2))assert.equal(nodes(item,n=>n.type==='Text'&&String(n.props.children).includes('SCA')).length,0,'invalid loaded pin never borrows list row form');
- assert(nodes(items[0],n=>n.type==='Text'&&n.props.children.includes('Session 1')).length,'existing hidden code remains secondary metadata');
+ assert.equal(nodes(items[0],n=>n.type==='Text'&&n.props.children.includes('Session 1')).length,0,'hidden identity does not create ordinal text');assert(!items[0].props.accessibilityLabel.includes('Session 1'));assert(!deletes(rendered)[0].props.accessibilityLabel.includes('Session 1'));
+ const ordinalSearch=nodes(rendered,n=>n.type==='TextInput')[0];ordinalSearch.props.onChangeText('Session 1');assert.equal(cards(render()).length,1,'only actual second title Session 1 matches; no generated first-row alias');ordinalSearch.props.onChangeText('');
  const formSearch=nodes(rendered,n=>n.type==='TextInput')[0];formSearch.props.onChangeText('sca legacy');assert.equal(cards(render()).length,1);formSearch.props.onChangeText('sca cva');assert.equal(cards(render()).length,1);formSearch.props.onChangeText('');
  items=cards(render());items[0].props.onPress();assert.equal(opened[0].title,longTitle);
+ items[1].props.onPress();assert.equal(opened[1].title,'Session 1');assert.equal(nodes(items[1],n=>n.type==='Text'&&n.props.children.includes('Session 1')).length,1);
+ deletes(render())[1].props.onPress();const namedDialog=nodes(render(),n=>n.type==='WarningDialog'&&n.props.title==='Delete Session?')[0];assert(namedDialog.props.message.startsWith('Delete \"Session 1\"?'));assert(!namedDialog.props.message.includes('(Session'));namedDialog.props.onOk();
  // A meaningful future modeled label is preserved; no new upload state is read.
  hooks[0]=[{...opened[0],uploadStatusLabel:'Upload needs attention'}];rendered=render();assert(nodes(cards(rendered)[0],n=>n.type==='Text'&&n.props.children.includes('Upload needs attention')).length);assert(cards(rendered)[0].props.accessibilityLabel.includes('Upload needs attention'));
+ rendered=await load([{status:'pending',title:'',hidden:true}]);assert(cards(rendered)[0].props.accessibilityLabel.startsWith('Open session fallback,'),'existing public display fallback remains');assert(nodes(cards(rendered)[0],n=>n.type==='Text'&&n.props.children.includes('fallback')).length);
+ assert(!source.includes('item.code')&&!source.includes('session.code')&&!source.includes('deleteCandidate.code')&&!source.includes('code: visibleIdentity.identityHidden'),'all generated code references removed');
  const badgeArgs=ast=>generate(all(ast,n=>n.type==='CallExpression'&&n.callee?.name==='getSessionStatusBadgeLabel')[0]).code;assert.equal(badgeArgs(tree),badgeArgs(base),'existing badge logic/arguments unchanged');
  const methods=['listSessions','getLocalTastingPresentation','getSessionSampleFinalStatus','getSessionSetupAccess'];for(const name of methods){const get=ast=>all(ast,n=>n.type==='CallExpression'&&n.callee?.name===name).map(n=>generate(n).code);assert.deepEqual(get(tree),get(base));}
  assert(!/Upload queued|Uploaded|cloud-clock|cloud-check|experimentalUploadSnapshot/.test(source));assert(!fs.existsSync(path.join(root,'src/data/experimentalUploadSnapshot.js')),'R1-120 remains parked');
