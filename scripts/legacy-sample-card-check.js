@@ -409,6 +409,8 @@ async function main() {
   assert(!strings(byTitle('General notes')).includes('floral'), 'aroma descriptors do not migrate to general notes');
   for (const [title, icon, label] of [['Bean defects', 'defect-phenolic', 'Phenolic · Cups 1, 2'], ['Bean defects', 'defect-other-bean', 'Other · Cup 2'], ['Roast notes', 'defect-baked', 'Baked · Cup 1']]) {
     assert(textValues(byTitle(title)).includes(label));
+    const sharedPill = findAll(byTitle(title), node => node.type === 'View' && node.props.accessibilityLabel === label)[0];
+    assert(sharedPill?.props.accessible); assert.equal(sharedPill.props.accessibilityRole, undefined, 'real shared pill preserves exact cup label as a display-only group');
     assert.equal(findAll(byTitle(title), node => node.type === 'AppIcon' && node.props.name === icon).length, 1);
     assert(!pillColours(title).includes('#E63946'), 'defect pills remain neutral, never flavour coloured');
   }

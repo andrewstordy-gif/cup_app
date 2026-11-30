@@ -7,6 +7,14 @@ const { execFileSync } = require('node:child_process');
 const { transformSync } = require('@babel/core');
 const { cvaSummaryCells, recordCvaSummaryMeasurement, cvaSummaryLayout, CVA_SCORE_PATTERN } = require('../src/features/cupping/components/cvaScoreSummaryPresentation');
 const root = path.resolve(__dirname, '..');
+// Read actual exported option/icon constants, so the real card/pill uses the
+// production semantic names while native picker controls remain out of scope.
+const defectDeclarations = require('@babel/parser').parse(fs.readFileSync(path.join(root, 'src/features/cupping/components/DefectsSection.js'), 'utf8'), { sourceType: 'module', plugins: ['jsx'] })
+  .program.body.flatMap(node => node.declaration?.declarations || []);
+const defectDefinition = name => defectDeclarations.find(node => node.id.name === name).init;
+const defectIcons = Object.fromEntries(defectDefinition('DEFECT_ICON_NAMES').properties.map(property => [property.key.name, property.value.value]));
+const defectOptions = name => defectDefinition(name).elements.map(element => Object.fromEntries(element.properties.filter(property => ['key', 'title'].includes(property.key.name)).map(property => [property.key.name, property.value.value])));
+
 const makeScores = values => values.map((score, i) => ({ key: `field-${i}`, label: ['Fr', 'Ar', 'Fl', 'Af', 'Ac', 'Sw', 'Mf', 'Ov'][i], score, isFinal: i % 2 === 0 }));
 const scores = makeScores([1, 9, 8, 7, null, '8.00', '', 2]);
 scores.forEach(Object.freeze); Object.freeze(scores);
@@ -76,7 +84,7 @@ function compile(file, source) {
     if (request === '@expo/vector-icons/AntDesign') return 'AntDesign';
     if (request.endsWith('KeywordPillRow')) return { KeywordPillRow: 'KeywordPillRow' };
     if (request.endsWith('sessionDetails')) return { getProcessLabel: () => 'Washed (Wet)' };
-    if (request.endsWith('DefectsSection')) return { BEAN_DEFECT_OPTIONS: [], ROAST_DEFECT_OPTIONS: [{ key: 'overdeveloped', title: 'OVERDEVELOPED' }, { key: 'baked', title: 'BAKED' }] };
+    if (request.endsWith('DefectsSection')) return { BEAN_DEFECT_OPTIONS: defectOptions('BEAN_DEFECT_OPTIONS'), ROAST_DEFECT_OPTIONS: defectOptions('ROAST_DEFECT_OPTIONS'), DEFECT_ICON_NAMES: defectIcons };
     if (request.endsWith('sessionRepository')) return { CUPPING_SCORE_FIELDS: ['Fragrance', 'Aroma', 'Flavour', 'Aftertaste', 'Acidity', 'Sweetness', 'Mouthfeel', 'Overall'],
       getSampleFeedback: async () => { reads++; return {}; }, getSampleFlavourObservations: async () => { reads++; return noteObservations; }, getSampleDefects: async () => { reads++; return savedDefects; } };
     if (request.startsWith('.')) return load(path.relative(root, path.resolve(path.dirname(file), request + '.js')));
@@ -294,12 +302,25 @@ async function main() {
     props = { ...base, defaultExpanded: true }; render(); runEffects(); await flush(); render();
     const icons = all(tree, node => node.type === 'AppIcon' && node.props.name === 'defect-overdeveloped');
     assert.equal(icons.length, selected ? 1 : 0, 'Overdeveloped semantic icon exists only for its selected roast pill');
-    assert.equal(textNodes('OVERDEVELOPED').length, selected ? 1 : 0, 'existing full defect name/selection remains unchanged');
-    assert.equal(textNodes('BAKED').length, 1, 'other selected roast labels remain untouched');
+    assert.equal(textNodes('Overdeveloped').length, selected ? 1 : 0, 'existing full defect name/selection remains unchanged');
+    assert.equal(textNodes('Baked').length, 1, 'other selected roast labels remain untouched');
     if (selected) assert.equal(icons[0].props.role, 'icon_compact');
     props = { ...props, inactive: true }; render();
     assert.equal(all(tree, node => node.type === 'AppIcon' && node.props.name === 'defect-overdeveloped').length, 0, 'inactive card never exposes the selected defect icon');
   }
+  reset(); savedDefects = { latest: Object.fromEntries(Object.keys(defectIcons).map(key => [key, true])) };
+  const defectBytes = JSON.stringify(savedDefects), readsBeforeDefects = reads;
+  Object.freeze(savedDefects.latest); Object.freeze(savedDefects);
+  props = { ...base, defaultExpanded: true }; render(); runEffects(); await flush(); render();
+  for (const option of [...defectOptions('BEAN_DEFECT_OPTIONS'), ...defectOptions('ROAST_DEFECT_OPTIONS')]) {
+    const label = option.title.toLowerCase().replace(/^\w/, letter => letter.toUpperCase());
+    const pill = all(tree, node => node.type === 'View' && node.props.accessibilityLabel === label)[0];
+    assert(pill, `real shared pill retains full selected CVA type ${label}`);
+    assert.equal(all(pill, node => node.type === 'AppIcon' && node.props.name === defectIcons[option.key]).length, 1);
+    assert.equal(pill.props.accessible, true); assert.equal(pill.props.accessibilityRole, undefined, 'summary pill remains display-only');
+    assert(!label.includes('Cup'), 'CVA adds no unavailable cup metadata');
+  }
+  assert.equal(JSON.stringify(savedDefects), defectBytes); assert.equal(reads - readsBeforeDefects, 3, 'shared pills add no reads');
   console.log('PASS CVA header saved/draft/count1/2/5/8/fallback/warnings/provenance/inactive/controls plus compact summary: two-decimal display-only1–9, immutable/per-item fill, exact default ScoreRow parity, actual parent opt-in/inactive/blind masking, native rotatedW/H bounds,48/56minimums, queued released-event/stale callbacks and normal/enlarged geometry. Software only; owner-phone acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

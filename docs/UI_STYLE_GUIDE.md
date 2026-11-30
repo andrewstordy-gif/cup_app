@@ -178,6 +178,13 @@ Rules:
   as the bundled neutral `flame-outline` glyph in both forms. Summary pills use
   `icon_compact` (18) and retain the full defect label; this does not change
   observation/scoring meaning or other defect glyphs.
+- Summary bean/roast defects use the shared read-only DefectPill: panel fill,
+  inkSoft caption 12/600 with line height 16, zero letter spacing and no text
+  transform; no outer stroke or separate icon disc. Use vertical 4/horizontal 10
+  padding, gap 6 and radius 15 with layout scaling. Letter glyphs 12 and flame 14
+  occupy an intrinsic minimum 16-point inline slot; labels and glyph slots grow
+  for enlarged text rather than clipping. Retain full labels and saved cup text.
+  CVA known option titles may be sentence-cased for display only.
 - Icon components are exempt from the yellow typography audit because they are not text content.
 - If a vector icon library is adopted later, replace glyph rendering inside `AppIcon` rather than rewriting screens.
 
