@@ -37,6 +37,12 @@ Already matched: note surfaces/text, summary numeric treatment, circled informat
 - Clean task yielded with durable independent PASS **4624b2e3157db4d5f4b63269ae0aac7fff14ca5c** for source **5911ff55ec5ef444dd019b9bc665355e323d4ce4**, authordocs22c28f8; conditional PM go fulfilled. Fresh main **f2ae0afb09d9a0c258264ed8a5ca9ebc4833d154** unchanged. Release Manager only scoped changelog/task edits, reviewed source/tests/guide unchanged.
 - Proportionate gates include three core probes **plus both narrowly edited creator/pending-blind loader checks**, and explicit-source iOSJSbundle. No broader suites/native/data/device/server operations. Owner at lunch: finish only current authorized stage/software release; PM may sync main/single Metro reload, no device reopen or owner interruption. After-lunch both-form bean/roast pill check remains pending; no next styling stage.
 
+### Prospective validation / software approval
+
+- Isolated prospective **0c3072b93e1fb22e3b5e0aee871b9ce4b44f4a63** validated before main changed against current main **f2ae0afb09d9a0c258264ed8a5ca9ebc4833d154**, an ancestor. Candidate/prospective merge tree both **4af2627ddc8430b9c5fdeb1c0c5d5e708ef0d206**, no conflict/material source change.
+- Verified Node22: **all five assigned probes PASS** (Legacy, CVA, defect-dialog-reachability, creator activation, pending blind). Last two required because approved leaf-loader edits occurred. Explicit candidate-relative iOSJSbundle **PASS**, SHA256 **fb1065364e3a36c24925b3f447e3f2aed525d0495d0c45be6663e983b46c2b11**, matches independent source. Clean checkout/diffcheck PASS; logs/results/bundle ignored under prospective output/ui-defect-pills-001-release.
+- Software integration approval/DoD **PASS** scoped acceptance/meaningful shared-component regressions/existing relevant probes/JSbundle, independent source/glyph UX/accessibility review with native limits, bounded guide, no unrelated changes, resolved findings, clean history/handoffs/changelog. Scoring/protocol/data/read/security-architecture/native/NFC and broaderDB gates **N/A** because none changed. No phone/VoiceOver/fullV1 certification; after-lunch owner appearance remains pending. Final task-only approval evidence preserves source/tests/guide/changelog; exact protected head/currentbase and exactpostchecks mandatory.
+
 Implementation complete at source5911ff55ec5ef444dd019b9bc665355e323d4ce4; independent review/integration pending.
 
 ### Author handoff
