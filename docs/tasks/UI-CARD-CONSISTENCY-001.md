@@ -37,6 +37,8 @@ Already shared: rotated numeric typography, two-decimal display, coloured Keywor
 
 ## Proposed implementation order
 
+**Owner checkpoint,30 November2026:** After protected PR39/main `cfc6c89a2478114f14c02ce30016f7aa363550a1` and normal-main Metro refresh, Andrew reports completed Legacy cards initially expanding “seems to work”. This accepts the bounded UI-LEGACY-010 expansion behavior on his development app, not all drawer styling or full release/NFC validation. Passive footer cleanup is also integrated (UI-SESSION-COPY-001/PR38). Next remaining card work is separately scoped CVA fresh-detail context and supported empty-note presentation; Sessions-list design follows completion of Session Details as recorded in SPRINT-001.
+
 1. Use CVA as the owner-selected visual reference for note typography/background/padding/radii, section spacing/headings, expanded final-score size and controls. The earlier Legacy-reference recommendation is superseded. Apply in small separately checked stages without changing input/data meaning.
 2. Always show each form's supported core note sections, including empty notes with neutral `No notes saved yet.` rather than omitting them. These are read-only summary boxes, not new editable inputs. Empty must remain distinct from loading/error; no invented pills. Do not treat missing defect judgments as assessed none.
 3. CVA drawer work explicitly includes its already-recorded detail-context refresh/cancellation dependency: current detailData.loaded prevents same-sample edits from reloading and can retain stale details if component reused. Assign/validate that boundary separately before richer defect/cup projections; do not perform incidental cache/storage fixes in a style-only task.
