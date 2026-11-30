@@ -1,6 +1,6 @@
 # UI-SESSIONS-002 — Quiet rows Sessions list
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner phone checkpoint pending. PM approved record0c727e7 before implementation.
+- **Status:** Protected PR45 merged; exactpostmerge software PASS,30 November2026. Owner phone checkpoint pending. PM approved record0c727e7 before implementation.
 - **Authority/design:** PRODUCT_SPEC §6.8 actual session names, independent local roles/states/removal and truthful upload semantics; UI_STYLE_GUIDE quiet professional references. Owner selects Quiet rows and requests phone implementation; UI-SESSIONS-001 owner decision at29c6aeb. Approved artifact `/Users/andrewstordy/.codex/visualizations/2026/10/01/01a0f756-62fe-7000-ad2f-08245b4001db/sessions-list-proposal.html` Quiet rows only, with storage caption removed.
 - **Base/branch/worktree:** clean main/origin `aa7b052b9906f83592d9a9cf14c89ae23ed16c95`; `codex/ui-sessions-002-quiet-rows`; `output/worktrees/ui-sessions-002`.
 - **Objective:** Compact quiet divider rows with wrapped actual names, form/type metadata, existing secondary code, date/state, separate delete control, existing search and Add Session.
@@ -19,6 +19,13 @@
 7. Exact-source gates: updated session-card-upload-label-check, unchanged session-name-visibility-check, unchanged candidate-root UI-only historical participant parity and explicit candidate-entry iOS JS bundle/diff check. Different-instance QA/UX/privacy/read-boundary review plus actual-source320/390/enlarged visual review before protected prospective current-main/head-matched PR integration and separate exact postmerge validation. PM alone normalmain/Metro/owner phone checkpoint; no physical/native/NFC/pilot verification implied.
 
 ## Audit / handoff
+
+### Protected integration / exactpostmerge evidence
+
+- [PR45](https://github.com/andrewstordy-gif/cup_app/pull/45) merged exact final head **36d4cdd4bc9f1c5099ff7af4385795f3ff7b7b4d** into unchanged live main **aa7b052b9906f83592d9a9cf14c89ae23ed16c95**. Final task-only delta from tested91bd46a preserved source/probe/guide/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentf0010a3d/executed scoped gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **62c93fb28ede36a56da57c02ca51b71f40a877c7**, parentsaa7b052/36d4cdd, tree **4ac3e88235410516faa07e45e6b80e36663fd185**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: assigned actual-screen/name-visibility/UI-onlyparity **all three PASS**, explicit candidate-relative iOSJSbundle **PASS**, SHA256 **8c2b113a18a31f7c8fd37e96cf3c793ef1fc2975ea71bab1c6af70383868ba72**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-sessions-002-prospective/output/ui-sessions-002-release/postmerge-* and postmerge.jsbundle; no broadSQLitematrix.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro90548 refreshed; no native/install/data/device/server operation by Release Manager. Owner actual Quiet rows appearance/interaction/VoiceOver/NFC/fullV1 unverified. Existing loader/order/identity/deletion/upload semantics unchanged; taskbranch preserves postmerge evidence, main holds premerge approval snapshot.
 
 ### Release preparation
 
