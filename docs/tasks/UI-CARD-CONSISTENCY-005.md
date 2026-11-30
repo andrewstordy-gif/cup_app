@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-005 — Shared Defect notes consistency
 
-- **Status:** PM approved record 4c9f32d before source implementation.
+- **Status:** Independent software review PASS,30 November2026; protected integration and owner UI checkpoint pending. PM approved record4c9f32d before source implementation.
 - **Authority:** PRODUCT_SPEC §6.6 source-faithful independently versioned SCA observations and §6.8 permitted saved sample details; existing UI_STYLE_GUIDE note surfaces and neutral defect attribution. No technical contract changes.
 - **Objective:** Align Legacy shared Defect notes with CVA: optional saved text after the roast group, immediately before Final score, preserving original text bytes.
 - **Base/branch/worktree:** clean main/origin `27cc8c762a670f736f343fbdaba9d144dbef6699`; `codex/ui-card-consistency-005-defect-notes`; `output/worktrees/ui-card-consistency-005`.
@@ -35,3 +35,13 @@ Exact-source validation uses verified Node22.14.0 at `../ui-legacy-002/output/no
 - PASS `git diff --check`; clean tested-source tree. Following evidence commit is documentation-only.
 
 **Author DoD:** PASS scoped software acceptance, meaningful automated coverage, existing regressions, bundle, no unrelated churn, UI source/style/neutral attribution check, privacy/reliability/read-boundary self-review (existing current committed gate and no new reads/writes), clean inspectable source history, implementation/changelog handoff. N/A protocol/schema/contract documentation: none changed. N/A author physical device/NFC/native/VoiceOver certification: no such testing performed; source tests/bundle do not establish device or pilot readiness. Independent QA/UX/privacy disposition is awaiting different reviewer and remains required, as do Release Manager prospective integrated-main checks before merge and exact postmerge validation. PM coordinates subsequent owner UI check; author performed no main/push/Metro/native/device/data operations.
+
+### Independent QA/UX/privacy review — PASS,30 November2026
+
+Different agent instance `legacy_card_review` reviewed exact source **0ea3f3514ad9044ea7ae1d03fe195ef30818245a** and docs-only evidence **874f5ea**. No findings or unresolved blockers. Reviewer made no production edits.
+
+- **Acceptance/QA PASS:** independently ran assigned Legacy and unchanged CVA card probes using verified Node22.14.0; both exited0. Actual Legacy rendering proves neutral Defect notes after Cup assessment/dedicated roast group and before Final score, description-only/no flags, missing/null/malformed/empty/whitespace omission, original multiline whitespace bytes, no generated icons/pills, separate dedicated roast source, immutable payload and unchanged one-read behavior. Prior stale-context test now includes shared description; failure/loading/inactive suppression and previous lifecycle/geometry checks retained.
+- **UX/source/privacy PASS:** only existing section placement and one nonempty-string projection changed. The original saved string is rendered, trim tests presence only. Dedicated roast_level_note and all other note projections remain separate and unchanged; no description-to-roast attribution or data fabrication. Existing styles/controls/current committed snapshot/recovery exclusion retained; no new reads/writes/API/scoring/cache changes. Actual component/order assertions provide proportionate presentation evidence for this unchanged surface; no new browser fixture or physical-device claim.
+- **Evidence/DoD PASS:** independently verified candidate-entry import of `../App` and bundle SHA256 **b45dfd81f3e26b68d9129e0201c13f17eac47df43994689bed2a453b03732089**, matching author evidence. `git diff --check` passed and handoff was clean/docs-only after reviewed source. Scope, regression, attribution/read-boundary and concise handoff requirements satisfied. Protocol/schema/contract changes N/A, none; native/NFC/VoiceOver/pilot certification N/A at this software gate, explicitly unverified.
+
+Task record yielded to Release Manager after the review commit for required prospective current-main validation, protected head-matched PR integration and separate exact postmerge checks. PM owner appearance checkpoint follows; empty-note-box and other visual changes remain outside this task.
