@@ -8,11 +8,19 @@
 - **Non-scope:** Note/empty-state/read/caching logic, full CVA drawer stage, missing CVA cup-number projection, defect selection/assessment/scoring/copy, labels/underlying response values, headers/score/info geometry, other card typography/corners, global AppIcon redesign, NFC/storage/network/native/install/data operations, performance feedback TF-LEG-006. No opportunistic refactor.
 - **Roles/risk:** temporary legacy_card_stage1 author; different independent legacy_card_review code/QA/UX/read-boundary reviewer; legacy_card_release protected integration. Low/moderate display risk, two related card sources share one presentation component.
 
+## Routine presentation clarification before implementation
+
+PM resolved AC1 sentence case versus AC3 current title wording: approved mock sentence-case presentation wins. CVA known option titles may be display-only sentence-cased locally at the card caller (OVERDEVELOPED -> Overdeveloped; UNEVEN ROAST -> Uneven roast). Source values, full wording/meaning and selection remain unchanged. Legacy source-derived label/cup strings stay byte-exact. Shared pill renders supplied label with textTransform none; no new shared API except the permitted mapping export.
+
+## Bounded compatibility evidence before edit
+
+A load-only compile of pending-blind-card-check.js through its existing native-leaf harness (without running database scenarios) reproduced BABEL_PARSE_ERROR at new DefectPill.js:11: the generic helper transpiles modules but does not enable JSX for imported native leaves. Add only the permitted new DefectPill leaf mock to that harness; retain every assertion. Focused Legacy+CVA probes continue executing the REAL shared component. The full creator-scan-activation-check then independently reproduced the same DefectPill.js:11 JSX parse failure in its Legacy-specific loader. Add only the same new DefectPill leaf mock there; run both full compatibility probes because both are edited, with all assertions preserved.
+
 ## Acceptance criteria
 
 1. Both bean and roast pills on both summaries use identical shared panel grey background, inkSoft text/icons, no outer stroke, no separate28-point disc. Approved compact geometry: text12/600, lineHeight16, letterSpacing0, sentence/mixed case; padding4vertical/10horizontal, gap6, radius15, icons compact12 letter abbreviations/14 flame within a minimum16-point inline slot. Reuse text_caption with approved case/spacing overrides; no text font-size layout scaling. Layout values may use existing scale.
 2. Icon slot and labels grow/wrap for actual enlarged text; no fixed clipping/shrinking or disabling scaling. Pill fits available width and rows wrap. No44-point action target needed because pills remain display-only, never buttons. Full readable defect names/cup text remain accessible; glyphs decorative and flame semantic unchanged.
-3. Legacy retains exact existing source-derived defect.label, including its physical cups. CVA retains current title/type visibility; use existing DEFECT_ICON_NAMES to add matching available glyphs for its already-recorded bean/roast types. Do not invent missing cup lists, infer assessed-none, calculate deductions or read new data. The extra symbols convey only the same type already named in the text.
+3. Legacy retains exact existing source-derived defect.label, including its physical cups. CVA retains current full title wording/type visibility with the display-only sentence casing clarified above; use existing DEFECT_ICON_NAMES to add matching available glyphs for its already-recorded bean/roast types. Do not invent missing cup lists, infer assessed-none, calculate deductions or read new data. The extra symbols convey only the same type already named in the text.
 4. Existing note surfaces/empty placeholders, per-card source data, context/inactive suppression, events/permissions, result/cup assessment and observation-only roast/Other semantics unchanged. No writes/reads/effects added. Existing current CVA detail cache is deferred, not silently certified fixed.
 5. Both actual-component probes execute the REAL shared pill; verify selected/unselected types, unchanged labels/cups, source immutability/inactive and no new reads. Retain existing modal/header/note checks. UI-only style mirroring tests unnecessary; independent actual-source component/card visuals at320/390 and enlarged text cover approved size/colour/wrapping and real glyph where feasible. Bounds/native limitations explicit.
 6. Scoped exact-source checks: Legacy+CVA card probes, defect-dialog-reachability probe (nonbreaking mapping export/shared picker use) and explicit candidate iOSJSbundle. Reproduce any inherited failure against untouched main; no unrelated fixture repair or falsePASS. Required unchanged creator/pending-blind probes run only if loader compatibility edits are necessary.
@@ -24,4 +32,26 @@ Already matched: note surfaces/text, summary numeric treatment, circled informat
 
 ## Handoff / review / DoD / release
 
-Pending exact source/tests/bundle, all operating-model DoD PASS/N/A rationales, meaningful data/source preservation review, visual limitations, changelog note, prospective/PR/main/postmerge references and owner result. Software checks are not fullV1, physical NFC or VoiceOver certification.
+Implementation ready for exact-source validation; independent review/integration pending.
+
+### Author handoff
+
+- Taskf29b3bf preceded source; case clarification and reproduced compatibility decisions recorded before their respective edits. Shared read-only DefectPill replaces only existing selected bean/roast pill bodies on both cards. Existing DEFECT_ICON_NAMES is now exported without contents/picker changes, and CVA uses that exact map. No global AppIcon edits.
+- Shared token-based panel fill and inkSoft caption12/600/line16/no transformation/zero letter spacing, no stroke/icon disc; padding4×10/gap6/radius15 layout-scaled, compact12 letter or14 flame glyph with unscaled minimum16 intrinsic slot, full label able to wrap. Display-only accessible label group, glyph decorative through existing AppIcon. No fixed-size clip/shrink or disabled font scaling.
+- Legacy full source-derived labels/cup strings stay byte-exact. CVA known titles receive only PM-approved local display casing and their existing mapped type glyphs; no invented cup metadata. Other content, source fields, reads/effects, notes/placeholder/score/info geometry, selection and observation-only semantics unchanged. Broader CVA detail cache/performance work remains deferred.
+- Both focused probes execute REAL DefectPill. Legacy checks exact cup labels and display-only accessibility alongside frozen saved data/no-new-read/lifecycle checks. CVA reads actual option/icon constants for its native picker leaf mock and tests all selected types, unselected Overdeveloped, inactive suppression, no invented cups, immutable source and exactly three pre-existing detail reads. No style-only mirror tests.
+- Only new-leaf mocks added to creator/pending harnesses after documented JSX failures; no assertions changed. Those full probes join the three required checks for this exact source. No unrelated fixtures repaired.
+- Changelog-worthy: both summaries use matching compact neutral grey defect pills with smaller existing type icons and readable labels; Legacy physical cup text and CVA recorded type selection retained. Whole-card matching is not claimed.
+
+### Validation / limitations
+
+Exact source/probes/explicit candidate JS bundle follow after stable commit. Independent320/390/enlarged actual-source and bundled-glyph inspection pending. Phone/VoiceOver/NFC/pilot certification unverified; no main/push/Metro/native/device/data operations. Owner checks bean+roast pills as one small stage before later consistency work.
+
+### Author Definition of Done
+
+- Acceptance/meaningful existing tests/required regressions/bundle: pending exact-source evidence below.
+- No unrelated refactoring/data/product changes: PASS, selected defect presentation and mapping export only. Guide updated; technical/scoring/protocol docs N/A, no contract change.
+- UI/accessibility: approved shared compact caption/icon layout, intrinsic slot and wrapping full label, neutral recorded-data styling. Independent visual/accessibility/read-boundary review pending; native phone/VoiceOver N/A at author software gate, explicitly unverified.
+- Security/privacy/reliability/data-loss changes N/A, no data/access/read/selection/persistence changes. Existing inactive/context/immutable data tests retained; full edited compatibility probes required. Broad unassigned suites N/A by proportionate task scope.
+- Independent findings, prospective and exactpostmerge gates pending reviewer/Release Manager, not waived.
+- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Remaining whole-card/CVA empty-note stages await owner feedback.

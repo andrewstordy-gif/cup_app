@@ -64,7 +64,7 @@ const DEFECT_OPTIONS = [...BEAN_DEFECT_OPTIONS, ...ROAST_DEFECT_OPTIONS];
 const BEAN_DEFECT_KEYS = BEAN_DEFECT_OPTIONS.map((option) => option.key);
 const ROAST_DEFECT_KEYS = ROAST_DEFECT_OPTIONS.map((option) => option.key);
 
-const DEFECT_ICON_NAMES = {
+export const DEFECT_ICON_NAMES = {
   moldy: "defect-mouldy",
   phenolic: "defect-phenolic",
   potato: "defect-potato",

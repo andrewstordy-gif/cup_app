@@ -16,7 +16,8 @@ import {
 import { EMPTY_SCORES, makeScores } from "../../style-guide/components/SampleCard";
 import { normalizeTotalScore, ScoreRow } from "../../style-guide/components/ScoreRow";
 import { getProcessLabel } from "../constants/sessionDetails";
-import { BEAN_DEFECT_OPTIONS, ROAST_DEFECT_OPTIONS } from "./DefectsSection";
+import { BEAN_DEFECT_OPTIONS, ROAST_DEFECT_OPTIONS, DEFECT_ICON_NAMES } from "./DefectsSection";
+import { DefectPill } from "./DefectPill";
 import { KeywordPillRow } from "./KeywordPillRow";
 import { ScoreInformation, useScoreInformation } from "./ScoreInformation";
 import { cvaCardHeaderPresentation } from "./cvaCardHeaderPresentation";
@@ -348,19 +349,8 @@ export function CoffeeSampleCard({
               <Text style={styles.sectionLabel}>Coffee Defects</Text>
               <View style={[styles.defectPillsRow, { gap: 6 * scale, marginTop: 8 * scale }]}>
                 {beanDefects.map((defect) => (
-                  <View
-                    key={defect.key}
-                    style={[
-                      styles.defectPill,
-                      {
-                        borderRadius: 15 * scale,
-                        paddingHorizontal: 10 * scale,
-                        paddingVertical: 4 * scale,
-                      },
-                    ]}
-                  >
-                    <Text style={styles.defectPillText}>{defect.title}</Text>
-                  </View>
+                  <DefectPill key={defect.key} icon={DEFECT_ICON_NAMES[defect.key]}
+                    label={defect.title.toLowerCase().replace(/^\w/, letter => letter.toUpperCase())} scale={scale} />
                 ))}
               </View>
             </View>
@@ -368,21 +358,8 @@ export function CoffeeSampleCard({
               <Text style={styles.sectionLabel}>Roast Defects</Text>
               <View style={[styles.defectPillsRow, { gap: 6 * scale, marginTop: 8 * scale }]}>
                 {roastDefects.map((defect) => (
-                  <View
-                    key={defect.key}
-                    style={[
-                      styles.defectPill,
-                      {
-                        borderRadius: 15 * scale,
-                        paddingHorizontal: 10 * scale,
-                        paddingVertical: 4 * scale,
-                      },
-                    ]}
-                  >
-                    {defect.key === "overdeveloped" ? <AppIcon name="defect-overdeveloped" role="icon_compact"
-                      color={colors.inkSoft} style={{ marginRight: spacing.xs * scale }} /> : null}
-                    <Text style={styles.defectPillText}>{defect.title}</Text>
-                  </View>
+                  <DefectPill key={defect.key} icon={DEFECT_ICON_NAMES[defect.key]}
+                    label={defect.title.toLowerCase().replace(/^\w/, letter => letter.toUpperCase())} scale={scale} />
                 ))}
               </View>
             </View>
@@ -481,19 +458,6 @@ const styles = StyleSheet.create({
   defectPillsRow: {
     flexDirection: "row",
     flexWrap: "wrap",
-  },
-  defectPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: colors.panel,
-    borderWidth: 1,
-    borderColor: colors.quietBorder,
-  },
-  defectPillText: {
-    ...typography.text_caption,
-    fontSize: 11,
-    letterSpacing: 0.3,
-    color: colors.ink,
   },
   finalScoreText: {
     ...typography.text_secondary_metric,

@@ -8,6 +8,7 @@ import { spacing } from '../../../theme/spacing';
 import { typography } from '../../../theme/typography';
 import { getProcessLabel } from '../../cupping/constants/sessionDetails';
 import { ScoreInformation, useScoreInformation } from '../../cupping/components/ScoreInformation';
+import { DefectPill } from '../../cupping/components/DefectPill';
 import { KeywordPillRow } from '../../cupping/components/KeywordPillRow';
 import { findFlavourKeywordPills } from '../../cupping/data/flavourKeywords';
 import { legacyCardPresentation, legacyCardScoreLayout, recordLegacyScoreMeasurement, LEGACY_SCORE_PATTERN } from './legacyCardPresentation';
@@ -28,14 +29,7 @@ function NoteSection({ title, note, placeholder, scale }) {
 
 function DefectPills({ defects, scale }) {
   return <View style={[styles.defectPills, { gap: spacing.xs * scale }]}>
-    {defects.map(defect => <View key={defect.key} style={[styles.defectPill, {
-      gap: spacing.xs * scale, paddingVertical: 3 * scale, paddingHorizontal: spacing.sm * scale, borderRadius: 15 * scale,
-    }]}>
-      <View accessible={false} style={[styles.defectIcon, { minWidth: 28 * scale, minHeight: 28 * scale, padding: spacing.xs * scale, borderRadius: 14 * scale }]}>
-        <AppIcon name={defect.icon} role="icon_compact" />
-      </View>
-      <Text style={styles.defectLabel}>{defect.label}</Text>
-    </View>)}
+    {defects.map(defect => <DefectPill key={defect.key} label={defect.label} icon={defect.icon} scale={scale} />)}
   </View>;
 }
 
@@ -208,9 +202,6 @@ const styles = StyleSheet.create({
   heading: { ...typography.text_caption, color: colors.inkSoft },
   notes: { ...typography.text_secondary_body, letterSpacing: 0, backgroundColor: colors.panel, padding: 12 },
   defectPills: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-  defectPill: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: colors.border, maxWidth: '100%' },
-  defectIcon: { backgroundColor: colors.input, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  defectLabel: { ...typography.text_secondary_body, color: colors.ink, flexShrink: 1 },
   checkRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   retry: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', paddingHorizontal: spacing.sm },
   score: { ...typography.text_primary_metric, color: colors.ink },
