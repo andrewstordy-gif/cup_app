@@ -470,6 +470,12 @@ and collapse/inactive/sample/result context changes dismiss them immediately.
 Canonical CVA note groups keep spacing.sm between the note surface and their
 source-matched pills, matching the Legacy drawer; layout scale applies to this
 gap, never to typography.
+Active expanded Legacy cards retain both core Fragrance / Aroma and General
+notes surfaces even when empty. A successful current saved read may show
+`No notes saved yet.`; loading and unavailable states must be labelled as such,
+never misrepresented as empty. Derive no descriptor pills from placeholders.
+This first consistency stage retains current Legacy styling; later CVA-style
+visual alignment waits for a separate owner checkpoint.
 Legacy expanded drawers label identity and process separately. Fragrance /
 Aroma and General notes retain their distinct saved sources, neutral note
 surfaces and source-local dictionary-coloured descriptor pills. Derive pills

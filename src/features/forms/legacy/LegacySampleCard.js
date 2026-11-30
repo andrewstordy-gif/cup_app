@@ -19,10 +19,10 @@ function Section({ title, children, scale }) {
 }
 
 // Descriptors are a read-only view of this exact committed note source.
-function NoteSection({ title, note, scale }) {
+function NoteSection({ title, note, placeholder, scale }) {
   return <Section title={title} scale={scale}>
-    <Text style={styles.notes}>{note}</Text>
-    <KeywordPillRow pills={findFlavourKeywordPills(note)} scale={scale} />
+    <Text style={styles.notes}>{note || placeholder}</Text>
+    <KeywordPillRow pills={note ? findFlavourKeywordPills(note) : []} scale={scale} />
   </Section>;
 }
 
@@ -68,6 +68,8 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
     snapshot?.reader === readSavedAssessment ? snapshot : null;
   const presentation = legacyCardPresentation(current?.saved);
   const loading = canRead && !current;
+  const notesPlaceholder = loading ? 'Loading saved notes…' : current?.failed || !current?.saved
+    ? 'Saved notes unavailable.' : 'No notes saved yet.';
   const scoreInformation = useScoreInformation([!inactive && expanded && presentation.final, sessionId, sampleId, status, refreshKey, current]);
   const number = sample.sampleCode || sample.sampleNumber || index + 1;
   const name = sample.coffeeNameOrigin || 'Unnamed sample';
@@ -156,8 +158,8 @@ export function LegacySampleCard({ sample, index, status, scale = 1, fontScale =
           <Text style={styles.value}>Retry</Text>
         </Pressable> : null}
       </View> : null}
-      {presentation.aromaNotes ? <NoteSection title="Fragrance / Aroma" note={presentation.aromaNotes} scale={scale} /> : null}
-      {presentation.generalNotes ? <NoteSection title="General notes" note={presentation.generalNotes} scale={scale} /> : null}
+      <NoteSection title="Fragrance / Aroma" note={presentation.aromaNotes} placeholder={notesPlaceholder} scale={scale} />
+      <NoteSection title="General notes" note={presentation.generalNotes} placeholder={notesPlaceholder} scale={scale} />
       {presentation.beanDefects.length || presentation.scoredDefect ? <Section title="Bean defects" scale={scale}>
         <DefectPills defects={presentation.beanDefects} scale={scale} />
         {presentation.scoredDefect ? <Text style={styles.state}>{presentation.scoredDefect}</Text> : null}

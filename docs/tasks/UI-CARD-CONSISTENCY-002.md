@@ -28,4 +28,25 @@
 
 ## Handoff / review / DoD / release
 
-Pending. Record exact source/tests and required DoD PASS/N/A rationales, empty/unavailable distinctions, independent findings/disposition, changelog note and prospective/PR/main/postmerge evidence. Owner checkpoint is still pending until reported; software checks are not phone/VoiceOver/NFC/pilot certification.
+Implementation ready for exact-source validation and independent review.
+
+### Author handoff
+
+- Task3c82277 preceded implementation. Only LegacySampleCard core NoteSection placeholder wiring changed, plus existing Legacy state regression, bounded guide and this record. Existing styles, all other sections, headers/info/scores, read timing/frequency/effects/snapshot guards, source helper and CVA remain untouched.
+- Both Fragrance / Aroma and General notes are now rendered whenever the active Legacy drawer is expanded. Existing committed note text takes precedence. Successful current nonfailed reads with no response/empty/whitespace source fields show No notes saved yet. In-flight reads show Loading saved notes…; failed or unavailable/missing reader context shows Saved notes unavailable. Existing assessment error/retry block remains unchanged.
+- Tokenization receives only actual nonempty committed note text; empty/loading/unavailable placeholders never become descriptor input. No new reads, writes, inputs, data mutation or source attribution changes. Recovery drafts remain excluded and stale/current context gating remains unchanged.
+- Meaningful actual-component tests cover persistent section order, populated behavior, no response/missing/empty/whitespace, loading/failed retry/unavailable contexts, read counts, frozen source bytes/recovery exclusion, collapsed/inactive suppression. Existing canonical/notes/defects/info/measurement/lifecycle regressions remain intact; CVA probe unchanged. No style-mirroring test added.
+- Changelog: expanded Legacy cards now keep their two core note summary boxes visible, using truthful empty/loading/unavailable messages without changing note styling or saved data.
+
+### Validation / limitations
+
+Exact source/two probes/bundle evidence follows after stable commit. Independent320/enlarged empty-versus-filled source review pending. Owner appearance checkpoint remains pending until reported. No phone/VoiceOver/NFC/pilot claim, native build/install/Metro/data operation or future-stage work.
+
+### Author Definition of Done
+
+- Task acceptance/meaningful tests/existing relevant regressions/bundle: pending exact-source evidence below.
+- No unrelated refactoring/product/data changes: PASS; stage1 placeholder presentation only. Guide updated; contract/protocol docs N/A because unchanged.
+- UI/accessibility: existing note surfaces and tokens preserved, truthful read states; independent visual review pending. Physical phone/VoiceOver N/A at author software gate, explicitly unverified.
+- Security/privacy/reliability: unchanged read contexts/cancellation/inactive suppression exercised; independent read-boundary review pending. New storage/NFC/network/data-loss changes N/A, none made. Broader SQLite/NFC suites N/A by this task's proportionate gates.
+- Independent findings, prospective and exactpostmerge gates: pending reviewer/Release Manager, not waived.
+- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Future stages stop until owner feedback as required.

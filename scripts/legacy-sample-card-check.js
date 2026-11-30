@@ -452,6 +452,43 @@ async function main() {
   assert(strings(tree).includes('Plain draft note')); assert(!strings(tree).includes('Floral floral')); assert(!strings(tree).includes('Final score'));
   assert(!strings(tree).includes('Roast notes'), 'missing source never creates roast placeholder or invented note');
   props = { ...props, inactive: true }; render(); runEffects(); assert(!strings(tree).includes('Plain draft note'));
-  console.log('PASS Legacy expanded source-local notes/coloured pills/dedup/icons/cups/neutral attribution/canonical components/immutability plus validated physical1/2/5/8 compact labels with safe fallback, canonical expanded/provenance retained, inactive/loading/error/stale-count guards, unchanged rotation/glyph geometry, deferred pooled events and card lifecycle. Software only; native owner acceptance pending.');
+  // Stage1: persistent core notes with truthful current-read placeholders.
+  props = { ...props, inactive: false };
+  const noteTitles = ['Fragrance / Aroma', 'General notes'];
+  const noteTexts = () => noteTitles.map(title => textValues(byTitle(title)).slice(1));
+  for (const response of [null, {}, { aroma_qualities: '', notes: '' }, { aroma_qualities: '  \n ', notes: '\t ' }]) {
+    let emptyReads = 0;
+    const snapshot = { response, complete: false, recoveryDraft: { notes: 'UNSAVED_APPLE', aroma_qualities: 'UNSAVED_FLORAL' } };
+    const beforeBytes = JSON.stringify(snapshot);
+    props = { ...props, readSavedAssessment: () => { emptyReads++; return Promise.resolve(snapshot); } };
+    render(); assert.deepEqual(noteTexts(), [['Loading saved notes…'], ['Loading saved notes…']], 'both note sections persist while current read is in flight');
+    assert(!strings(tree).includes('No notes saved yet.'));
+    runEffects(); await flush(); render();
+    assert.deepEqual(noteTexts(), [['No notes saved yet.'], ['No notes saved yet.']], 'only a successful current read establishes empty supported fields');
+    for (const title of noteTitles) assert.equal(findAll(byTitle(title), node => node.type === 'View' && /^#[0-9a-f]{6}$/i.test(flatStyle(node.props?.style).backgroundColor)).length, 0, 'empty placeholders generate no coloured descriptor pills');
+    assert(!strings(tree).includes('UNSAVED_')); assert.equal(JSON.stringify(snapshot), beforeBytes); assert.equal(emptyReads, 1);
+  }
+  const pendingEmpty = deferred(); let attempts = 0;
+  props = { ...props, readSavedAssessment: () => ++attempts === 1 ? pendingEmpty.promise : Promise.resolve({ response: { aroma_qualities: 'Floral retry note', notes: 'Apple retry note' }, complete: false }) };
+  render(); runEffects(); await flush(); render();
+  assert.deepEqual(noteTexts(), [['Loading saved notes…'], ['Loading saved notes…']]);
+  pendingEmpty.reject(Error('PRIVATE_READ_ERROR')); await flush(); render();
+  assert.deepEqual(noteTexts(), [['Saved notes unavailable.'], ['Saved notes unavailable.']], 'failed read is not presented as empty');
+  assert(strings(tree).includes('Saved assessment unavailable.')); assert(!strings(tree).includes('PRIVATE_READ_ERROR')); assert(!strings(tree).includes('No notes saved yet.'));
+  findAll(tree, node => node.type === 'Pressable' && strings(node).includes('Retry'))[0].props.onPress(); render();
+  assert.deepEqual(noteTexts(), [['Loading saved notes…'], ['Loading saved notes…']], 'retry hides failed or stale notes immediately');
+  runEffects(); await flush(); render();
+  assert(noteTexts()[0].includes('Floral retry note')); assert(noteTexts()[1].includes('Apple retry note')); assert.equal(attempts, 2);
+  props = { ...props, sessionId: null }; render(); runEffects();
+  assert.deepEqual(noteTexts(), [['Saved notes unavailable.'], ['Saved notes unavailable.']], 'no current read context cannot certify an empty saved field');
+  assert.equal(attempts, 2, 'unavailable context adds no read');
+  findButton('Collapse sample A1').props.onPress(); render();
+  assert.equal(sections().length, 0, 'collapsed cards retain note suppression');
+  findButton('Expand sample A1').props.onPress(); render();
+  props = { ...props, inactive: true }; render(); runEffects();
+  assert.equal(sections().length, 0, 'inactive cards retain note suppression');
+  assert(!strings(tree).includes('Saved notes unavailable.')); assert(!strings(tree).includes('No notes saved yet.'));
+
+  console.log('PASS Legacy persistent core empty/loading/unavailable/retry/whitespace/read-context notes plus expanded source-local notes/coloured pills/dedup/icons/cups/neutral attribution/canonical components/immutability plus validated physical1/2/5/8 compact labels with safe fallback, canonical expanded/provenance retained, inactive/loading/error/stale-count guards, unchanged rotation/glyph geometry, deferred pooled events and card lifecycle. Software only; native owner acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
