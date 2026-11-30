@@ -32,7 +32,7 @@ Already matched: note surfaces/text, summary numeric treatment, circled informat
 
 ## Handoff / review / DoD / release
 
-Implementation ready for exact-source validation; independent review/integration pending.
+Implementation complete at source5911ff55ec5ef444dd019b9bc665355e323d4ce4; independent review/integration pending.
 
 ### Author handoff
 
@@ -45,13 +45,23 @@ Implementation ready for exact-source validation; independent review/integration
 
 ### Validation / limitations
 
-Exact source/probes/explicit candidate JS bundle follow after stable commit. Independent320/390/enlarged actual-source and bundled-glyph inspection pending. Phone/VoiceOver/NFC/pilot certification unverified; no main/push/Metro/native/device/data operations. Owner checks bean+roast pills as one small stage before later consistency work.
+Exact source **5911ff55ec5ef444dd019b9bc665355e323d4ce4**, clean while checked. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation tooling). All exited0:
+
+- `node scripts/legacy-sample-card-check.js`: PASS REAL shared pill in actual Legacy card, full labels/cups/read-only accessibility, source immutability/no added reads/inactive contexts plus existing notes/placeholders/defects/info/geometry checks.
+- `node scripts/cva-sample-card-check.js`: PASS REAL shared pill in actual CVA card, actual exported option/icon names for all selected types, sentence-case display, unselected/inactive suppression, no invented cups, frozen source and exactly three existing detail reads; all previous header/notes/info/geometry/default ScoreRow checks retained.
+- `node scripts/defect-dialog-reachability-check.js`: PASS unchanged shared picker reachability/selection wiring after additive mapping export.
+- `node scripts/creator-scan-activation-check.js`: PASS full existing SQLite/restart + Details/card/scan/Nav access/activation assertions after the reproduced new-leaf compatibility mock; all assertions unchanged.
+- `node scripts/pending-blind-card-check.js`: PASS full existing SQLite + screen/card masking and data-preservation assertions after reproduced new-leaf compatibility mock; all assertions unchanged.
+- `git diff --check`: PASS.
+- Explicit candidate-source iOS JS bundle: PASS774modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/defect-pills-entry.js --platform ios --bundle-output output/ui-defect-pills-001-ios/main.jsbundle --assets-dest output/ui-defect-pills-001-ios --dev false`. Ignored entry imports registerRootComponent from expo and App from ../App, then registers App, explicitly resolving candidate App/src rather than main AppEntry behind shared dependencies. SHA256 **fb1065364e3a36c24925b3f447e3f2aed525d0495d0c45be6663e983b46c2b11**. Ignored artifacts only; no native/package/config/dependency edits.
+
+ Independent320/390/enlarged actual-source and bundled-glyph inspection pending. Phone/VoiceOver/NFC/pilot certification unverified; no main/push/Metro/native/device/data operations. Owner checks bean+roast pills as one small stage before later consistency work.
 
 ### Author Definition of Done
 
-- Acceptance/meaningful existing tests/required regressions/bundle: pending exact-source evidence below.
+- Acceptance/meaningful existing tests/required regressions/bundle: PASS author software evidence above; independent source/glyph visual review and owner appearance remain separate.
 - No unrelated refactoring/data/product changes: PASS, selected defect presentation and mapping export only. Guide updated; technical/scoring/protocol docs N/A, no contract change.
 - UI/accessibility: approved shared compact caption/icon layout, intrinsic slot and wrapping full label, neutral recorded-data styling. Independent visual/accessibility/read-boundary review pending; native phone/VoiceOver N/A at author software gate, explicitly unverified.
 - Security/privacy/reliability/data-loss changes N/A, no data/access/read/selection/persistence changes. Existing inactive/context/immutable data tests retained; full edited compatibility probes required. Broad unassigned suites N/A by proportionate task scope.
 - Independent findings, prospective and exactpostmerge gates pending reviewer/Release Manager, not waived.
-- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Remaining whole-card/CVA empty-note stages await owner feedback.
+- Clean inspectable history/handoff/changelog: PASS source5911ff5 and evidence-only follow-up; changelog note supplied above, Release Manager owns file. Remaining whole-card/CVA empty-note stages await owner feedback.
