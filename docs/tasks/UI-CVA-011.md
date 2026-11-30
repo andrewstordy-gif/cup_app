@@ -19,6 +19,11 @@
 
 ## Handoff / evidence / DoD
 
+### Release preparation
+
+- Clean yield/durable independent QA/UX/privacy PASS **5cb5e0c65273aee98a59b911e002b324fff8c7c4** verified for source **179d2f6b53d85326f13fa9ada0d5e408b113ceef**, authordocsbdc6930. PM go fulfilled, fresh main **838aec69d63240f5146a1c3f8653cbe7dbb7a99d** unchanged. Only scoped changelog/task release edits; source/probe unchanged.
+- Prospective/exactpost gates: existing CVA+Legacy probes and explicit candidate JSbundle. No broader tests/native/data/device/server operations. Owner UI-CVA-010 freshness acceptance already recorded; new optional section appearance still pending. Emptybox stage not included.
+
 Record2f703b4 approved before source. Current successful shared description now renders as a separate optional neutral section; trim only tests presence and original saved text is rendered. No read/source/freshness/style change. Actual source tests cover canonical/historical text, no selected types, missing/empty/whitespace omission, no descriptor generation, order/immutability/read count and inherited failure/context suppression. Exact-source evidence is below. Independent disposition and protected release references remain release gates. Changelog intent: CVA sample details now include saved shared Defect notes without attributing them solely to bean or roast observations. CVA empty-note boxes remain separately scoped.
 
 
