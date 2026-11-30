@@ -23,3 +23,15 @@ At `27cc8c7`, `legacyCardPresentation` projects shared description through trimm
 ## Handoff / evidence / review
 
 Pending approved implementation, exact-source two card probes and explicit candidate JS bundle, proportionate DoD PASS/N/A evidence, separate independent disposition and release references. No new product/spec decision required. Changelog intent: Legacy shared Defect notes now follows roast observations before Final score and preserves saved text exactly, consistently with CVA. Empty-note-box policy remains a later separate stage.
+
+### Author handoff — 30 November 2026
+
+Source **0ea3f3514ad9044ea7ae1d03fe195ef30818245a**. Only two runtime edits: relocated existing shared description section; original nonempty string retained by its projection. Existing styles, dedicated roast note projection, readers and source gates are unchanged. No further omission reproduced.
+
+Exact-source validation uses verified Node22.14.0 at `../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node` (`NODE22`):
+- PASS `NODE22 scripts/legacy-sample-card-check.js`: actual card tests new section order; description-only/no flags; missing/null/malformed/empty/whitespace omission; exact multiline text; separate dedicated roast source; source immutability/one existing read; loading/failure/inactive suppression. Existing stale refresh fixture includes shared description sentinel, and all previous lifecycle/geometry/scoring-source checks pass.
+- PASS unchanged `NODE22 scripts/cva-sample-card-check.js`.
+- PASS `NODE22 node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/legacy-defect-notes-entry.js --platform ios --bundle-output output/ui-card-consistency-005-ios/main.jsbundle --assets-dest output/ui-card-consistency-005-ios --dev false`:774 modules/four assets. Ignored validation entry uses Expo registerRootComponent and imports candidate `../App`, avoiding symlink dependency entry resolving main. SHA256 **b45dfd81f3e26b68d9129e0201c13f17eac47df43994689bed2a453b03732089**.
+- PASS `git diff --check`; clean tested-source tree. Following evidence commit is documentation-only.
+
+**Author DoD:** PASS scoped software acceptance, meaningful automated coverage, existing regressions, bundle, no unrelated churn, UI source/style/neutral attribution check, privacy/reliability/read-boundary self-review (existing current committed gate and no new reads/writes), clean inspectable source history, implementation/changelog handoff. N/A protocol/schema/contract documentation: none changed. N/A author physical device/NFC/native/VoiceOver certification: no such testing performed; source tests/bundle do not establish device or pilot readiness. Independent QA/UX/privacy disposition is awaiting different reviewer and remains required, as do Release Manager prospective integrated-main checks before merge and exact postmerge validation. PM coordinates subsequent owner UI check; author performed no main/push/Metro/native/device/data operations.
