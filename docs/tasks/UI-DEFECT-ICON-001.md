@@ -33,6 +33,12 @@
 - Clean task yielded with durable independent PASS **5afb8311cd9966da450b490af912925ae3661f06** for source **8cdcbc8521129dd3fa45fb5a8f6457e443d25f2d**, authordocsc335b92; conditional PM go fulfilled. Current remote main **6b63638592bc4eddb4c18e95f963702257acdbb7** unchanged. Release Manager edits scoped changelog/task only; reviewed source/probe/guide unchanged.
 - Required prospective/exactpost gates: Legacy+CVA existing card probes, defect-dialog-reachability and explicit candidate JS bundle. No inherited failures reported by author/reviewer; no unrelated DB/NFC/native/data/device/server operations. Owner both-form icon appearance remains pending after PM normalmain/Metro46022 refresh.
 
+### Prospective validation / software approval
+
+- Isolated prospective **7c39312967f88486406cec9bb2a3bea7185127f3** checked before main changed against freshly fetched main **6b63638592bc4eddb4c18e95f963702257acdbb7**, an ancestor. Candidate/prospective merge tree both **e4008868dc220ef52e5f47301629a6ecbcd43744**, no conflict/material source change.
+- Verified Node22: existing Legacy+CVA and defect-dialog-reachability probes **all three PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **85864cbe65ed5b03191b7b95c8ef17048a2410130923b6942489e366abf177ff**, identical to independent source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under prospective output/ui-defect-icon-001-release.
+- Integration approval/DoD software **PASS** scoped acceptance/meaningful selected-unselected regression/existing relevant probes/JSbundle, independent actual-source glyph UX/accessibility review with native limits, no unrelated changes, bounded guide, resolved findings/clean history/handoffs/changelog. Contract/scoring/data/read/privacy-architecture/native/NFC and broaderDB changes/gates **N/A**, none changed. Actual native appearance/VoiceOver unverified; no pilot claim. Final task-only approval evidence must preserve source/tests/guide/changelog; exact protected head/currentbase/postchecks remain mandatory.
+
 Implementation complete at source8cdcbc8521129dd3fa45fb5a8f6457e443d25f2d; independent review/integration pending.
 
 ### Author handoff
