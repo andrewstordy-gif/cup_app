@@ -23,6 +23,11 @@ Use CVA styling, not the previous audit's Legacy recommendation. After this note
 
 ## Handoff / review / DoD / release
 
+### Release preparation
+
+- Verified clean task yield/durable independent PASS **d6910d24642b7e1f90fae350f1136b352f60fde5** for exactsource **a89320d691a3ca60e967fa48832f9f0b8287f2c4**, authordocs30af74e. Conditional PM go fulfilled; only scoped changelog/task edits by Release Manager. Fresh main **044a067548606bf6d8e301da888696206b36723f** unchanged; no source/probe/guide change.
+- Proportionate prospective/postmerge gates: two existing card probes and explicit-source JSbundle. No broader DB/NFC/native/data/device/Metro actions; actual Stage2 appearance remains required before later stages. Flame icon request excluded and held for separate task after checkpoint.
+
 Implementation complete at source a89320d691a3ca60e967fa48832f9f0b8287f2c4; independent review/integration pending.
 
 ### Author handoff
