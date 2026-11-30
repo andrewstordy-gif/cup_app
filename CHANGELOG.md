@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-SESSION-COPY-001 removes passive routine read-only footer paragraphs and
+  the successful-load message from shared Session Details. Ownership checking,
+  failure guidance, action errors and operation confirmations remain; access
+  permissions and saved-data behavior are unchanged.
+
 - UI-CARD-CONSISTENCY-004 aligns Legacy card frame, common spacing, identity
   text and expanded Final score hierarchy to CVA. Legacy's distinct fields,
   canonical values and larger expand target remain. CVA empty-note/context

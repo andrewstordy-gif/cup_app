@@ -71,6 +71,11 @@ Prospective and exactpostmerge checks remain separately required. No native/devi
 
 ## Final references
 
+### Release preparation
+
+- Clean yielded task/durable independent PASS **864093844bc88ef76a4f6c92a785db8ffc033400** verified for source **42d56f40460d5db513c6ae442cddd1b6d8e9cc97**, authordocsabfb93f; PM release go confirmed. Fresh main **565b1e7f2f499b23201e85eb16d2859625f21d44** unchanged. Release edits scoped changelog/task only; reviewed source/probes unchanged.
+- Required prospective/exactpost gates: local-tasting-ui, draft-recovery-load, pending-blind-card and explicit candidate iOSJSbundle. No unrelated card/DB/NFC tests/native/data/device/server operations. PM owns normalmain/Metro delivery and owner appearance; Sessionslist futuredesign excluded.
+
 - **Author source commit:**42d56f40460d5db513c6ae442cddd1b6d8e9cc97.
 - **Final commit:** Pending independent review/release.
 - **Merge reference:** Pending.
