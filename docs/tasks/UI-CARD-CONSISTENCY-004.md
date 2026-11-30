@@ -23,7 +23,7 @@
 
 This stage completes the assigned common Legacy visual frame/text alignment, not the entire two-form project. Canonical CVA still filters empty note groups and its detail cache still needs fresh sample/status/revision context. That remains separately scoped after this owner check; no fake CVA roast-note field or data inference. True7vs8 qualities/source-specific fields and Legacy Cup assessment remain appropriate form differences.
 
-Implementation ready for exact-source validation; independent review/integration pending.
+Implementation complete at source85725b7de70cd77155923b7bd7e32cd95c0e359f; independent review/integration pending.
 
 ### Author handoff
 
@@ -36,13 +36,20 @@ Implementation ready for exact-source validation; independent review/integration
 
 ### Validation / limitations
 
-Exact source/two probes/explicit bundle follow after stable commit. Independent actual-source collapsed/expanded/empty/filled320/390/enlarged side-by-side review pending; browser is not native proof. Phone/VoiceOver/NFC/pilot acceptance unverified; no main/push/Metro/native/data operations. Owner checks frame/text before later CVA empty-note/context task.
+Exact source **85725b7de70cd77155923b7bd7e32cd95c0e359f**, clean during checks. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation tooling). All exited0:
+
+- `node scripts/legacy-sample-card-check.js`: PASS actual rendered final30 with unchanged global44 token, full precision/measured narrower320 row/callback guards and all existing placeholders/notes/defects/info/canonical values/controls/privacy/lifecycle tests. Only prior presentation assertions changed as described above.
+- `node scripts/cva-sample-card-check.js`: PASS unchanged actual CVA/default ScoreRow/header/info/notes/source spacing/defect/geometry regressions.
+- `git diff --check`: PASS.
+- Explicit candidate-source iOS JS bundle: PASS773modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/card-consistency-entry.js --platform ios --bundle-output output/ui-card-consistency-004-ios/main.jsbundle --assets-dest output/ui-card-consistency-004-ios --dev false`. Ignored entry imports registerRootComponent from expo and App from ../App, then registers App, ensuring candidate App/src rather than main AppEntry behind shared dependencies. SHA256 **e38aa5385c9293766ac0f3320a819375150206f73e7ae8bc0b1cd1f5b77c7a37**. Ignored artifacts only; no native/package/config changes.
+
+ Independent actual-source collapsed/expanded/empty/filled320/390/enlarged side-by-side review pending; browser is not native proof. Phone/VoiceOver/NFC/pilot acceptance unverified; no main/push/Metro/native/data operations. Owner checks frame/text before later CVA empty-note/context task.
 
 ### Author Definition of Done
 
-- Acceptance/appropriate existing tests/regressions/bundle: pending exact-source evidence below. New mirror-style tests N/A for bounded visual change; necessary prior rendered-size/width expectations updated without weakening semantic guards.
+- Acceptance/appropriate existing tests/regressions/bundle: PASS author software evidence above; independent source visual review and owner appearance remain separate. New mirror-style tests N/A for bounded visual change; necessary prior rendered-size/width expectations updated without weakening semantic guards.
 - No unrelated refactoring/data/behavior changes: PASS, presentational wrappers/styles only. Guide updated; technical/scoring/protocol docs N/A, unchanged.
 - UI/accessibility: common CVA tokens/layout, wrapped/shrinking text and existing44-point targets retained; no font scaling/clipping workaround. Independent actual-source visual/controls review pending. Physical phone/VoiceOver N/A at author software gate, explicitly unverified.
 - Security/privacy/reliability/data-loss changes N/A, no access/read/selection/storage/scoring operation changed; existing card contexts/control/privacy tests still run. Broader SQLite/NFC suites N/A per proportionate task scope.
 - Independent findings, prospective and exactpostmerge gates pending reviewer/Release Manager, not waived.
-- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Remaining stages await owner checkpoint.
+- Clean inspectable history/handoff/changelog: PASS source85725b7 and evidence-only follow-up; changelog note supplied above, Release Manager owns file. Remaining stages await owner checkpoint.
