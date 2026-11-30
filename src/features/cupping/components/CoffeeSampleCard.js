@@ -315,7 +315,7 @@ export function CoffeeSampleCard({
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
                 <Text style={styles.notesBoxText}>{group.notes}</Text>
               </View>
-              <KeywordPillRow pills={detailData.flavourObservations.filter(observation => observation.sourceField === group.key)} scale={scale} />
+              <KeywordPillRow pills={detailData.flavourObservations.filter(observation => observation.sourceField === group.key)} scale={scale} style={{ marginTop: spacing.sm * scale }} />
             </View>) : <><View>
               <Text style={styles.sectionLabel}>Fragrance / Aroma Notes</Text>
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>

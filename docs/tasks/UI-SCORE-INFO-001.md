@@ -1,11 +1,11 @@
-# UI-SCORE-INFO-001 — On-demand score information on both sample cards
+# UI-SCORE-INFO-001 — On-demand score information and CVA note-pill spacing
 
 - **Status:** PM approved before source work, 30 November 2026. Andrew inspected expanded Legacy and requested the long scoring explanation behind an information button, then explicitly requested the same treatment for CVA.
-- **Objective:** Clean Final score sections on both sample cards with a small neutral information button beside the heading, opening the full scoring/provenance explanation on demand. Keep totals and compact adaptation/count header qualifiers visible.
+- **Objective:** Clean Final score sections on both sample cards with a small neutral information button beside the heading, opening the full scoring/provenance explanation on demand. Keep totals and compact adaptation/count header qualifiers visible. Owner-approved bounded addition: separate canonical CVA note boxes and their source-matched pills using the same spacing.sm layout gap as Legacy.
 - **Authority:** PRODUCT_SPEC §6.6 preserves independent form meaning and distinguishes adapted/extended scores; §6.8 blind/inactive/revision behaviour; FR-013/014/035. UI_STYLE_GUIDE shared icon/touch/dialog/typography rules. Approved presentation refinement, no scoring-contract or stored-data change.
 - **Base/branch/worktree:** clean main/origin53d3c907ba20af1b634c579a74ec933df3324e59, codex/ui-score-info-001, output/worktrees/ui-score-info-001. Current owner phone runs reviewedDebug5/currentmain via Metro37900.
 - **Scope:** LegacySampleCard.js, CoffeeSampleCard.js; new reusable read-only ScoreInformation component under src/features/cupping/components; scripts/legacy-sample-card-check.js and scripts/cva-sample-card-check.js meaningful actual-component assertions; bounded UI_STYLE_GUIDE and task. WarningDialog.js may add ONLY an optional descriptive backdrop accessibility-label prop with unchanged existing default if needed to reuse its neutral dialog without calling information a warning; do not alter styles/actions/default consumers. Otherwise reuse shared controls without modifications. Creator-scan-activation/pending-blind probes may receive narrowly necessary new-leaf mocks ONLY after reproduced loader failures, preserving every behaviour/privacy assertion; real new component/dialog must be executed by focused tests. PM coordinates any other shared files. Release Manager owns CHANGELOG.
-- **Non-scope:** Drawer notes/defect redesign or pending CVA detail-refresh stage, accepted score/header geometry, input/scoring/form manifests/pins, persistence/repositories/NFC/network, native build/install/data operations, modal redesign or broad cleanup.
+- **Non-scope:** Apart from the single approved canonical CVA note-pill margin described above, drawer notes/defect redesign or pending CVA detail-refresh stage, accepted score/header geometry, input/scoring/form manifests/pins, persistence/repositories/NFC/network, native build/install/data operations, modal redesign or broad cleanup.
 - **Agents:** temporary legacy_card_stage1 author; different independent legacy_card_review code/QA/UX/privacy review; legacy_card_release protected integration. Moderate small UI/stale-content/accessibility risk.
 
 ## Acceptance criteria / decisions
@@ -19,6 +19,10 @@
 7. Exact-source scoped Legacy+CVA card probes, current participant parity, creator activation, pending blind and explicit candidate iOSJSbundle. Independent actual-source small-screen/enlarged dialog review with mock/browser/native limits stated. Preserve passed default WarningDialog consumers if optional prop added. No unrelated fixture repair. Durable independent PASS, prospective current-main gates before protected exact-head PR integration, exactpostmerge checks.
 8. PM sync clean normalmain and reload existingMetro37900 after release; no reinstall. Owner checks info button on Legacy then CVA; successful source bundle is not physical UI/VoiceOver/NFC acceptance. UI-LEGACY-009 appearance checkpoint and remaining CVA expanded stage remain open until user reports them.
 
+## Owner spacing amendment before edit
+
+30 November owner screenshot showed canonical CVA note pills touching their note surface and requested matching Legacy design. PM approved only canonical noteGroups KeywordPillRow marginTop spacing.sm × scale, matching Legacy Section gap. Historical grouping/content stays unchanged. No cache, grouping, inputs, performance or broader drawer work. Add an actual-card prop/source-spacing assertion. Earlier41d2ac8 source/bundle is superseded; repeat exact-source validation on amended stable commit.
+
 ## Bounded implementation decisions
 
 - PM approved using the same neutral Modal/CloseButton/FullPageButton pattern in the new shared ScoreInformation, with a bounded scroll body. WarningDialog itself remains unchanged: its fixed Text body cannot safely fit long enlarged provenance, and a ScrollView inside Text would be invalid. No redesign/default-consumer change.
@@ -30,12 +34,12 @@ Implementation ready for exact-source validation and independent review.
 
 ### Author handoff
 
-- Task22d5ab5 preceded source work. Both existing card Final score sections now use shared ScoreInformation and its render-context visibility hook. No accepted header/row/notes/scoring/source read changes. WarningDialog and all existing consumers unchanged. Only permitted card/probe/guide/task files, new shared component and reproduced leaf mocks changed.
+- Task22d5ab5 preceded source work. Both existing card Final score sections now use shared ScoreInformation and its render-context visibility hook. No accepted header/row/scoring/source read changes. Canonical CVA note-pill margin now matches Legacy spacing.sm; all note text/source grouping stays unchanged. WarningDialog and all existing consumers unchanged. Only permitted card/probe/guide/task files, new shared component and reproduced leaf mocks changed.
 - Totals and compact physical-count/adapted captions stay visible. Legacy full resultLabel and extendedNote, and CVA full provenance, are passed unchanged into a conditionally mounted dialog only when requested. Historical/unsupported/unknown CVA header warnings remain visible through unchanged cvaCardHeaderPresentation. No new calculation, parsing or explanation invention.
 - Neutral existing info glyph uses icon_status token/44-point target beside the heading. Same neutral Modal/backdrop/CloseButton/FullPageButton pattern, with bounded shrinkable ScrollView body for long/enlarged explanations, explicit top-right close and Done plus backdrop/native-back dismissal. Closed explanation is absent from rendered/accessibility tree.
 - Dialog state stores only opaque object-identity symbols and primitive context identities/revisions, no response/coffee data. Render-time eligibility/context comparison suppresses and clears old open state on collapse, inactive, sample/status/revision changes and saved Legacy reply/CVA detail reply replacement. Late callbacks cannot display stale content; no new effects/reads/writes. Broader CVA lazy-cache and performance observations remain out of scope.
 - Focused tests execute the real shared component/hook/modal with native/control leaf hosts, not a mocked information component. Existing visible-provenance assertions now prove closed absence and exact on-demand reachability, including extended/zero/negative/adapted and historical cases. All dismissals, collapse/reopen, replacement and no-parent-action paths are covered. Compatibility probes only mock the newly imported leaf after reproduced parse failures, retaining all original assertions.
-- Changelog-worthy: both forms now keep long scoring provenance behind the Final score information control, retaining visible totals/adapted qualifiers and CVA safety warnings.
+- Changelog-worthy: canonical CVA descriptor pills gain the Legacy-matching note gap; both forms now keep long scoring provenance behind the Final score information control, retaining visible totals/adapted qualifiers and CVA safety warnings.
 
 ### Validation / limitations
 

@@ -53,7 +53,7 @@ assert.strictEqual(recordCvaSummaryMeasurement(measurement, 'old', 'quality-0:va
 
 // Execute actual parent/ScoreRow/new summary JSX, including queued functional
 // updates, cleanup and released native synthetic events. No native device claim.
-let hooks = [], cursor = 0, effects = [], queue = [], defer = false, fontScale = 1, reads = 0;
+let hooks = [], cursor = 0, effects = [], queue = [], defer = false, fontScale = 1, reads = 0, noteObservations = [];
 const react = {
   createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
   useState(initial) { const i = cursor++; if (!(i in hooks)) hooks[i] = initial;
@@ -78,7 +78,7 @@ function compile(file, source) {
     if (request.endsWith('sessionDetails')) return { getProcessLabel: () => 'Washed (Wet)' };
     if (request.endsWith('DefectsSection')) return { BEAN_DEFECT_OPTIONS: [], ROAST_DEFECT_OPTIONS: [] };
     if (request.endsWith('sessionRepository')) return { CUPPING_SCORE_FIELDS: ['Fragrance', 'Aroma', 'Flavour', 'Aftertaste', 'Acidity', 'Sweetness', 'Mouthfeel', 'Overall'],
-      getSampleFeedback: async () => { reads++; return {}; }, getSampleFlavourObservations: async () => { reads++; return []; }, getSampleDefects: async () => { reads++; return {}; } };
+      getSampleFeedback: async () => { reads++; return {}; }, getSampleFlavourObservations: async () => { reads++; return noteObservations; }, getSampleDefects: async () => { reads++; return {}; } };
     if (request.startsWith('.')) return load(path.relative(root, path.resolve(path.dirname(file), request + '.js')));
     return require(request);
   };
@@ -273,6 +273,22 @@ async function main() {
   all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   props = { ...props, status: { ...props.status, revision: 42 } }; render();
   assert.equal(all(tree, node => node.type === 'Modal').length, 0, 'revision/status replacement suppresses old information synchronously');
+  reset(); noteObservations = [
+    { keyword: 'floral', colour: '#E61E8A', sourceField: 'fragrance_aroma' },
+    { keyword: 'apple', colour: '#66BB6A', sourceField: 'general_affective_notes' },
+  ];
+  props = { ...base, defaultExpanded: true, status: { ...base.status, noteGroups: [
+    { key: 'fragrance_aroma', label: 'Fragrance / Aroma notes', notes: 'Floral note.' },
+    { key: 'general_affective_notes', label: 'General tasting notes', notes: 'Apple note.' },
+  ] } };
+  render(); runEffects(); await flush(); render();
+  const canonicalPills = all(tree, node => node.type === 'KeywordPillRow');
+  assert.equal(canonicalPills.length, 2);
+  for (let i = 0; i < canonicalPills.length; i++) {
+    assert.equal(style(canonicalPills[i].props.style).marginTop, 10 * props.scale, 'canonical CVA notes-to-pill gap matches Legacy spacing.sm layout gap');
+    assert.deepEqual(canonicalPills[i].props.pills, [noteObservations[i]], 'spacing change preserves exact per-source recorded descriptors');
+  }
+  assert.equal(textNodes('Floral note.').length, 1); assert.equal(textNodes('Apple note.').length, 1);
   console.log('PASS CVA header saved/draft/count1/2/5/8/fallback/warnings/provenance/inactive/controls plus compact summary: two-decimal display-only1–9, immutable/per-item fill, exact default ScoreRow parity, actual parent opt-in/inactive/blind masking, native rotatedW/H bounds,48/56minimums, queued released-event/stale callbacks and normal/enlarged geometry. Software only; owner-phone acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
