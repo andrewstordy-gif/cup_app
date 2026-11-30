@@ -31,15 +31,23 @@
 ## Implementation handoff
 
 - **Files changed:** Shared CuppingSessionDetailsScreen.js two copy locations; directly affected local-tasting-ui-check.js and draft-recovery-load-check.js; this record.
-- **Implementation summary:** Only normal passive ownership footer paragraphs suppressed; unresolved/current-failed ownership still renders original checking/retry copy. Successful-load setter now clears routine notification at the same existing point. Operational status renderers, same-prefix action denials, permissions, effects and recovery branches unchanged.
-- **Tests/checks run:** Actual footer JSX state table added to existing local UI probe for both forms: pending/mismatched/failed/current foreign/current started/owned/no-session plus action status/removal/reassignment feedback. Existing ActiveSessionScreen assertions retained. Recovery probe quiet-success expectation updated, cancellation now requires exact seeded-status preservation. Exact source/probes/bundle follow stable commit.
+- **Implementation summary:** Author implementation complete at source42d56f40460d5db513c6ae442cddd1b6d8e9cc97. Only normal passive ownership footer paragraphs suppressed; unresolved/current-failed ownership still renders original checking/retry copy. Successful-load setter now clears routine notification at the same existing point. Operational status renderers, same-prefix action denials, permissions, effects and recovery branches unchanged.
+- **Tests/checks run:** Actual footer JSX state table added to existing local UI probe for both forms: pending/mismatched/failed/current foreign/current started/owned/no-session plus action status/removal/reassignment feedback. Existing ActiveSessionScreen assertions retained. Recovery probe quiet-success expectation updated, cancellation now requires exact seeded-status preservation. Exact source42d56f40460d5db513c6ae442cddd1b6d8e9cc97 and evidence below; all assigned checks passed.
 - **Known limitations:** Shared source review/software checks do not establish phone or native accessibility behavior.
 - **Unresolved issues:** None from author implementation; independent review/integration pending.
 - **Changelog-worthy information:** Session Details omits passive read-only and routine successful-load paragraphs while retaining operational status/feedback.
 
 ## Tests and evidence
 
-Normalmain/origin565b1e7f2f499b23201e85eb16d2859625f21d44 verified clean before isolation; record cab4da4 approved before source. Exact task-source/probes/bundle follow stable source commit. Prospective and exactpostmerge checks remain separately required. No native/device/data actions performed.
+Normalmain/origin565b1e7f2f499b23201e85eb16d2859625f21d44 verified clean before isolation; record cab4da4 approved before source. Exact source **42d56f40460d5db513c6ae442cddd1b6d8e9cc97**, clean during checks. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation tooling). All assigned commands exited0:
+
+- `node scripts/local-tasting-ui-check.js`: PASS actual footer JSX matrix both forms for no/mismatched/current/failed/owned/started/foreign access plus action error/confirmation and removal/reassignment siblings; existing completion/adoption/navigation/ActiveSession assertions retained.
+- `node scripts/draft-recovery-load-check.js`: PASS full actual Details load effect and both-form plain/pending-addition/removal/reassignment SQLite recovery/restart/race assertions. Successful-load status is quiet; cancelled load preserves exact seeded STATUS_BEFORE_CANCEL. No weakened cancellation/journal/data assertions.
+- `node scripts/pending-blind-card-check.js`: PASS actual SQLite + shared screen/card identity/ownership bindings and raw-data preservation.
+- `git diff --check`: PASS.
+- Explicit candidate-source iOS JS bundle: PASS774modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/session-copy-entry.js --platform ios --bundle-output output/ui-session-copy-001-ios/main.jsbundle --assets-dest output/ui-session-copy-001-ios --dev false`. Ignored entry imports registerRootComponent from expo and App from ../App, then registers App, explicitly resolving candidate App/src rather than main AppEntry behind shared dependencies. SHA256 **9f3566ca3668e4e24306e6c46b73948487f935328fac15c8bde191f0b7fdd356**. Ignored artifacts only, no native/package/config changes.
+
+Prospective and exactpostmerge checks remain separately required. No native/device/data actions performed; no physical NFC/VoiceOver/pilot claim.
 
 ## Review findings
 
@@ -48,9 +56,21 @@ Normalmain/origin565b1e7f2f499b23201e85eb16d2859625f21d44 verified clean before 
 
 ## Definition of Done
 
-All implementation/review/release items pending at this record-only approval checkpoint. Final handoff will mark each PASS or N/A with rationale: acceptance; proportionate updated/relevant tests; bundle; scope/docs/UI; permission/privacy/reliability; exact source and clean history; prospective current-main before merge; exactpostmerge; explicit physical-device limits; independent findings and handoffs. No gate waived by approving this record.
+- Acceptance criteria: PASS author source/state evidence above; independent review remains next gate.
+- Appropriate automated tests updated: PASS actual shared footer state matrix and strengthened cancelled-load sentinel, directly affected existing probes only.
+- Existing relevant tests / identified regressions: PASS all three scoped checks above.
+- Bundle validation: PASS exact-source explicit candidate bundle above.
+- No unrelated refactoring/product changes: PASS two screen fragments only; handlers/permissions/status siblings untouched.
+- Documentation: PASS this scoped copy/validation record. UI guide/technical contracts N/A, no pattern/protocol/contract change.
+- UI guidance/accessibility: PASS author actual JSX shows less passive text and preserves original useful feedback; independent UX/code review pending. Native VoiceOver certification N/A at author software gate, explicitly unverified.
+- Security/privacy/reliability: PASS author unchanged source boundaries plus actual pending-blind/recovery regressions; independent boundary review pending. New persistence/network/NFC/data-loss changes N/A, none made.
+- Exact commit / task-branch validation: PASS source42d56f4 and evidence above, clean at test time; evidence-only follow-up commit records handoff.
+- Prospective integrated-main validation BEFORE merge / exactpostmerge: pending Release Manager, no gate waived or implied by task checks.
+- Physical NFC/device distinction: PASS explicitly software-only; no phone/native/data operations performed.
+- Independent findings/resolution/handoff: author handoff PASS; independent outcome and protected release remain pending. No self-approval or completed-release claim.
 
 ## Final references
 
-- **Final commit:** Pending.
+- **Author source commit:**42d56f40460d5db513c6ae442cddd1b6d8e9cc97.
+- **Final commit:** Pending independent review/release.
 - **Merge reference:** Pending.
