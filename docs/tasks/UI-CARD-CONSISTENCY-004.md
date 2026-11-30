@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-004 — Legacy frame, spacing and typography to CVA
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner frame/type appearance pending. After accepting compact pills, Andrew asked what remains; PM identified Legacy frame/spacing/typography then separate CVA empty-note work. Andrew explicitly replied “please go ahead”. This is the next small, owner-checked visual stage, not CVA data/context implementation.
+- **Status:** Protected PR37 merged; exactpostmerge software PASS,30 November2026. Owner frame/type appearance pending. After accepting compact pills, Andrew asked what remains; PM identified Legacy frame/spacing/typography then separate CVA empty-note work. Andrew explicitly replied “please go ahead”. This is the next small, owner-checked visual stage, not CVA data/context implementation.
 - **Objective:** Bring the remaining common Legacy frame and text hierarchy into line with existing CVA styling while retaining true Legacy fields, source groupings, approved notes/pills/score information and all behaviour.
 - **Authority:** PRODUCT_SPEC §6.6 form/source/scoring meaning and §6.8 permissions/context; UI_STYLE_GUIDE neutral card/typography/summary rules; UI-CARD-CONSISTENCY-001 owner-selected CVA reference. Latest choice supersedes earlier44-point Legacy expanded final-score presentation; numeric value/precision remains canonical. No NDEF/persistence/form-contract change.
 - **Base/branch/worktree:** clean normalmain/origin d43c64e533d16f5e530bd5975ce4528ffd02a26e; codex/ui-card-consistency-004-frame-type; output/worktrees/ui-card-consistency-004.
@@ -20,6 +20,13 @@
 8. Durable independent PASS, prospective current-main same scoped checks BEFORE protected head-matched PR merge, exactpostmerge checks. PM sync normalmain and single existingMetro46022 reload; owner phone check of frame/text before separately scoped CVA supported empty-note/context work. No reinstall/data operation.
 
 ## Remaining work and handoff
+
+### Protected integration / exactpostmerge evidence
+
+- [PR37](https://github.com/andrewstordy-gif/cup_app/pull/37) merged exact final head **fa79ed04ba5b8ece3fa6ec0cb894c76642dfa04b** into unchanged live main **d43c64e533d16f5e530bd5975ce4528ffd02a26e**. Final task-only delta from testedd7f9073 preserved source/probe/guide/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not treated as approval. Durable independent066e932/executed scoped gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **565b1e7f2f499b23201e85eb16d2859625f21d44**, parentsd43c64e/fa79ed0, tree **d79376ad4ca5c5ec35e555bd3ef967aad74c25c3**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: Legacy+CVA existing actual-component probes **both PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **e38aa5385c9293766ac0f3320a819375150206f73e7ae8bc0b1cd1f5b77c7a37**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-card-consistency-004-prospective/output/ui-card-consistency-004-release/postmerge-* and postmerge.jsbundle. No unrelated tests.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified it may sync normalmain/singleMetro46022reload. No device/server/native/install/data operation by Release Manager. Owner frame/type appearance pending; no wholecard pixel-equivalence/VoiceOver/NFC/fullV1 claim. Preserve Legacy44target/futureCVA44followup, real form fields and separate CVAempty/context scope. Taskbranch preserves postmerge evidence; main holds premerge approval snapshot.
 
 ### Release preparation
 
