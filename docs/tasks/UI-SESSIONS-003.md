@@ -19,6 +19,11 @@
 
 ## Audit / handoff
 
+### Release preparation
+
+- Clean yield/durable independent QA/UX/privacy PASS **af100a7d8b0d97e7a8c73582c0652f1db7bc1fdf** verified for source **2bfbac0e794a3e1fa993398949f8e518c9c7b3f8**, authordocs613fb35; PM go fulfilled. Fresh main **62c93fb28ede36a56da57c02ca51b71f40a877c7** unchanged. Only scoped changelog/task release edits; source/probe/guide unchanged.
+- Required prospective/exactpost: actual Sessions screen, unchanged namevisibility, unchanged UI-only parity and explicit JSbundle. Stored Details code/fullSQLite matrix N/A unchanged source. No broader tests/native/data/device/server action; owner actual ordinal-removal check pending.
+
 At62c93fb the loader creates code solely from list index when identityHidden; references occur in row text, open/delete labels, filter and delete title. This is not the stored public session reference. Existing source audit confirms session-code-display-check targets CuppingSessionDetailsScreen/SessionTitleSummary and remains outside source scope. Prior design example Session 2 does not establish a stored user-note field.
 
 Implementation, exact-source evidence/DoD, independent disposition and protected release references pending. Changelog intent: remove redundant generated Session N list labels while preserving actual names and stored public references.
