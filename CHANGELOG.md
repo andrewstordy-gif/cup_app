@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CARD-CONSISTENCY-007 corrects the notes rule: drawers mirror note inputs
+  normally visible on the tasting form, retaining supported empty boxes. Optional
+  hidden category and unused Legacy roast-note boxes stay out of summaries;
+  stored values and retained descriptor observations are unchanged.
+
 - UI-CARD-CONSISTENCY-006 keeps every note field supported by the trusted form
   version visible in expanded sample drawers, with truthful empty/loading/failure
   states and original saved text. Existing recorded descriptor pills stay visible;

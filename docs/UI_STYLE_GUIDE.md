@@ -488,21 +488,24 @@ and note source categories stay unchanged.
 Canonical CVA note groups keep spacing.sm between the note surface and their
 source-matched pills, matching the Legacy drawer; layout scale applies to this
 gap, never to typography.
-All expandable cupping drawers retain every notes field supported by their
-trusted pinned form, even when empty. This standing rule applies to future
-drawers as well as both sample cards. Only a successful current saved read may
-show `No notes saved yet.` for missing/empty/whitespace-only text; loading and
-unavailable remain distinct, never falsely empty. Preserve original nonempty
-saved text, source attribution and current privacy guards. Derive no descriptor
-pills from placeholders and introduce no field unsupported by the pinned form.
-CVA canonical drawers use their supported affective categories and general/shared
-defect notes; historical summaries keep only their supported sources. Legacy
-keeps aroma, general, shared defect and dedicated roast notes separate where
-supported. Shared Defect notes remains neutral after roast observations and
-before Final score. An unavailable/unknown form must not borrow active fields.
+Expandable cupping drawers mirror the normal visible tasting-form note inputs,
+intersected with trusted pinned-form support, even when empty. This standing
+rule applies to future drawers as well as both sample cards. Do not create a
+section for every manifest field or optional hidden category input, even if it
+has saved text. Current canonical CVA summaries show Fragrance/Aroma, General
+tasting notes and shared Defect notes; Legacy shows Fragrance/Aroma, General
+notes and shared Defect notes. Historical summaries retain their actual sources
+and older pins never acquire unsupported fields. Legacy has no roast-note input,
+so stored roast_level_note does not add a drawer box; roast defect observations
+and pills remain separate. Hidden source values are not deleted or repurposed.
+Only a successful current read may show `No notes saved yet.` for empty or
+whitespace text; loading and unavailable are distinct. Preserve original saved
+text, source attribution and privacy guards. Placeholders generate no pills;
+independently recorded source-matched pills remain visible for retained sources.
+Shared Defect notes remains neutral after roast observations before Final score.
 Legacy note surfaces now match the CVA reference: `text_secondary_body` (15/600,
 inkSoft), letter spacing 0, panel background, padding 12 and radius 10×layout scale.
-Apply this only to note summaries, including existing saved Defect/Roast notes;
+Apply this only to normally visible note summaries, including shared Defect notes;
 Legacy common frame now follows CVA radius14/quietBorder,14×scale expanded
 section padding, caption letter spacing0.3, identity values16 and expanded
 Final score30/800. Collapsed common spacing uses16×scale sides,18×scale top,
@@ -516,8 +519,8 @@ read-only from each note; never move descriptors or rename general notes as
 flavour-only. Use existing decorative defect glyphs in neutral labelled pills
 with exact physical cup numbers. Keep shared Defect notes separate from bean/
 roast attribution, retain canonical Cup assessment values, and explain roast
-observations have no score deduction. Show Roast notes only from a dedicated
-saved roast-note source; do not invent one from shared text.
+observations have no score deduction. Do not repurpose shared text or hidden
+roast-note data as a visible notes field.
 
 The eight score summary boxes on the Active Session screen indicate whether each cupping attribute has been scored and whether it is final.
 

@@ -294,7 +294,7 @@ async function main() {
   ] } };
   render(); runEffects(); await flush(); render();
   const canonicalPills = all(tree, node => node.type === 'KeywordPillRow');
-  assert.equal(canonicalPills.length, 7);
+  assert.equal(canonicalPills.length, 2);
   const populatedPills = canonicalPills.filter(row => row.props.pills.length);
   assert.equal(populatedPills.length, 2);
   for (let i = 0; i < populatedPills.length; i++) {
@@ -344,7 +344,7 @@ async function main() {
   const noDetails = name => { for (const marker of [`${name}_CANONICAL`, `${name}_PILL`, `${name}_HIST_AROMA`, `${name}_DEFECT_NOTE`]) assert(!json(tree).includes(marker), `old ${marker} suppressed`); };
   detailRead = from('A'); props = { ...base, sessionId: 'session-A', refreshKey: 0, defaultExpanded: true, status: statusFor('A', 1) };
   render(); assert(json(tree).includes('Loading saved details')); noDetails('A'); await settleDetails();
-  assert.equal(reads, 3); assert(json(tree).includes('A_CANONICAL')); assert(json(tree).includes('A_PILL')); assert(json(tree).includes('A_ACIDITY')); assert(json(tree).includes('A_GENERAL')); assert(json(tree).includes('A_DEFECT_NOTE'));
+  assert.equal(reads, 3); assert(json(tree).includes('A_CANONICAL')); assert(json(tree).includes('A_PILL')); assert(!json(tree).includes('A_ACIDITY')); assert(json(tree).includes('A_GENERAL')); assert(json(tree).includes('A_DEFECT_NOTE'));
   for (let i = 0; i < 3; i++) render(); assert.equal(reads, 3, 'unchanged context never loops reads');
   all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   props = { ...props, refreshKey: 1, detailStatusState: 'loading' }; render();
@@ -418,13 +418,13 @@ async function main() {
       assert.equal(reads - beforeReads, 3, 'Defect notes adds no read'); assert.equal(JSON.stringify(source), beforeBytes);
     }
   }
-  // Actual card: every pin-supported note is present, including optional
-  // category capture; unknown/older pins never borrow current fields.
+  // Actual card: normal visible capture notes intersect pin support; optional
+  // category capture stays out of summaries, including when saved.
   const { canonicalize, sha256 } = require('../src/features/forms/contract/canonical');
   const { NOTES } = require('../src/features/cupping/data/cvaResponse');
   const pinFor = name => { const manifest = require(`../src/features/forms/contract/manifests/${name}.json`);
     return { f: 1, form_key: manifest.form_key, form_version: manifest.form_version, form_hash: sha256(canonicalize(manifest)) }; };
-  const versions = [['cva-v1', 6], ['cva-v1.1', 7], ['cva-v2', 8], ['cva', 8]];
+  const versions = [['cva-v1', 1], ['cva-v1.1', 2], ['cva-v2', 3], ['cva', 3]];
   detailRead = null; noteObservations = []; savedDefects = {};
   for (const [name, expected] of versions) {
     for (const blank of ['', ' \n\t ']) {
@@ -457,7 +457,7 @@ async function main() {
   const filledBytes = JSON.stringify(filledGroups);
   props = { ...base, defaultExpanded: true, status: { ...base.status, noteGroups: filledGroups } };
   savedDefects = { latest: { defectDescription: '  Separate shared defect source.  ' } };
-  render(); await settleDetails(); for (const group of filledGroups) assert.equal(textNodes(group.notes).length, 1);
+  render(); await settleDetails(); for (const group of filledGroups) assert.equal(textNodes(group.notes).length, ['fragrance_aroma', 'general_affective_notes'].includes(group.key) ? 1 : 0, 'only normal visible capture sources appear, including when hidden categories contain saved text');
   assert.equal(textNodes(savedDefects.latest.defectDescription).length, 1); assert.equal(textNodes('No notes saved yet.').length, 0);
   assert.equal(JSON.stringify(filledGroups), filledBytes);
   // Equal pin objects are stable; changed pin synchronously removes private
