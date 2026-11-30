@@ -1,6 +1,6 @@
 # UI-CVA-011 — Optional saved CVA Defect notes summary
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner UI checkpoint pending. PM approved2f703b4 before source work. Owner accepted UI-CVA-010 freshness in current838aec69 context only, not full-release/device certification, and approved this neutral Defect notes section.
+- **Status:** Protected PR41 merged; exactpostmerge software PASS,30 November2026. Owner UI checkpoint pending. PM approved2f703b4 before source work. Owner accepted UI-CVA-010 freshness in current838aec69 context only, not full-release/device certification, and approved this neutral Defect notes section.
 - **Authority:** PRODUCT_SPEC §6.6 independent/source-faithful defect observations, §6.8 current saved/local/Blind boundaries; UI_STYLE_GUIDE existing note surfaces/quiet neutral copy. No protocol/schema/scoring change.
 - **Base/branch/worktree:** clean normalmain/origin838aec69d63240f5146a1c3f8653cbe7dbb7a99d; codex/ui-cva-011-defect-notes; output/worktrees/ui-cva-011.
 - **Objective:** Show an existing saved shared defect description in expanded CVA details, neutrally labelled Defect notes, after bean/roast groups and before Final Score.
@@ -18,6 +18,13 @@
 6. Independent QA/UX/privacy/read-boundary PASS; prospective current-main same scoped checks BEFORE protected head-matched PR merge, exactpostmerge validation. PM alone syncs normalmain/Metro/owner handoff. No author main/push/Metro/native/device/data operations; no NFC/VoiceOver/pilot claim.
 
 ## Handoff / evidence / DoD
+
+### Protected integration / exactpostmerge evidence
+
+- [PR41](https://github.com/andrewstordy-gif/cup_app/pull/41) merged exact final head **3c29ccfc00d7bdabf30a4bd3e42050cdb7552b3e** into unchanged live main **838aec69d63240f5146a1c3f8653cbe7dbb7a99d**. Final task-only delta from testedd19e99e preserved source/probe/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independent5cb5e0c/executed scoped gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **27cc8c762a670f736f343fbdaba9d144dbef6699**, parents838aec69/3c29ccf, tree **fa9b14d1d42ed90a77d83b96bf23f220c42319d9**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: CVA+Legacy existing probes **both PASS**, explicit candidate-relative iOSJSbundle **PASS**, SHA256 **dd08ed76f0bc81f891a133d2291cfd99a81f052ed8a3ebb1a596c2ef4d190beb**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-cva-011-prospective/output/ui-cva-011-release/postmerge-* and postmerge.jsbundle. No unrelated suites.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro refreshed; no native/install/data/device/server operation by Release Manager. Owner actual new section appearance/VoiceOver/NFC/fullV1 unverified; no emptybox/layout scope. Taskbranch preserves postmerge evidence; main holds premerge approval snapshot.
 
 ### Release preparation
 
