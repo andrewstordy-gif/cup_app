@@ -8,6 +8,8 @@
 
 ## Source styling differences
 
+**Progress after owner lunch check,30Nov:** Normalmain is now d43c64e533d16f5e530bd5975ce4528ffd02a26e, clean. Stage1 persistent Legacy note boxes, Stage2 CVA-style Legacy note surfaces, shared circled info and compact grey defect pills are integrated. Andrew reports the pill looks good; this is not whole-card or all-surfaces acceptance. The table below is the historical audit baseline, not a claim these completed differences remain. Current outstanding alignment: outer radius/border; section padding/headings/within-group spacing; identity value16vs18 and expanded final score30vs44; some header/chevron affordance/spacing; canonical CVA empty-group handling and its separately scoped fresh-detail context. Suggested next coherent stage is Legacy frame/section typography to CVA reference, with owner check, followed separately by CVA supported empty-note/context work. Preserve independent form data/labels and existing approved note/pill styling.
+
 | Aspect | Legacy | CVA |
 | --- | --- | --- |
 | Card radius / border |18 / border#dddddd|14 / quietBorder#d7dadd|
