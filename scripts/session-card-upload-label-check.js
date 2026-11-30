@@ -89,7 +89,7 @@ async function main(){
   {creator:false,samples:[{id:'one',tastingActive:true},{id:'two'}],expected:null},
   {creator:false,samples:[{id:'one',tastingActive:'true'}],expected:null},
   {creator:'true',samples:[],expected:null}, {creator:undefined,samples:[],expected:null},
-  {creator:true,samples:Array(1),expected:null}, {creator:true,samples:null,expected:null}, {creator:true,samples:[{id:''}],expected:null},
+  {creator:true,samples:[Object.assign([],{id:'invalid-array-row'})],expected:null}, {creator:true,samples:Array(1),expected:null}, {creator:true,samples:null,expected:null}, {creator:true,samples:[{id:''}],expected:null},
   {creator:true,samples:[null],expected:null}, {creator:false,samples:[{id:7}],expected:null},
  ];
  for(const form of [1,2])for(const hidden of [false,true])for(const test of countCases){

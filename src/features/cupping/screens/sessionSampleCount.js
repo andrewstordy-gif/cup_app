@@ -3,7 +3,7 @@ function localSessionSampleCount(presentation) {
   const creator = presentation?.tasting?.isLocalCreator;
   const samples = presentation?.session?.samples;
   if (typeof creator !== 'boolean' || !Array.isArray(samples) || [...samples].some(sample =>
-    !sample || typeof sample.id !== 'string' || !sample.id.trim() || sample.id !== sample.id.trim())) return null;
+    !sample || typeof sample !== 'object' || Array.isArray(sample) || typeof sample.id !== 'string' || !sample.id.trim() || sample.id !== sample.id.trim())) return null;
   if (creator) return new Set(samples.map(sample => sample.id)).size;
   const hasActivation = samples.some(sample => Object.prototype.hasOwnProperty.call(sample, 'tastingActive'));
   if (!hasActivation) return new Set(samples.map(sample => sample.id)).size;
