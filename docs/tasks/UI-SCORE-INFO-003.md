@@ -18,20 +18,29 @@
 
 ## Handoff / review / DoD / release
 
-Implementation ready for exact-source validation; independent review/release pending.
+Implementation complete at source b49cfaf2e74e8801cf582c3663cf6416e4bb0faf; independent review/release pending.
 
 ### Author handoff
 
 - Task35978af preceded source work. Only shared ScoreInformation heading row/icon name and an additive AppIcon route changed, plus bounded guide/task. Heading row now uses full width and space-between; caption can shrink/wrap, icon target cannot shrink and retains44-point minimum. Existing icon_status token supplies22-point glyph/44-point target. No card, modal, hooks, text content, event, notes, geometry or data changes.
 - New explicit AppIcon info-circle route uses existing bundled Ionicons information-circle-outline, preserving accessible=false decoration and existing size/colour/style props. Existing info and all other routes/consumers unchanged; no new dependency/asset/theme values.
-- No new style-mirroring tests added, as task directs. Exact existing Legacy+CVA behavioral probes and explicit candidate-source iOS JS bundle follow after stable source. Independent actual-source320/390/enlarged glyph/layout inspection pending.
+- No new style-mirroring tests added, as task directs. Exact existing Legacy+CVA behavioral probes and explicit candidate-source iOS JS bundle passed on source b49cfaf2e74e8801cf582c3663cf6416e4bb0faf. Independent actual-source320/390/enlarged glyph/layout inspection pending.
 - Changelog: both sample cards place a small neutral circled information icon at the trailing edge of Final score heading, preserving the original scoring-information interactions.
+
+### Exact-source validation
+
+Source **b49cfaf2e74e8801cf582c3663cf6416e4bb0faf**, clean during checks. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation tooling). All exited0:
+
+- `node scripts/legacy-sample-card-check.js`: PASS existing actual card/info/context/notes/provenance/geometry regressions, no new test edits.
+- `node scripts/cva-sample-card-check.js`: PASS existing actual card/info/context/warnings/spacing/default ScoreRow/geometry regressions, no new test edits.
+- `git diff --check`: PASS.
+- Explicit candidate-source iOS JS bundle: PASS773modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/score-info-entry.js --platform ios --bundle-output output/ui-score-info-003-ios/main.jsbundle --assets-dest output/ui-score-info-003-ios --dev false`. Ignored validation entry imports registerRootComponent from expo and App from ../App, then registers App, so candidate App/src is used rather than main behind shared dependency AppEntry. SHA256 **b84d4c7aebb9702698f001124226bb1bda26fbc1eb1d5f5ce2f1c1b1654c0d94**. No native/config/package changes.
 
 ### Definition of Done at author handoff
 
-- Acceptance/automated regressions/bundle: pending exact-source evidence below. New tests N/A, reversible heading/icon styling covered by existing behavior probes and independent visual review.
+- Acceptance/automated regressions/bundle: PASS author software evidence above; actual-source visual review remains separate. New tests N/A, reversible heading/icon styling covered by existing behavior probes and independent visual review.
 - No unrelated refactoring/product/data changes: PASS. Guide updated for approved placement; behavioral/protocol contract docs N/A, unchanged.
 - UI/accessibility: existing caption/icon_status tokens, wrapping caption and unshrinking44-point target; independent visual review pending. Physical phone/VoiceOver N/A at author software gate, explicitly unverified.
 - Security/privacy/reliability/data-loss specialist changes N/A: no data/reads/mutations/permission/lifecycle changes; existing actual card privacy/context regressions still required. SQLite/NFC suites N/A by proportionate task gates, unchanged systems.
 - Independent review/findings, prospective and exact postmerge gates: pending reviewer/Release Manager, not waived.
-- Clean inspectable history/handoff/changelog: source and evidence commits follow; changelog note supplied above. No main/push/Metro/device/data operations. Deferred TF-LEG-006 and CVA drawer checkpoints remain unchanged.
+- Clean inspectable history/handoff/changelog: PASS source b49cfaf and evidence-only follow-up; changelog note supplied above. No main/push/Metro/device/data operations. Deferred TF-LEG-006 and CVA drawer checkpoints remain unchanged.
