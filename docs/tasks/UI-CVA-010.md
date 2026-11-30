@@ -25,6 +25,11 @@
 
 ## Handoff / evidence / DoD
 
+### Release preparation
+
+- Clean yielded task/durable independent QA/UX/security-privacy PASS **69b142d6a76ff3ceee29f19fd55badbacdca45a8** verified for source **769f8b559b642a67181c56bdb7e8aaddffd624bd**, authordocs9e29332. Parent ABA P2 resolved by reviewed generation identity/regression; no unresolved findings. PM go fulfilled; fresh main **cfc6c89a2478114f14c02ce30016f7aa363550a1** unchanged. Release Manager only scoped changelog/task edits; source/probes/guide unchanged.
+- Prospective/exactpost gates: CVA+Legacy+localUI, UI-only parity and pendingblind (five checks), explicit candidate iOSJSbundle. No broad SQLite matrix/native/data/device/server operation. Preserve UI coherence versus SQL-atomicity/unnotified-writer limitation. Owner freshness check pending before emptybox/layout stage.
+
 Implementation ready for stable validation after PM approval of434fd77 and retry/readiness conditions. Only assigned child/parent freshness source, declared CVA/local/UI-parity probes, guide/task change; no repository/storage/Legacy/empty-box/picker source changes. Exact source/tests/bundle, independent findings and protected release evidence follow. Changelog intent: CVA expanded details refresh safely for the current saved context and avoid stale or falsely empty feedback after failures.
 
 Review finding during implementation: value/map-reference tags alone could revive an old A-ready status after A→B→A before the new A load settled. PM authorised current render/request generation identity within the allocated parent context. Parent success/failure must carry that identity; add an actual parent ABA-before-effects regression and keep request dependencies stable. UI-only historical parity initially fails solely the three declared additive CVA props; each is explicitly asserted before bounded normalization, retaining all prior assertions.

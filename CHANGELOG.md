@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CVA-010 refreshes expanded CVA details for the current saved session/sample
+  context and suppresses obsolete notes, pills, defects and score information
+  during context changes or failed reads. Loading and unavailable feedback stay
+  distinct from empty notes. Empty-box layout and performance work remain separate.
+
 - UI-LEGACY-010 initially expands Legacy sample details when opening a completed
   session, matching CVA. Manual collapse/expand remains in control afterwards;
   inactive cards, data reads and completion permissions are unchanged.
