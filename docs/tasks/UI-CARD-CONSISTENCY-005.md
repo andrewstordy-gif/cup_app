@@ -22,6 +22,11 @@ At `27cc8c7`, `legacyCardPresentation` projects shared description through trimm
 
 ## Handoff / evidence / review
 
+### Release preparation
+
+- Clean yield/durable independent QA/UX/privacy PASS **f1ec48db8fef380889bcdaf7464187f0347efc5f** verified for source **0ea3f3514ad9044ea7ae1d03fe195ef30818245a**, authordocs874f5ea; PM release go fulfilled. Fresh main **27cc8c762a670f736f343fbdaba9d144dbef6699** unchanged. Only scoped changelog/task release edits; source/probe unchanged.
+- Prospective/exactpost gates: Legacy+CVA probes plus explicit-source JSbundle. No broader tests/native/data/device/server actions. Owner shared-note appearance remains pending; emptybox/fetchpolicy outside scope.
+
 Pending approved implementation, exact-source two card probes and explicit candidate JS bundle, proportionate DoD PASS/N/A evidence, separate independent disposition and release references. No new product/spec decision required. Changelog intent: Legacy shared Defect notes now follows roast observations before Final score and preserves saved text exactly, consistently with CVA. Empty-note-box policy remains a later separate stage.
 
 ### Author handoff — 30 November 2026

@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CARD-CONSISTENCY-005 aligns Legacy shared Defect notes with CVA: after
+  roast observations and before Final score, preserving the original saved
+  string. Dedicated roast notes and all other source fields remain distinct.
+
 - UI-CVA-011 displays existing saved shared Defect notes in current CVA sample
   details, without assigning them solely to bean or roast observations. Empty
   descriptions remain omitted; no new reads, fields or descriptor pills.
