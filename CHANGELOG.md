@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-SESSIONS-005 adds a truthful local sample count beside each row's form
+  details. Creator counts include the assigned roster; participant counts use
+  included local membership. Invalid projections show Count unavailable rather
+  than an invented zero. No new queries or selection changes.
+
 - UI-SESSIONS-003 removes generated Session N list aliases from display,
   search, accessibility and delete-name decoration. Real session names,
   including Session 1, and stored public session references remain unchanged.
