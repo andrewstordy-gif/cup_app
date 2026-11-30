@@ -28,6 +28,11 @@
 
 ## Implementation / review / Definition of Done / release
 
+### Subsequent current-source connection evidence
+
+- Owner reported unable to see the icon. PM read-only Metro JSON/list then identified the physical com.andrewstordy.cup iPhone C++ runtime connected. PM existingMetro46022 reload succeeded with fresh iOS Bundled1149ms/one module from clean normalmain **f2ae0afb**, only existing deprecation warnings. **Current JS load is now observed**; this supersedes the earlier no-connected-app limitation, without retroactively making that earlier handoff a PASS.
+- Actual icon appearance remains unconfirmed. PM asked which surface is being viewed (saved card, tasting form or defect popup) before determining further action. This is evidence-only recording; no source/test/native/device/server operation by Release Manager and no invented visual acceptance.
+
 ### Protected integration / exactpostmerge evidence
 
 - [PR35](https://github.com/andrewstordy-gif/cup_app/pull/35) merged exact final head **2f09745bf0d5f8cdd6ba8d108ae96cff7b2a5140** into unchanged live main **6b63638592bc4eddb4c18e95f963702257acdbb7**. Final task-only delta from tested7c39312 preserved source/tests/guide/changelog. Connected PR metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independent5afb831 and executed scoped gates supplied software approval.
