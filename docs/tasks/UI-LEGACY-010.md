@@ -1,6 +1,6 @@
 # UI-LEGACY-010 — Completed-session initial Legacy card expansion
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner completed-session check pending. PM approved89a6493 before source edits. Owner requests Legacy cards default expanded in completed sessions like current CVA.
+- **Status:** Protected PR39 merged; exactpostmerge software PASS,30 November2026. Owner completed-session check pending. PM approved89a6493 before source edits. Owner requests Legacy cards default expanded in completed sessions like current CVA.
 - **Authority:** PRODUCT_SPEC §6.6 form/source meaning, §6.8 local completion/identity/inactive rules; UI_STYLE_GUIDE separate expand versus open actions. Existing operating model/task template applies. No protocol/scoring/data contract changes.
 - **Objective:** Match CVA's mount-only initial expansion: Legacy accepts defaultExpanded=false, initializes useState(defaultExpanded), and receives existing isSessionComplete from the shared Session Details Legacy branch.
 - **Base/branch/worktree:** clean normalmain/origin5bdf765c05e5883c534eec915720dd67ba6e782f; codex/ui-legacy-010-complete-expansion; output/worktrees/ui-legacy-010.
@@ -18,6 +18,13 @@
 6. Durable independent PASS, prospective current-main same checks BEFORE protected head-matched PR merge, exactpostmerge validation. PM handles normalmain/Metro/owner check. No author push/main/Metro/native/device/data operations; software does not establish native/NFC/VoiceOver/pilot certification.
 
 ## Handoff / evidence / review / DoD
+
+### Protected integration / exactpostmerge evidence
+
+- [PR39](https://github.com/andrewstordy-gif/cup_app/pull/39) merged exact approved head **d8ac52754b69e75b662b10cbc7e57c6295c08944** into unchanged live main **5bdf765c05e5883c534eec915720dd67ba6e782f**. Final task-only delta from tested1bf766b preserved source/tests/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentbc014df/executed assigned gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **cfc6c89a2478114f14c02ce30016f7aa363550a1**, parents5bdf765/d8ac527, tree **b46775322a8dba69cb4b66c7b607b5d36e766347**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: Legacy+CVA+local-tasting-ui **three probes PASS**, **UI-only parity PASS** (no SQLite scenarios), explicit candidate-relative iOSJSbundle **PASS**, SHA256 **ece9f939a21db9a056a599495be4d06b0c458cb518c8c8deb7d0b506a4597e1a**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-legacy-010-prospective/output/ui-legacy-010-release/postmerge-* and postmerge.jsbundle. No broader tests.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro refreshed; Release Manager made no device/server/native/install/data operation. Owner actual completed-Legacy initial expansion/manual toggle appearance remains pending; no native/VoiceOver/NFC/pilot claim. Taskbranch preserves postmerge evidence; main contains premerge approval snapshot.
 
 ### Release preparation
 
