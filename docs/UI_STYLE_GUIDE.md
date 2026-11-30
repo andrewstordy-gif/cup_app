@@ -479,6 +479,12 @@ and Legacy extended-scale provenance in the on-demand, scrollable neutral dialog
 with top-right close and Done. Keep historical/unsupported/unknown CVA warnings
 visible in the ordinary header. Closed dialogs expose no hidden explanation,
 and collapse/inactive/sample/result context changes dismiss them immediately.
+CVA expanded saved details are shown only for a current successful detail
+context. Use quiet loading/unavailable feedback while refreshing or after a
+failed read, never old notes or a false empty state. Child read failure can
+retry by closing/reopening the card; unavailable parent status requires
+reopening the session or its existing refresh route. Header policy/warnings
+and note source categories stay unchanged; this does not add empty note boxes.
 Canonical CVA note groups keep spacing.sm between the note surface and their
 source-matched pills, matching the Legacy drawer; layout scale applies to this
 gap, never to typography.

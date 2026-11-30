@@ -106,6 +106,19 @@ async function uiChecks(){
    for(const isSessionComplete of [false,true])assert.equal(evaluate(attr(now,'defaultExpanded').value.expression,{isSessionComplete}),isSessionComplete,'initial expansion forwards exact explicit session completion');
    copy.attributes=copy.attributes.filter(attribute=>!Object.hasOwn(expected,attribute.name?.name));
   }
+  if(name==='CoffeeSampleCard'){
+   const expected={sessionId:"sessionStatusBadgeLabel === 'Draft' ? null : sessionId",refreshKey:'presentationRevision',detailStatusState:'cvaDetailStatusState'};
+   for(const [key,expression] of Object.entries(expected)){
+    assert.equal(now.attributes.filter(attribute=>attribute.name?.name===key).length,1,`exactly one CVA ${key} binding`);
+    assert.equal(attr(old,key),undefined,`CVA ${key} is an intentional addition`);
+    assert.equal(code(attr(now,key).value.expression),expression,`exact intended CVA ${key} expression`);
+   }
+   assert.equal(evaluate(attr(now,'sessionId').value.expression,{sessionId:S,sessionStatusBadgeLabel:'Draft'}),null,'CVA DRAFT has no saved detail read');
+   for(const label of ['Pending','In Progress','Complete'])assert.equal(evaluate(attr(now,'sessionId').value.expression,{sessionId:S,sessionStatusBadgeLabel:label}),S);
+   assert.equal(evaluate(attr(now,'refreshKey').value.expression,{presentationRevision:21}),21);
+   for(const state of ['ready','loading','unavailable'])assert.equal(evaluate(attr(now,'detailStatusState').value.expression,{cvaDetailStatusState:state}),state);
+   copy.attributes=copy.attributes.filter(attribute=>!Object.hasOwn(expected,attribute.name?.name));
+  }
  }
  assert.equal(code(normalized),code(priorRender),'exact pre-R1-130 render structure and props except explicit DRAFT-only inert gates and individually asserted Legacy display-read inputs');assert(!current.includes('PreparationSampleCard'));assert(!fs.existsSync(path.join(root,'src/features/cupping/components/PreparationSampleCard.js')));
  console.log('PASS R1-131 exact pre-R1-130 card structure with DRAFT-only inert actions and four asserted Legacy display-read inputs and explicit initial-expansion default; non-DRAFT actions, CVA props and participant footer/list flags retained.');

@@ -61,7 +61,7 @@ assert.strictEqual(recordCvaSummaryMeasurement(measurement, 'old', 'quality-0:va
 
 // Execute actual parent/ScoreRow/new summary JSX, including queued functional
 // updates, cleanup and released native synthetic events. No native device claim.
-let hooks = [], cursor = 0, effects = [], queue = [], defer = false, fontScale = 1, reads = 0, noteObservations = [], savedDefects = {};
+let hooks = [], cursor = 0, effects = [], queue = [], defer = false, fontScale = 1, reads = 0, noteObservations = [], savedDefects = {}, detailRead = null, readLog = [];
 const react = {
   createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
   useState(initial) { const i = cursor++; if (!(i in hooks)) hooks[i] = initial;
@@ -86,7 +86,7 @@ function compile(file, source) {
     if (request.endsWith('sessionDetails')) return { getProcessLabel: () => 'Washed (Wet)' };
     if (request.endsWith('DefectsSection')) return { BEAN_DEFECT_OPTIONS: defectOptions('BEAN_DEFECT_OPTIONS'), ROAST_DEFECT_OPTIONS: defectOptions('ROAST_DEFECT_OPTIONS'), DEFECT_ICON_NAMES: defectIcons };
     if (request.endsWith('sessionRepository')) return { CUPPING_SCORE_FIELDS: ['Fragrance', 'Aroma', 'Flavour', 'Aftertaste', 'Acidity', 'Sweetness', 'Mouthfeel', 'Overall'],
-      getSampleFeedback: async () => { reads++; return {}; }, getSampleFlavourObservations: async () => { reads++; return noteObservations; }, getSampleDefects: async () => { reads++; return savedDefects; } };
+      getSampleFeedback: async id => { reads++; readLog.push(['feedback', id]); return detailRead ? detailRead('feedback', id) : {}; }, getSampleFlavourObservations: async id => { reads++; readLog.push(['pills', id]); return detailRead ? detailRead('pills', id) : noteObservations; }, getSampleDefects: async id => { reads++; readLog.push(['defects', id]); return detailRead ? detailRead('defects', id) : savedDefects; } };
     if (request.startsWith('.')) return load(path.relative(root, path.resolve(path.dirname(file), request + '.js')));
     return require(request);
   };
@@ -132,6 +132,8 @@ function measure(factor = 1) {
   drain(); render();
 }
 const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
+async function settleDetails() { runEffects(); await flush(); render(); }
+function deferred() { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; }
 
 async function main() {
   for (const total of [null, '', ' ', 'invalid', '81.25', '1e2', 0, '0', '-8.5', -0]) {
@@ -172,7 +174,7 @@ async function main() {
   // controls, and inactive/blind transitions cannot retain old data in probes.
   reset(); parent = true; let opened = 0, removed = 0;
   const ratings = { Fragrance: 8, Aroma: 7, Flavour: 9, Aftertaste: 8, Acidity: 7, Sweetness: 8, Mouthfeel: 7, Overall: 8 };
-  props = { sample: { id: 'sample', sampleCode: 'A1', cupUUID: 'TAG', coffeeNameOrigin: 'A1', identityHidden: true }, index: 0,
+  props = { sessionId: 'session', refreshKey: 0, detailStatusState: 'ready', sample: { id: 'sample', sampleCode: 'A1', cupUUID: 'TAG', coffeeNameOrigin: 'A1', identityHidden: true }, index: 0,
     status: { scoresByField: ratings, hasAnyFeedback: true, finalScore: '88.75' }, scale: 0.58, onOpenSample: () => opened++, onRemove: () => removed++, canRemove: true, showRemove: true };
   render(); runEffects(); await flush(); defer = true; measure();
   assert(json(tree).includes('Fragrance: 8.00')); assert(!json(tree).includes('SECRET_COFFEE')); assert.equal(reads, 0, 'collapsed row adds no persistence read');
@@ -200,7 +202,7 @@ async function main() {
     assert.equal(textNodes(label).length, 1); assert.equal(textNodes('Saved').length, 1);
     assert.equal(style(textNodes(label)[0].props.style).textAlign, 'right');
     assert.equal(textNodes(ordinary).length, 0, 'ordinary provenance is compact until expanded');
-    all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render();
+    all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render(); await settleDetails();
     assert.equal(textNodes(props.status.resultLabel).length, 0, 'full interpretation provenance is hidden until requested');
     all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
     assert.equal(textNodes(props.status.resultLabel).length, 1, 'full interpretation provenance is reachable on demand');
@@ -219,7 +221,7 @@ async function main() {
     reset(); props = { ...base, status: { ...base.status, resultLabel: warning } }; render();
     assert.equal(textNodes(warning).length, 1); assert.equal(textNodes('Saved').length, 0);
     props = { ...props, status: { ...props.status, isComplete: false } }; render();
-    all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render();
+    all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render(); await settleDetails();
     assert.equal(textNodes(warning).length, 1, 'historical warning remains visible outside information');
     all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
     assert.equal(textNodes(warning).length, 2, 'full warning remains reachable before completion');
@@ -244,27 +246,27 @@ async function main() {
   props = { ...props, canRemove: false }; render();
   assert.equal(all(tree, node => node.props?.accessibilityLabel === 'Remove sample A1')[0].props.disabled, true);
   reset(); props = { ...base, defaultExpanded: true, status: { ...base.status, isComplete: false, finalScore: null,
-    resultLabel: 'Unsupported saved calculation · total unavailable' } }; render();
+    resultLabel: 'Unsupported saved calculation · total unavailable' } }; render(); await settleDetails();
   assert.equal(textNodes('Unsupported saved calculation · total unavailable').length, 1);
   all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   assert.equal(textNodes('Unsupported saved calculation · total unavailable').length, 2);
   assert.equal(textNodes('Final Score').length, 1, 'unavailable total retains expanded safety provenance');
   for (const value of [0, -8.5]) {
-    reset(); props = { ...base, defaultExpanded: true, status: { ...base.status, finalScore: value } }; render();
+    reset(); props = { ...base, defaultExpanded: true, status: { ...base.status, finalScore: value } }; render(); await settleDetails();
     assert.equal(textNodes('Saved').length, 1, 'finite canonical zero/negative final is saved');
     const info = all(tree, node => node.props?.accessibilityLabel === 'About this score')[0];
     assert.deepEqual([style(info.props.style).minWidth, style(info.props.style).minHeight], [44, 44]);
     info.props.onPress(); render(); assert.equal(textNodes(ordinary).length, 1);
     all(tree, node => node.props?.accessibilityLabel === 'Done')[0].props.onPress(); render();
   }
-  reset(); props = { ...base, status: { ...base.status, isComplete: false }, defaultExpanded: true }; render();
+  reset(); props = { ...base, status: { ...base.status, isComplete: false }, defaultExpanded: true }; render(); await settleDetails();
   assert.equal(textNodes(ordinary).length, 0, 'ordinary provenance stays on demand before local completion');
   all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   assert.equal(textNodes(ordinary).length, 1, 'full provenance reachable without local completion');
   props = { ...props, sample: { ...props.sample, id: 'other', cupNumber: 5 }, status: { isComplete: false, finalScore: null } }; render();
   assert.equal(textNodes('Saved').length, 0); assert.equal(textNodes(ordinary).length, 0); assert(!json(tree).includes('Adapted ·'));
   // Real shared dialog dismissals do not trigger card navigation/removal.
-  reset(); props = { ...base, defaultExpanded: true }; render();
+  reset(); props = { ...base, defaultExpanded: true }; render(); await settleDetails();
   for (const dismissal of ['Done', 'Close score information', 'Dismiss score information', 'native-back']) {
     const beforeOpened = opened, beforeRemoved = removed;
     all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress({ stopPropagation() {} }); render();
@@ -276,7 +278,7 @@ async function main() {
   }
   all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   all(tree, node => node.props?.accessibilityLabel === 'Collapse sample')[0].props.onPress(); render();
-  all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render();
+  all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render(); await settleDetails();
   assert.equal(all(tree, node => node.type === 'Modal').length, 0);
   all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
   props = { ...props, status: { ...props.status, revision: 42 } }; render();
@@ -321,6 +323,74 @@ async function main() {
     assert(!label.includes('Cup'), 'CVA adds no unavailable cup metadata');
   }
   assert.equal(JSON.stringify(savedDefects), defectBytes); assert.equal(reads - readsBeforeDefects, 3, 'shared pills add no reads');
+  // Freshness uses the actual card/hooks and controlled replies from each
+  // unchanged committed reader. Assertions before effects prove render gating.
+  reset(); reads = 0; readLog = [];
+  const parts = name => ({ feedback: { Fragrance: [{ score: 8, comments: `${name}_HIST_AROMA` }], Flavour: [{ score: 9, comments: `${name}_HIST_FLAVOUR` }] },
+    pills: [{ keyword: `${name}_PILL`, colour: '#E61E8A', sourceField: 'fragrance_aroma' }],
+    defects: { latest: { overdeveloped: name === 'A', phenolic: name !== 'A' } } });
+  const contexts = Object.fromEntries(['A', 'B', 'C', 'D', 'E'].map(name => [name, parts(name)]));
+  const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } };
+  Object.values(contexts).forEach(freeze); const contextBytes = JSON.stringify(contexts);
+  const statusFor = (name, revision) => ({ ...base.status, revision, noteGroups: [
+    { key: 'fragrance_aroma', label: 'Fragrance / Aroma notes', notes: `${name}_CANONICAL` },
+    { key: 'acidity', label: 'Acidity notes', notes: `${name}_ACIDITY` },
+    { key: 'general_affective_notes', label: 'General tasting notes', notes: `${name}_GENERAL` },
+  ] });
+  const from = name => (kind, id) => { assert.equal(id, props.sample.id); return contexts[name][kind]; };
+  const noDetails = name => { for (const marker of [`${name}_CANONICAL`, `${name}_PILL`, `${name}_HIST_AROMA`]) assert(!json(tree).includes(marker), `old ${marker} suppressed`); };
+  detailRead = from('A'); props = { ...base, sessionId: 'session-A', refreshKey: 0, defaultExpanded: true, status: statusFor('A', 1) };
+  render(); assert(json(tree).includes('Loading saved details')); noDetails('A'); await settleDetails();
+  assert.equal(reads, 3); assert(json(tree).includes('A_CANONICAL')); assert(json(tree).includes('A_PILL')); assert(json(tree).includes('A_ACIDITY')); assert(json(tree).includes('A_GENERAL'));
+  for (let i = 0; i < 3; i++) render(); assert.equal(reads, 3, 'unchanged context never loops reads');
+  all(tree, node => node.props?.accessibilityLabel === 'About this score')[0].props.onPress(); render();
+  props = { ...props, refreshKey: 1, detailStatusState: 'loading' }; render();
+  noDetails('A'); assert.equal(all(tree, node => node.type === 'Modal').length, 0); assert(json(tree).includes('Total score: 88.75'), 'header result/permissions remain existing status projection');
+  await settleDetails(); assert.equal(reads, 3, 'no child read before fresh parent status');
+  const waitingB = Object.fromEntries(['feedback', 'pills', 'defects'].map(key => [key, deferred()]));
+  detailRead = kind => waitingB[kind].promise; props = { ...props, detailStatusState: 'ready', status: statusFor('B', 2) }; render();
+  noDetails('A'); noDetails('B'); runEffects(); await flush(); assert.equal(reads, 6);
+  waitingB.feedback.resolve(contexts.B.feedback); waitingB.pills.resolve(contexts.B.pills); await flush(); render();
+  noDetails('B'); assert(json(tree).includes('Loading saved details'), 'partial batches publish nothing');
+  detailRead = from('C'); props = { ...props, refreshKey: 2, status: statusFor('C', 3) }; render(); noDetails('B'); await settleDetails();
+  assert(json(tree).includes('C_CANONICAL')); assert(json(tree).includes('C_PILL')); assert(!json(tree).includes('Overdeveloped'));
+  waitingB.defects.resolve(contexts.B.defects); await flush(); render(); noDetails('B'); assert(json(tree).includes('C_CANONICAL'), 'late older batch cannot overwrite current success');
+  const oldD = Object.fromEntries(['feedback', 'pills', 'defects'].map(key => [key, deferred()]));
+  detailRead = kind => oldD[kind].promise; props = { ...props, sessionId: 'session-B', sample: { ...props.sample, id: 'sample-D' }, status: statusFor('D', 4) };
+  render(); noDetails('C'); runEffects(); await flush(); const beforeInactive = reads;
+  props = { ...props, inactive: true }; render(); await settleDetails(); assert.equal(reads, beforeInactive);
+  Object.keys(oldD).forEach(key => oldD[key].resolve(contexts.D[key])); await flush(); render(); noDetails('D');
+  detailRead = from('E'); props = { ...props, inactive: false, status: statusFor('E', 5) }; render(); noDetails('D'); await settleDetails(); assert(json(tree).includes('E_CANONICAL'));
+  const beforeCollapse = reads;
+  all(tree, node => node.props?.accessibilityLabel === 'Collapse sample')[0].props.onPress(); render(); await settleDetails(); assert.equal(reads, beforeCollapse);
+  all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render(); noDetails('E'); await settleDetails();
+  assert.equal(reads, beforeCollapse + 3, 'reopen uses a fresh batch, not cached payload'); assert(json(tree).includes('E_CANONICAL'));
+  detailRead = kind => kind === 'feedback' ? Promise.reject(Error('PRIVATE_READER_FAILURE')) : contexts.D[kind];
+  props = { ...props, refreshKey: 3 }; render(); noDetails('E'); await settleDetails();
+  assert(json(tree).includes('Close and reopen this card to retry')); assert(!json(tree).includes('PRIVATE_READER_FAILURE')); assert(!json(tree).includes('No notes saved yet.')); noDetails('E'); noDetails('D');
+  const afterFailure = reads; render(); await settleDetails(); assert.equal(reads, afterFailure, 'failure has no retry loop');
+  all(tree, node => node.props?.accessibilityLabel === 'Collapse sample')[0].props.onPress(); render(); await settleDetails();
+  detailRead = from('E'); all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render(); await settleDetails();
+  assert(json(tree).includes('E_CANONICAL')); assert.equal(reads, afterFailure + 3);
+  props = { ...props, detailStatusState: 'unavailable' }; render(); noDetails('E'); assert(json(tree).includes('Reopen this session to retry')); const beforeParentFailure = reads;
+  await settleDetails(); all(tree, node => node.props?.accessibilityLabel === 'Collapse sample')[0].props.onPress(); render(); await settleDetails();
+  all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render(); await settleDetails();
+  assert.equal(reads, beforeParentFailure, 'card toggling cannot repair failed parent status');
+  props = { ...props, detailStatusState: 'ready', sessionId: null }; render(); await settleDetails(); assert.equal(reads, beforeParentFailure); assert(json(tree).includes('Saved details unavailable.'));
+  props = { ...props, sessionId: 'session-C', status: { ...base.status, canonicalCva: false }, refreshKey: 4 }; detailRead = from('A'); render(); await settleDetails();
+  assert(json(tree).includes('A_HIST_AROMA')); assert(json(tree).includes('A_HIST_FLAVOUR'), 'historical note grouping preserved');
+  detailRead = from('B'); props = { ...props, status: { ...props.status } }; render(); noDetails('A'); await settleDetails();
+  assert(json(tree).includes('B_HIST_AROMA'), 'same-score status replacement refreshes note-only edit');
+  detailRead = from('C'); props = { ...props, sessionId: 'same-sample-other-session' }; render(); noDetails('B'); await settleDetails();
+  assert(json(tree).includes('C_HIST_AROMA'), 'session identity alone invalidates same-sample context');
+  const lateFailure = deferred(); detailRead = kind => kind === 'feedback' ? lateFailure.promise : contexts.A[kind];
+  props = { ...props, refreshKey: 5 }; render(); noDetails('C'); runEffects(); await flush();
+  all(tree, node => node.props?.accessibilityLabel === 'Collapse sample')[0].props.onPress(); render(); await settleDetails();
+  detailRead = from('B'); all(tree, node => node.props?.accessibilityLabel === 'Expand sample')[0].props.onPress(); render(); await settleDetails();
+  assert(json(tree).includes('B_HIST_AROMA'));
+  lateFailure.reject(Error('LATE_PRIVATE_FAILURE')); await flush(); render();
+  assert(json(tree).includes('B_HIST_AROMA')); assert(!json(tree).includes('LATE_PRIVATE_FAILURE')); assert(!json(tree).includes('unavailable. Close'), 'late failed collapsed generation cannot replace newer success');
+  assert.equal(JSON.stringify(contexts), contextBytes, 'all committed source payloads remain immutable'); detailRead = null;
   console.log('PASS CVA header saved/draft/count1/2/5/8/fallback/warnings/provenance/inactive/controls plus compact summary: two-decimal display-only1–9, immutable/per-item fill, exact default ScoreRow parity, actual parent opt-in/inactive/blind masking, native rotatedW/H bounds,48/56minimums, queued released-event/stale callbacks and normal/enlarged geometry. Software only; owner-phone acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

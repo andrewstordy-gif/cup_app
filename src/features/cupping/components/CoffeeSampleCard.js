@@ -22,6 +22,8 @@ import { KeywordPillRow } from "./KeywordPillRow";
 import { ScoreInformation, useScoreInformation } from "./ScoreInformation";
 import { cvaCardHeaderPresentation } from "./cvaCardHeaderPresentation";
 
+const EMPTY_DETAILS = { feedbackRowsByField: null, flavourObservations: [], defects: null };
+
 const FRAGRANCE_AROMA_FIELDS = ["Fragrance", "Aroma"];
 const FLAVOUR_FIELDS = ["Flavour", "Aftertaste", "Acidity", "Sweetness", "Mouthfeel", "Overall"];
 
@@ -105,19 +107,34 @@ export function CoffeeSampleCard({
   onEditSample,
   defaultExpanded = false,
   inactive = false,
+  sessionId = null,
+  refreshKey = null,
+  detailStatusState = 'loading',
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const [detailData, setDetailData] = useState({
-    feedbackRowsByField: null,
-    flavourObservations: [],
-    defects: null,
-    loaded: false,
-  });
+  const [detailSnapshot, setDetailSnapshot] = useState(null);
+  const detailInputs = [sessionId, sample.id, status, status?.revision, refreshKey, detailStatusState, expanded, inactive];
+  const [storedDetailContext, setStoredDetailContext] = useState({ inputs: detailInputs });
+  let detailContext = storedDetailContext;
+  if (!detailInputs.every((value, index) => Object.is(value, storedDetailContext.inputs[index]))) {
+    // A render-owned identity fences collapse/reopen as well as data revisions.
+    // Suppress obsolete details before passive effect cleanup can run.
+    detailContext = { inputs: detailInputs };
+    setStoredDetailContext(detailContext);
+    if (detailSnapshot) setDetailSnapshot(null);
+  }
+  const canReadDetails = Boolean(expanded && !inactive && sessionId && sample.id && detailStatusState === 'ready');
+  const currentDetails = canReadDetails && detailSnapshot?.context === detailContext ? detailSnapshot : null;
+  const detailsReady = currentDetails?.state === 'ready';
+  const detailData = detailsReady ? currentDetails.data : EMPTY_DETAILS;
+  const detailMessage = !sessionId ? 'Saved details unavailable.' : detailStatusState === 'unavailable'
+    ? 'Saved details unavailable. Reopen this session to retry.' : currentDetails?.state === 'failed'
+    ? 'Saved details unavailable. Close and reopen this card to retry.' : 'Loading saved details…';
   const isComplete = !inactive && Boolean(status?.isComplete);
   const finalScore = inactive ? null : normalizeTotalScore(status?.finalScore);
   const totalScore = finalScore;
   const header = cvaCardHeaderPresentation(sample, status, finalScore, inactive);
-  const scoreInformation = useScoreInformation([!inactive && expanded && Boolean(finalScore != null || header.provenance), sample.id, status, status?.revision, finalScore, header.provenance, detailData]);
+  const scoreInformation = useScoreInformation([detailsReady && !inactive && expanded && Boolean(finalScore != null || header.provenance), sessionId, sample.id, status, status?.revision, refreshKey, finalScore, header.provenance, detailContext, currentDetails]);
   const scoresByField = status?.scoresByField || {};
   const hasScoreBreakdown = !inactive && (Boolean(status?.hasAnyFeedback) || Object.keys(scoresByField).length > 0);
   const scoreItems = hasScoreBreakdown
@@ -144,12 +161,8 @@ export function CoffeeSampleCard({
   const roastDefects = getSelectedDefects(latestDefectEntry, ROAST_DEFECT_OPTIONS);
 
   useEffect(() => {
-    if (inactive || !expanded || !sample.id || detailData.loaded) {
-      return undefined;
-    }
-
+    if (!canReadDetails) return undefined;
     let isCancelled = false;
-
     const loadExpandedDetails = async () => {
       try {
         const [feedbackRowsByField, flavourObservations, defects] = await Promise.all([
@@ -157,31 +170,18 @@ export function CoffeeSampleCard({
           getSampleFlavourObservations(sample.id),
           getSampleDefects(sample.id),
         ]);
-
-        if (!isCancelled) {
-          setDetailData({
-            feedbackRowsByField: feedbackRowsByField || {},
-            flavourObservations: Array.isArray(flavourObservations) ? flavourObservations : [],
-            defects,
-            loaded: true,
-          });
-        }
+        if (!isCancelled) setDetailSnapshot({ context: detailContext, state: 'ready', data: {
+          feedbackRowsByField: feedbackRowsByField || {},
+          flavourObservations: Array.isArray(flavourObservations) ? flavourObservations : [],
+          defects,
+        } });
       } catch {
-        if (!isCancelled) {
-          setDetailData((prev) => ({
-            ...prev,
-            loaded: true,
-          }));
-        }
+        if (!isCancelled) setDetailSnapshot({ context: detailContext, state: 'failed' });
       }
     };
-
     loadExpandedDetails();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [detailData.loaded, expanded, sample.id, inactive]);
+    return () => { isCancelled = true; };
+  }, [canReadDetails, detailContext]);
 
   const handleCollapsedPress = () => {
     if (inactive) return;
@@ -303,6 +303,9 @@ export function CoffeeSampleCard({
             </View>
           </View>
 
+          {!detailsReady ? <View style={[styles.section, { paddingHorizontal: 14 * scale, paddingVertical: 14 * scale }]}>
+            <Text style={styles.sectionLabel} accessibilityLiveRegion="polite">{detailMessage}</Text>
+          </View> : <>
           <View style={styles.divider} />
 
           <View
@@ -379,6 +382,7 @@ export function CoffeeSampleCard({
               </View>
             </>
           ) : null}
+          </>}
         </>
       ) : null}
     </View>

@@ -264,6 +264,8 @@ export function CuppingSessionDetailsScreen({
   const completionBusyRef = useRef(null);
   const [isDeleteDialogVisible, setIsDeleteDialogVisible] = useState(false);
   const [sampleStatusById, setSampleStatusById] = useState({});
+  const [sampleStatusContext, setSampleStatusContext] = useState(null);
+  const [storedStatusRequestContext, setStoredStatusRequestContext] = useState(null);
   const [checkingSampleId, setCheckingSampleId] = useState(null);
   const [checkSampleStatus, setCheckSampleStatus] = useState("pending");
   const [isCheckingCup, setIsCheckingCup] = useState(false);
@@ -294,6 +296,18 @@ export function CuppingSessionDetailsScreen({
     () => samples.map((sample) => sample.id).join("|"),
     [samples]
   );
+  let statusRequestContext = storedStatusRequestContext;
+  if (!statusRequestContext || statusRequestContext.sessionId !== sessionId ||
+      statusRequestContext.sampleIdsKey !== sampleIdsKey || statusRequestContext.presentationRevision !== presentationRevision) {
+    statusRequestContext = { sessionId, sampleIdsKey, presentationRevision };
+    setStoredStatusRequestContext(statusRequestContext);
+  }
+  const cvaDetailStatusState = !sessionId ? 'unavailable' :
+    sampleStatusContext?.requestContext === statusRequestContext &&
+    sampleStatusContext?.sessionId === sessionId && sampleStatusContext?.sampleIdsKey === sampleIdsKey &&
+    sampleStatusContext?.presentationRevision === presentationRevision &&
+    (sampleStatusContext.failed || sampleStatusContext.statusMap === sampleStatusById)
+      ? sampleStatusContext.failed ? 'unavailable' : 'ready' : 'loading';
   const isSessionComplete = sessionStatus === "complete";
   const visibleIdentity = useMemo(() => tastingPresentation?.session?.id === sessionId ? {
     identityHidden: tastingPresentation.identityHidden,
@@ -557,13 +571,16 @@ export function CuppingSessionDetailsScreen({
     const loadSampleStatuses = async () => {
       if (!sessionId) {
         setSampleStatusById({});
+        setSampleStatusContext(null);
         return;
       }
 
       try {
         const statusMap = await getSessionSampleFinalStatus(sessionId);
         if (!isCancelled) {
-          setSampleStatusById(statusMap || {});
+          const currentStatuses = statusMap || {};
+          setSampleStatusById(currentStatuses);
+          setSampleStatusContext({ sessionId, sampleIdsKey, presentationRevision, requestContext: statusRequestContext, statusMap: currentStatuses });
         }
       } catch (error) {
         void logAppError({
@@ -574,6 +591,7 @@ export function CuppingSessionDetailsScreen({
           error: new Error("Could not load sample completion status."),
         });
         if (!isCancelled) {
+          setSampleStatusContext({ sessionId, sampleIdsKey, presentationRevision, requestContext: statusRequestContext, failed: true });
           setScanStatusMessage("Could not load sample completion status.");
         }
       }
@@ -584,7 +602,7 @@ export function CuppingSessionDetailsScreen({
     return () => {
       isCancelled = true;
     };
-  }, [sessionId, sampleIdsKey]);
+  }, [sessionId, sampleIdsKey, presentationRevision, statusRequestContext]);
 
   const formState = useMemo(
     () => ({
@@ -2275,6 +2293,9 @@ export function CuppingSessionDetailsScreen({
               canRemove={sessionStatusBadgeLabel !== 'Draft' && !lockOperationRef.current && !isRemovingParticipantSample && !isCompletingSession && (sample.localRemoval?.canRemove || samples.length > 0 && canEditSessionSetup)}
               showRemove={sessionStatusBadgeLabel !== 'Draft' && (canEditSessionSetup || Boolean(sample.localRemoval?.canRemove))}
               participantLocalRemoval={Boolean(sample.localRemoval?.canRemove)}
+              sessionId={sessionStatusBadgeLabel === 'Draft' ? null : sessionId}
+              refreshKey={presentationRevision}
+              detailStatusState={cvaDetailStatusState}
               status={sampleStatusById?.[sample.id]}
               defaultExpanded={isSessionComplete}
               onEditSample={sessionStatusBadgeLabel === 'Draft' || showInProgressFooter || !canEditSessionSetup ? undefined : lockOperationRef.current ? undefined : () => handleOpenEditSheet(sample)}
