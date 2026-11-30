@@ -32,6 +32,11 @@ Already matched: note surfaces/text, summary numeric treatment, circled informat
 
 ## Handoff / review / DoD / release
 
+### Owner appearance feedback after lunch
+
+- Andrew returned and reported **ok, i've checked the pill and it looks good.** Positive appearance acceptance recorded for the pill he observed only. This does not establish every defect type, both cards, wholecard equivalence, source-load provenance or VoiceOver/NFC acceptance.
+- PM read-only audit of clean current main **d43c64e** retains remaining Legacy frame/section/headings/identity/final-score and CVA empty-note-group/context differences. No new implementation authorized by this feedback/status question. Evidence-only update; no tests/build/device/Metro rerun or next-stage action.
+
 ### Protected integration / exactpostmerge evidence
 
 - [PR36](https://github.com/andrewstordy-gif/cup_app/pull/36) merged exact final head **a3a38d6203b79feded0d052a5915bf8aec433c12** into unchanged live main **f2ae0afb09d9a0c258264ed8a5ca9ebc4833d154**. Final task-only delta from tested0c3072b preserved source/tests/guide/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not treated as approval. Durable independent4624b2e/executed assigned gates supplied software approval.
