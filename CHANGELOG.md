@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-SESSIONS-002 presents saved Sessions as Quiet divider rows with wrapping
+  names, validated form metadata and separate delete targets. Existing search,
+  loading/deletion behavior and truthful upload accessibility remain; routine
+  visual Not uploaded text and the screen's debug tag are removed.
+
 - UI-CARD-CONSISTENCY-007 corrects the notes rule: drawers mirror note inputs
   normally visible on the tasting form, retaining supported empty boxes. Optional
   hidden category and unused Legacy roast-note boxes stay out of summaries;

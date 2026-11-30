@@ -20,6 +20,11 @@
 
 ## Audit / handoff
 
+### Release preparation
+
+- Clean yield/durable independent QA/UX/privacy/read-boundary PASS **f0010a3d5479a223f0b7d2e01bb8e020ce14b25e** verified for source **8e27e7402cb0243ec22e0a93dc5a0bd438cf6dbc**, authordocs450b5eb; PM go fulfilled. Fresh main **aa7b052b9906f83592d9a9cf14c89ae23ed16c95** unchanged. Only scoped changelog/task edits; source/probe/guide unchanged.
+- Required prospective/exactpost: session-card-upload-label, unchanged session-name-visibility, unchanged UI-only parity, explicit candidate iOSJSbundle. No broader tests/native/data/device/server operation. Owner actual Sessions appearance/interaction checkpoint pending after PM normalmain/Metro delivery.
+
 Existing list loader already has loadedSession and projects public identity via projectSavedSessionIdentity. Existing Session N code is generated for hidden identity, not a note. Current row nests delete inside open and clips title; target makes sibling controls and wrapping. Current uploadStatusLabel has only routine Not uploaded for eligible local states; preserve that model/accessibility and hide only its visual paragraph. Existing test locks imports/styles/filter intentionally, so update those limited visual/new-metadata expectations while keeping query/handler/badge checks. No source changes until PM approval.
 
 Implementation/evidence/DoD, independent disposition and protected release references pending. Changelog intent: Sessions list uses Quiet rows with legible names, pinned form metadata and separate deletion targets; existing local behavior and truthful upload accessibility remain.
