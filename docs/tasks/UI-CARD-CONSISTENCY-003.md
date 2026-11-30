@@ -23,7 +23,7 @@ Use CVA styling, not the previous audit's Legacy recommendation. After this note
 
 ## Handoff / review / DoD / release
 
-Implementation ready for exact-source validation; independent review/integration pending.
+Implementation complete at source a89320d691a3ca60e967fa48832f9f0b8287f2c4; independent review/integration pending.
 
 ### Author handoff
 
@@ -35,13 +35,20 @@ Implementation ready for exact-source validation; independent review/integration
 
 ### Validation / limits
 
-Exact source/two probe/bundle evidence follows after stable commit. Independent actual-source320/390/enlarged empty/filled review pending. Stage1 owner checks are recorded above; Stage2 phone appearance is still pending. No phone/VoiceOver/NFC/pilot certification, native build/install/Metro/data operation or later-stage implementation.
+Exact source **a89320d691a3ca60e967fa48832f9f0b8287f2c4**, clean during checks. Runtime Node22.14.0 at ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node (existing official verified validation tooling). All exited0:
+
+- `node scripts/legacy-sample-card-check.js`: PASS unchanged actual Legacy empty/loading/unavailable/current-context and populated note/pill/defect/info/score/measurement regressions. No test source edits.
+- `node scripts/cva-sample-card-check.js`: PASS unchanged actual CVA/default ScoreRow/header/info/spacing/geometry regressions. No test source edits.
+- `git diff --check`: PASS.
+- Explicit candidate-source iOS JS bundle: PASS772modules/4assets. Command `node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/card-consistency-entry.js --platform ios --bundle-output output/ui-card-consistency-003-ios/main.jsbundle --assets-dest output/ui-card-consistency-003-ios --dev false`. Ignored entry imports registerRootComponent from expo and App from ../App, then registers App, explicitly resolving candidate App/src rather than main AppEntry behind shared dependencies. SHA256 **cc6f6676a5c922a647518ea2575eaa7c421a70fa4668648c5f5bb5d5c849dc96**. Ignored validation artifacts only, no native/package/config edits.
+
+ Independent actual-source320/390/enlarged empty/filled review pending. Stage1 owner checks are recorded above; Stage2 phone appearance is still pending. No phone/VoiceOver/NFC/pilot certification, native build/install/Metro/data operation or later-stage implementation.
 
 ### Author Definition of Done
 
-- Acceptance/existing automated regressions/bundle: pending exact-source evidence below. New style-mirroring tests N/A for this low-impact reversible styling change; existing semantic/lifecycle probes retained.
+- Acceptance/existing automated regressions/bundle: PASS author software evidence above; independent source visual review and owner appearance remain separate. New style-mirroring tests N/A for this low-impact reversible styling change; existing semantic/lifecycle probes retained.
 - Scope/no unrelated refactoring/product changes: PASS, note styling only. Guide updated; behavioral/protocol contract docs N/A, unchanged.
 - UI/accessibility: existing CVA typography and neutral colours, no font scaling, no clipping rules; independent source visual review pending. Physical phone/VoiceOver N/A at author software gate and explicitly unverified.
 - Security/privacy/reliability/data-loss changes N/A: no data/access/read/context/handler mutations. Existing card boundary regressions still run; broader SQLite/NFC suites N/A per approved proportionate gates.
 - Independent findings, prospective and exactpostmerge gates pending reviewer/Release Manager; no gate waived.
-- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Later stages held until owner check.
+- Clean inspectable history/handoff/changelog: PASS source a89320d and evidence-only follow-up; changelog note supplied above, Release Manager owns file. Later stages held until owner check.
