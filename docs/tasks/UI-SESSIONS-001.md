@@ -1,6 +1,6 @@
 # UI-SESSIONS-001 — Sessions list design proposal
 
-- **Status:** Design only, 30 November 2026; owner requests a mockup after accepting both sample drawers.
+- **Status:** Owner selected Quiet rows, 30 November 2026. Design phase approved; app implementation has not started.
 - **Authority:** PRODUCT_SPEC §6.8 session names, roles, local states, removal and truthful upload indicators; UI_STYLE_GUIDE quiet neutral Home/Cupping references; SPRINT-001 owner follow-up.
 - **Objective:** Show compact, legible alternatives for the Sessions list before implementation. Retain search, actual session name, optional session note, session type/date, state, delete access and Add Session. Current local-only records must not imply cloud sharing. Preserve warnings and local-only deletion meaning.
 - **Scope:** PM-owned design fragment in the thread visualization directory, this record and design evidence only. No app source, branches, releases, builds, device or data operations. Session examples include the owner's illustrated names and clearly fictional additional sessions for state coverage.
@@ -10,6 +10,8 @@
 - **Acceptance:** Complete mobile-screen alternatives; usable search, illustrative session opening and contextual simulated local-deletion warning; 320-point layout and enlarged-text wrapping without clipping; no remote actions or real deletion. Source artifact and verification evidence follow. Owner design approval remains pending.
 
 ## Handoff / evidence
+
+**Owner design choice,30 November:** Andrew selects Quiet rows (“I think quiet rows is best for now”). Use the latest Quiet rows proposal, retaining removal of “Saved on this phone”. Compact cards and Grouped by date remain alternatives only. Next proposed implementation is a separately bounded Sessions-list visual task, preserving search, original session names/notes, form/type/date/state, deletion access/warnings, Add Session and truthful upload semantics. No app source changes or release action performed by recording this choice; normal implementation/review/protected-integration gates remain required.
 
 **Owner refinement,30 November:** Remove “Saved on this phone” from both mockup options for a cleaner screen. Applied to the shared template and removed unused label styling. Earlier storage-caption recommendation below is superseded; search, session states, simulated delete warning and other interactions are unchanged. This authorizes a mockup refinement only, not app implementation or any misleading upload status.
 
