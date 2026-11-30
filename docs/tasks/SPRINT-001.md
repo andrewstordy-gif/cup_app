@@ -56,4 +56,6 @@ Full V1 dependency chain: approved policies/provider -> protected production dat
 
 ## Handoff / final evidence
 
+- **30Nov owner UI refinement:** User selected CVA styling for both cards, consistent supported empty note boxes, small stages/checkeach. Stage1 UI-CARD-CONSISTENCY-002 only makes Legacy Fragrance/Aroma and General notes boxes persist with truthful placeholders, before visual changes. Stage2+ use CVA reference, preserving actual form/source differences. Owner check after each is now an explicit dependency. Separate UI-SCORE-INFO-001/003 changes are integrated through PR31/32; no full CVA drawer or performance fix inferred. TF-LEG-006 video score-population delay is feedback-only and explicitly deferred for now.
+
 Sprint plan/coordination only. Independent read-only audit instances v1_sprint_gap_audit and legacy_card_release supplied baseline/gap evidence. No new implementation/QA/build result is claimed by this planning record. Daily progress, new canonical task links, exact final source/build, remaining defects and owner acceptance are pending.

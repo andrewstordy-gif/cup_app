@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-001 — Cross-form card styling and empty-state audit
 
-- **Status:** Read-only audit completed30 November2026; no runtime implementation begun. Andrew reports the first Legacy card lacks flavour notes, recognises the box may be empty, requests consistent boxes and a styling-difference report across Legacy/CVA. Direction: supported note boxes should remain visible when empty. Implement through a separate bounded task after audit/scope coordination.
+- **Status:** Read-only audit completed30 November2026. Andrew subsequently chose CVA styling for BOTH cards, supported note boxes visible when empty, and small implementation stages with an owner check after each. This overrides the audit's original Legacy-reference recommendation. Stage1 assigned under UI-CARD-CONSISTENCY-002, Legacy core empty-note boxes only; no simultaneous typography/redesign/CVA-cache work.
 - **PM/reviewer:** /root source audit; different instance legacy_card_review independent audit. Neither changed production files or ran app tests for this inspection.
 - **Baseline:** clean normalmain dea72c9a12226575f878d7b81f122fcd0411e36e, source read directly. UI-LEGACY-009 drawer remains Legacy-only; CVA whole-drawer alignment/detail-refresh stage is still pending. Shared score info and canonical CVA pill gap already integrated.
 - **Authority:** PRODUCT_SPEC §6.6 independent form/source meaning and §6.8 identity/inactive/revision rules; UI_STYLE_GUIDE. Legacy response.notes is potentially mixed General notes; do not rename it Flavour-only based on input placeholder or mockup fiction. No new fields/score interpretation authorised by this audit.
@@ -35,7 +35,7 @@ Already shared: rotated numeric typography, two-decimal display, coloured Keywor
 
 ## Proposed implementation order
 
-1. Use one agreed visual treatment for note typography/background/padding/radii, section spacing/headings, expanded final-score size and controls, preferably the already-reviewed Legacy drawer appearance. Apply consistently without changing input/data meaning.
+1. Use CVA as the owner-selected visual reference for note typography/background/padding/radii, section spacing/headings, expanded final-score size and controls. The earlier Legacy-reference recommendation is superseded. Apply in small separately checked stages without changing input/data meaning.
 2. Always show each form's supported core note sections, including empty notes with neutral `No notes saved yet.` rather than omitting them. These are read-only summary boxes, not new editable inputs. Empty must remain distinct from loading/error; no invented pills. Do not treat missing defect judgments as assessed none.
 3. CVA drawer work explicitly includes its already-recorded detail-context refresh/cancellation dependency: current detailData.loaded prevents same-sample edits from reloading and can retain stale details if component reused. Assign/validate that boundary separately before richer defect/cup projections; do not perform incidental cache/storage fixes in a style-only task.
 4. Match defect presentation with existing glyphs/cup sources and source-faithful neutral descriptions; preserve canonical deductions/provenance. Keep roast observations before final score. No new roast-note capture/schema/versioning in presentation work.
