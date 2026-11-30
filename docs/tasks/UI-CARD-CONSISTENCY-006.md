@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-006 — All supported notes remain visible
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner UI checkpoint pending. PM approved record58bd0c9 before implementation.
+- **Status:** Protected PR43 merged; exactpostmerge software PASS,30 November2026. Owner UI checkpoint pending. PM approved record58bd0c9 before implementation.
 - **Authority:** PRODUCT_SPEC §6.6 version/source-faithful forms and §6.8 permitted current saved details; owner explicitly requires every supported notes field to remain visible even empty, for both cards and all future expandable cupping drawers. This supersedes earlier optional-empty presentation decisions without altering their historical records.
 - **Base/branch/worktree:** clean main/origin `ec6beac56ec1586e4e4ceb62970fdde51729bda5`; `codex/ui-card-consistency-006-notes`; `output/worktrees/ui-card-consistency-006`.
 - **Objective:** Consistent read-only notes surfaces for every field supported by the trusted form pin; successful current empty/whitespace notes show `No notes saved yet.`. Loading/unavailable remain truthful, and all filled source text remains intact.
@@ -20,6 +20,13 @@
 8. Different-instance independent QA/UX/privacy and proportional actual-source narrow/enlarged UI review before protected release. Release Manager prospective current-main validation before head-matched PR merge and exact postmerge validation remain distinct gates. PM alone normalmain/Metro/owner check; author no push/main/native/device/data actions and no physical claims.
 
 ## Audit / handoff
+
+### Protected integration / exactpostmerge evidence
+
+- [PR43](https://github.com/andrewstordy-gif/cup_app/pull/43) merged exact final head **06a3ab38d5de276683b736c8a76259e18730838f** into unchanged live main **ec6beac56ec1586e4e4ceb62970fdde51729bda5**. Final task-only delta from testeda770cef preserved source/tests/guide/AGENTS/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentb1adb126/three findings resolved/executed scoped gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **4e014aa1c90040d812d624630bd520545d3a78ff**, parentsec6beac/06a3ab3, tree **a6c8eb323a92622b6f8efde0378502a4e4b9c801**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: CVA+Legacy probes and UI-only parity **all PASS**, explicit candidate-relative iOSJSbundle **PASS**, SHA256 **028f803f36eb39e4a4c4c15ba2a62e7fbdd6691e0409020507551884c4bcff2a**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-card-consistency-006-prospective/output/ui-card-consistency-006-release/postmerge-* and postmerge.jsbundle; no broadSQLitematrix.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro90548 refreshed; no device/server/native/install/data operation by Release Manager. Owner supported-note appearance/VoiceOver/NFC/fullV1 unverified. No global cvaNoteGroups/save/API change, unsupported pin reactivation or invented fields claimed. Taskbranch preserves postmerge evidence; main holds premerge approval snapshot.
 
 ### Release preparation
 
