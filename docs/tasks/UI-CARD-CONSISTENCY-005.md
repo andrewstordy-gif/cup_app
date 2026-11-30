@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-005 — Shared Defect notes consistency
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner UI checkpoint pending. PM approved record4c9f32d before source implementation.
+- **Status:** Protected PR42 merged; exactpostmerge software PASS,30 November2026. Owner UI checkpoint pending. PM approved record4c9f32d before source implementation.
 - **Authority:** PRODUCT_SPEC §6.6 source-faithful independently versioned SCA observations and §6.8 permitted saved sample details; existing UI_STYLE_GUIDE note surfaces and neutral defect attribution. No technical contract changes.
 - **Objective:** Align Legacy shared Defect notes with CVA: optional saved text after the roast group, immediately before Final score, preserving original text bytes.
 - **Base/branch/worktree:** clean main/origin `27cc8c762a670f736f343fbdaba9d144dbef6699`; `codex/ui-card-consistency-005-defect-notes`; `output/worktrees/ui-card-consistency-005`.
@@ -21,6 +21,13 @@
 At `27cc8c7`, `legacyCardPresentation` projects shared description through trimming `text()`; JSX displays any truthy projection independently of selected flags, but places the section before Cup assessment/roast. Read-only Node assertion with description-only response and no flags confirmed nonempty text is projected, with surrounding whitespace removed. No additional saved nonempty-description omission was reproduced; no private device data was read. Any new omission outside placement/preservation must be reproduced and returned to PM before expanding scope.
 
 ## Handoff / evidence / review
+
+### Protected integration / exactpostmerge evidence
+
+- [PR42](https://github.com/andrewstordy-gif/cup_app/pull/42) merged exact final head **85b390fea34ceed74c94ce0e3735f2f135ddfff6** into unchanged live main **27cc8c762a670f736f343fbdaba9d144dbef6699**. Final task-only delta from tested027b130 preserved source/probe/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentf1ec48d/executed assigned gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **ec6beac56ec1586e4e4ceb62970fdde51729bda5**, parents27cc8c7/85b390f, tree **e801c3f7c28a0b0300c848e42a6f64f9f3f3b689**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: Legacy+CVA existing probes **both PASS**, explicit candidate-relative iOSJSbundle **PASS**, SHA256 **b45dfd81f3e26b68d9129e0201c13f17eac47df43994689bed2a453b03732089**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-card-consistency-005-prospective/output/ui-card-consistency-005-release/postmerge-* and postmerge.jsbundle; no unrelated tests.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro90548 refreshed; no native/install/data/device/server action by Release Manager. Owner shared-note section appearance/VoiceOver/NFC/fullV1 unverified; dedicated roast source and separate emptybox stage preserved. Taskbranch retains postmerge evidence; main holds premerge approval snapshot.
 
 ### Release preparation
 
