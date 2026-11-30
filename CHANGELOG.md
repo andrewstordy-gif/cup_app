@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-SCORE-INFO-003 places the same small circled information icon at the right
+  of each form's Final score heading. Existing scoring explanations, dismissal
+  behavior and other icon consumers are unchanged.
+
 - UI-SCORE-INFO-001 moves full Legacy and CVA scoring explanations into a shared
   on-demand information dialog, preserving visible totals, count/adaptation
   qualifiers and historical/unsupported CVA warnings. CVA saved-note descriptor

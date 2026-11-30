@@ -18,6 +18,11 @@
 
 ## Handoff / review / DoD / release
 
+### Release preparation
+
+- Clean task yielded with durable independent PASS **3d43a9cea197649b0c47eed3ff692c9a14f01624** for source **b49cfaf2e74e8801cf582c3663cf6416e4bb0faf**, documentation8e546c2; conditional PM go fulfilled. Fresh main **a6e8b0f99cbee1ac5be3ebc8f2456b6efd7ec2cf** unchanged. Release Manager edits only scoped changelog/task; reviewed source/guide unchanged.
+- Proportionate required prospective/exactpost gates: existing Legacy+CVA card probes and explicit candidate JS bundle. SQLite/NFC/native/data/server/device actions N/A for no-data/no-flow visual change; owner phone appearance remains pending after PM normalmain/Metro37900 refresh.
+
 Implementation complete at source b49cfaf2e74e8801cf582c3663cf6416e4bb0faf; independent review/release pending.
 
 ### Author handoff
