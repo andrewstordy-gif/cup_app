@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-002 — Stage1 persistent Legacy core note boxes
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner Stage1 appearance checkpoint pending. Andrew explicitly chose CVA styling as the shared reference and requested small stages with an owner check after each. This supersedes the audit's Legacy-reference recommendation.
+- **Status:** Protected PR33 merged; exactpostmerge software PASS,30 November2026. Owner Stage1 appearance checkpoint pending. Andrew explicitly chose CVA styling as the shared reference and requested small stages with an owner check after each. This supersedes the audit's Legacy-reference recommendation.
 - **Objective, this stage only:** Expanded active Legacy cards always show Fragrance / Aroma and General notes summary boxes, including when their supported saved fields are empty. Preserve all existing styling until the next checked stage.
 - **Authority:** PRODUCT_SPEC §6.6 independent note/form meaning, §6.8 identity/inactive/revision controls; FR-013/014/035. UI_STYLE_GUIDE existing notes/states. UI-CARD-CONSISTENCY-001 source audit and30Nov owner direction. No NDEF/data/scoring contract change.
 - **Base/branch/worktree:** verified clean main/origin dea72c9a12226575f878d7b81f122fcd0411e36e; codex/ui-card-consistency-002-empty-legacy; output/worktrees/ui-card-consistency-002.
@@ -27,6 +27,13 @@
 4. Remaining shared defect/spacing/control polish only after review of the preceding stage. Dedicated CVA roast notes/schema and deferred Legacy form population latency stay outside this presentation sequence.
 
 ## Handoff / review / DoD / release
+
+### Protected integration / exactpostmerge evidence
+
+- [PR33](https://github.com/andrewstordy-gif/cup_app/pull/33) merged exact final head **3a867f072939327df582fc19cd23687c35c811de** into unchanged live main **dea72c9a12226575f878d7b81f122fcd0411e36e**. Final task-only delta from tested1636d35 leaves source/tests/guide/changelog unchanged. Connected PR metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentd55b6fe and executed scoped gates supply software approval.
+- Protection live enforced admins/PR rule, no forcepush/delete; technical reviewcount0/no requiredCI. Normal head-matched merge without bypass/direct main push produced **044a067548606bf6d8e301da888696206b36723f**, parentsdea72c9/3a867f0, tree **6b473d4a7602a3dbc10b3f156fc2259e4d5106dc**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: existing Legacy+CVA card probes **both PASS**, explicit candidate-relative iOSJSbundle **PASS**, SHA256 **b187d969b6c1c5ab160b01b36ce9d566e4deffdf43e8d22e31b1b91de8348753**, identical to independent/prospective source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle retained under output/worktrees/ui-card-consistency-002-prospective/output/ui-card-consistency-002-release/postmerge-* and postmerge.jsbundle. No unrelated suites run.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified clean normalmain/Metro37900 may be refreshed; no native/install/data/device/server action by Release Manager. **Actual empty+populated Legacy owner checkpoint remains required before any later consistency stage.** VoiceOver/NFC/pilot certification unclaimed. Final evidence retained on task branch; main holds premerge approval snapshot.
 
 ### Release preparation
 
