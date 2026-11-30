@@ -23,4 +23,26 @@
 
 This stage completes the assigned common Legacy visual frame/text alignment, not the entire two-form project. Canonical CVA still filters empty note groups and its detail cache still needs fresh sample/status/revision context. That remains separately scoped after this owner check; no fake CVA roast-note field or data inference. True7vs8 qualities/source-specific fields and Legacy Cup assessment remain appropriate form differences.
 
-Implementation handoff, all operating-model DoD PASS/N/A rationales, exact source/probe/bundle and visual evidence, independent findings/disposition, changelog note, prospective/PR/main/postmerge references and owner appearance are pending. No fullV1/pilot/native-accessibility or physical NFC claim.
+Implementation ready for exact-source validation; independent review/integration pending.
+
+### Author handoff
+
+- Taskd1e020d preceded source. LegacySampleCard presentation only, necessary existing Legacy presentation expectations, bounded guide/task changed. No other source/shared/helper/theme changes. Read/effect/current-snapshot/info context/callback/permission logic untouched.
+- Common card radius14/quietBorder and matching dividers; expanded section padding14×scale and caption letterSpacing0.3. Identity gets its own16/600/ink/letterSpacing0 style; original18-point Cup assessment values retained. Final score becomes scoped secondary_metric30/800/ink/letterSpacing0.2 with2×scale heading-value separation; global primary_metric44 unchanged.
+- Two noninteractive collapsed wrappers apply CVA sides16/top18/bottom10/groupgap12×scale. Existing header/score/expand/remove actionable controls are neither added nor nested differently;44-point header/expand targets stay, chevron22. Removed old score-row outer vertical padding/extra summary margin in favor of common group spacing; seven-quality helper/rotation/font/min48/min56/native callbacks unchanged. Native ScrollView continues measuring actual available width.
+- Existing Legacy probe expected expanded44 rendering now expects scoped30, retaining global44 token assertion. Existing narrow-row fixture inset calculation now uses32×scale rather than old12×scale (16 sides rather than6), and actual320pt row callback width becomes267.44 instead of279.04. All precision/lifecycle/privacy/control assertions retained, no new style-mirroring tests.
+- Retained structural differences: Legacy has seven qualities versus CVA eight, independent truthful saved/draft/loading labels and no copied CVA edit control, separate General/Defect note sources and Cup assessment, and optional roast sections. Accepted note/pill internals and existing source-section gap10 retained; sources are not merged into CVA's multi-category note group container. Identity grouping/final heading spacing match comparable CVA fields; no pixel-identical whole-card claim.
+- Changelog-worthy: Legacy common frame, section spacing, coffee/process text and expanded final-score hierarchy now follow CVA styling while preserving all Legacy fields, results and controls.
+
+### Validation / limitations
+
+Exact source/two probes/explicit bundle follow after stable commit. Independent actual-source collapsed/expanded/empty/filled320/390/enlarged side-by-side review pending; browser is not native proof. Phone/VoiceOver/NFC/pilot acceptance unverified; no main/push/Metro/native/data operations. Owner checks frame/text before later CVA empty-note/context task.
+
+### Author Definition of Done
+
+- Acceptance/appropriate existing tests/regressions/bundle: pending exact-source evidence below. New mirror-style tests N/A for bounded visual change; necessary prior rendered-size/width expectations updated without weakening semantic guards.
+- No unrelated refactoring/data/behavior changes: PASS, presentational wrappers/styles only. Guide updated; technical/scoring/protocol docs N/A, unchanged.
+- UI/accessibility: common CVA tokens/layout, wrapped/shrinking text and existing44-point targets retained; no font scaling/clipping workaround. Independent actual-source visual/controls review pending. Physical phone/VoiceOver N/A at author software gate, explicitly unverified.
+- Security/privacy/reliability/data-loss changes N/A, no access/read/selection/storage/scoring operation changed; existing card contexts/control/privacy tests still run. Broader SQLite/NFC suites N/A per proportionate task scope.
+- Independent findings, prospective and exactpostmerge gates pending reviewer/Release Manager, not waived.
+- Clean inspectable history/handoff/changelog: source/evidence commits follow; changelog note supplied above, Release Manager owns file. Remaining stages await owner checkpoint.

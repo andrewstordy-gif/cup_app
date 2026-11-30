@@ -441,7 +441,8 @@ Enlarge these bounds for native text measurements rather than scaling them down.
 Rotation does not affect native layout bounds: measure unrotated width/height,
 then reserve the rotated height/width footprint explicitly. Capture native
 measurement scalars before pooled events are released and invalidate old font/
-orientation measurements. Expanded Final score retains its 44-point metric.
+orientation measurements. Expanded Final score uses the shared CVA-style 30-point secondary metric with
+800 weight; the global 44-point primary metric remains available elsewhere.
 For scored Legacy cards, use a trailing caption `Adapted · N cup(s)` for valid
 non-five physical counts and `5 cups` for five. Derive the count from the
 validated saved result, never selected judgments; retain full canonical result
@@ -488,7 +489,12 @@ never misrepresented as empty. Derive no descriptor pills from placeholders.
 Legacy note surfaces now match the CVA reference: `text_secondary_body` (15/600,
 inkSoft), letter spacing 0, panel background, padding 12 and radius 10×layout scale.
 Apply this only to note summaries, including existing saved Defect/Roast notes;
-other card styling remains a separately checked stage.
+Legacy common frame now follows CVA radius14/quietBorder,14×scale expanded
+section padding, caption letter spacing0.3, identity values16 and expanded
+Final score30/800. Collapsed common spacing uses16×scale sides,18×scale top,
+10×scale bottom and12×scale group gaps, with22-point chevron and retained
+44-point action targets. Keep true form-specific fields and approved note/pill
+spacing; this does not claim pixel-identical source structures.
 Legacy expanded drawers label identity and process separately. Fragrance /
 Aroma and General notes retain their distinct saved sources, neutral note
 surfaces and source-local dictionary-coloured descriptor pills. Derive pills
