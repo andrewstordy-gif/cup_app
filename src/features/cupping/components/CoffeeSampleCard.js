@@ -18,6 +18,7 @@ import { normalizeTotalScore, ScoreRow } from "../../style-guide/components/Scor
 import { getProcessLabel } from "../constants/sessionDetails";
 import { BEAN_DEFECT_OPTIONS, ROAST_DEFECT_OPTIONS } from "./DefectsSection";
 import { KeywordPillRow } from "./KeywordPillRow";
+import { ScoreInformation, useScoreInformation } from "./ScoreInformation";
 import { cvaCardHeaderPresentation } from "./cvaCardHeaderPresentation";
 
 const FRAGRANCE_AROMA_FIELDS = ["Fragrance", "Aroma"];
@@ -115,6 +116,7 @@ export function CoffeeSampleCard({
   const finalScore = inactive ? null : normalizeTotalScore(status?.finalScore);
   const totalScore = finalScore;
   const header = cvaCardHeaderPresentation(sample, status, finalScore, inactive);
+  const scoreInformation = useScoreInformation([!inactive && expanded && Boolean(finalScore != null || header.provenance), sample.id, status, status?.revision, finalScore, header.provenance, detailData]);
   const scoresByField = status?.scoresByField || {};
   const hasScoreBreakdown = !inactive && (Boolean(status?.hasAnyFeedback) || Object.keys(scoresByField).length > 0);
   const scoreItems = hasScoreBreakdown
@@ -313,7 +315,7 @@ export function CoffeeSampleCard({
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
                 <Text style={styles.notesBoxText}>{group.notes}</Text>
               </View>
-              <KeywordPillRow pills={detailData.flavourObservations.filter(observation => observation.sourceField === group.key)} scale={scale} />
+              <KeywordPillRow pills={detailData.flavourObservations.filter(observation => observation.sourceField === group.key)} scale={scale} style={{ marginTop: spacing.sm * scale }} />
             </View>) : <><View>
               <Text style={styles.sectionLabel}>Fragrance / Aroma Notes</Text>
               <View style={[styles.notesBox, { borderRadius: 10 * scale, marginTop: 6 * scale }]}>
@@ -393,9 +395,8 @@ export function CoffeeSampleCard({
                   { paddingHorizontal: 14 * scale, paddingVertical: 14 * scale },
                 ]}
               >
-                <Text style={styles.sectionLabel}>Final Score</Text>
+                <ScoreInformation heading="Final Score" paragraphs={[header.provenance]} {...scoreInformation} />
                 <Text style={[styles.finalScoreText, { marginTop: 2 * scale }]}>{finalScore == null ? '—' : finalScore.toFixed(2)}</Text>
-                {header.provenance ? <Text style={styles.sectionLabel}>{header.provenance}</Text> : null}
               </View>
             </>
           ) : null}

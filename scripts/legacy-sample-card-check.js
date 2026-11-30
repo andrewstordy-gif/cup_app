@@ -159,10 +159,11 @@ function load(relative) {
   const mod = new Module(file, module); mod.filename = file; mod.paths = Module._nodeModulePaths(path.dirname(file)); cache.set(file, mod);
   mod.require = request => {
     if (request === 'react') return react;
-    if (request === 'react-native') return { View: 'View', Pressable: 'Pressable', ScrollView: 'ScrollView', StyleSheet: { create: value => value } };
+    if (request === 'react-native') return { View: 'View', Pressable: 'Pressable', ScrollView: 'ScrollView', Modal: 'Modal', StyleSheet: { create: value => value } };
     if (request.endsWith('TypographyAuditText')) return { TypographyAuditText: 'Text' };
+    if (request.endsWith('full_page_button')) return { full_page_button: 'FullPageButton' };
     if (request.endsWith('AppIcon')) return { AppIcon: 'AppIcon' };
-    if (request.endsWith('IconButton')) return { IconButton: 'IconButton' };
+    if (request.endsWith('IconButton')) return { IconButton: 'IconButton', CloseButton: 'CloseButton' };
     if (request.endsWith('sessionDetails')) return { getProcessLabel: () => 'Washed (Wet)' };
     if (request.startsWith('.')) return load(path.relative(root, path.resolve(path.dirname(file), request + '.js')));
     return require(request);
@@ -280,7 +281,10 @@ async function main() {
   for (const label of ['Coffee name / Origin', 'Process', 'Fragrance / Aroma', 'General notes', 'Defect notes', 'Cup assessment', 'Roast notes', 'Final score']) assert(rendered.includes(label), label);
   assert.equal(findAll(tree, node => node.type === 'Text' && flatStyle(node.props.style).fontSize === 44 && node.props.children[0] === '86.00').length, 1, 'expanded final result remains 44pt, not the compact numeric token');
   assert(rendered.indexOf('Roast notes') < rendered.indexOf('Final score'));
-  assert(rendered.includes(saved().result.label), 'expanded Final score retains the full canonical label');
+  assert(!rendered.includes(saved().result.label), 'closed score information keeps long provenance off the card');
+  findButton('About this score').props.onPress(); render();
+  assert(strings(tree).includes(saved().result.label), 'full canonical label remains reachable on demand');
+  findButton('Done').props.onPress(); render();
   assert(!rendered.includes('UNCOMMITTED_SECRET'));
   findButton('Remove sample A1').props.onPress(); assert.equal(removes, 1); assert.equal(opens, 2, 'removal does not open tasting');
 
@@ -309,6 +313,7 @@ async function main() {
   props = { ...props, readSavedAssessment: () => Promise.resolve({ response: { notes: 'Recovered committed note' }, complete: false }) };
   retryButton.props.onPress(); render(); runEffects(); await flush(); render();
   assert(strings(tree).includes('Recovered committed note')); assert(!strings(tree).includes('Final score'));
+  assert.equal(findAll(tree, node => node.props?.accessibilityLabel === 'About this score').length, 0, 'draft has no score info control');
   props = { ...props, sessionId: null }; render(); runEffects(); assert(!strings(tree).includes('Recovered committed note'), 'unsaved/DRAFT read suppression clears loaded data');
 
   const maximum = saved(5); maximum.response.quality_ratings = Object.fromEntries(fields.map(key => [key, 40]));
@@ -317,7 +322,9 @@ async function main() {
   render(); runEffects(); await flush(); render();
   assert.equal(findAll(tree, node => node.props?.accessibilityLabel?.match(/^(Fragrance \/ Aroma|Flavour|Aftertaste|Acidity|Body|Balance|Overall): 10\.00$/)).length, 7);
   assert(strings(tree).includes('Total score: 100.00'), 'all longest values remain exact');
-  assert(strings(tree).includes(maximum.result.quality_scale_provenance.note), 'expanded extended-scale provenance is retained');
+  findButton('About this score').props.onPress(); render();
+  assert(strings(tree).includes(maximum.result.quality_scale_provenance.note), 'extended-scale provenance is reachable in score information');
+  findButton('Done').props.onPress(); render();
   const oldTotalCallback = probe(7).props.onTextLayout;
   for (const total of ['-20.00', '0.00', '-0.00']) {
     props = { ...props, readSavedAssessment: () => Promise.resolve({ ...maximum, result: { ...maximum.result, display_score: total } }) };
@@ -326,6 +333,9 @@ async function main() {
     const actual = probe(7); assert.equal(actual.props.children[0], total, `${total} is measured without losing signs/zero`);
     measureCurrent();
     assert(strings(tree).includes(`Total score: ${total}`));
+    findButton('About this score').props.onPress(); render();
+    assert(strings(tree).includes(maximum.result.label), 'zero/negative canonical explanation remains reachable');
+    findButton('Done').props.onPress(); render();
     const totalCell = findAll(tree, node => node.props?.accessibilityLabel === `Total score: ${total}`)[0];
     assert(totalCell.props.style.width >= 56, 'upright total retains its approved minimum for negative, zero and signed zero');
     const totalBox = findAll(totalCell, node => flatStyle(node.props?.style).borderWidth === 1)[0];
@@ -410,13 +420,31 @@ async function main() {
   const canonicalView = legacyCardPresentation(rich);
   for (const check of canonicalView.checks) assert(textValues(byTitle('Cup assessment')).includes(check.value));
   assert(textValues(byTitle('Final score')).includes(rich.result.display_score));
-  assert(textValues(byTitle('Final score')).includes(rich.result.label));
+  assert(!textValues(byTitle('Final score')).includes(rich.result.label));
+  findButton('About this score').props.onPress(); render();
+  assert(strings(tree).includes(rich.result.label), 'exact canonical final label reachable on demand');
+  findButton('Done').props.onPress(); render();
   assert(!strings(tree).includes('RECOVERY_')); assert.equal(JSON.stringify(rich), savedBytes, 'presentation leaves all response/result/recovery bytes untouched');
   assert.equal(richReads, 1, 'notes/icons/pills add no repository calls');
 
+  // All dismissals and lifetime boundaries execute the real shared dialog.
+  for (const dismissal of ['Done', 'Close score information', 'Dismiss score information', 'native-back']) {
+    findButton('About this score').props.onPress({ stopPropagation() {} }); render();
+    assert.equal(findAll(tree, node => node.type === 'Modal').length, 1);
+    assert(findAll(tree, node => node.type === 'ScrollView' && flatStyle(node.props.style).flexShrink === 1).length, 'explanation has a shrinkable scroll body');
+    if (dismissal === 'native-back') findAll(tree, node => node.type === 'Modal')[0].props.onRequestClose();
+    else findButton(dismissal).props.onPress({ stopPropagation() {} });
+    render(); assert.equal(findAll(tree, node => node.type === 'Modal').length, 0);
+    assert(!strings(tree).includes(rich.result.label));
+  }
+  findButton('About this score').props.onPress(); render();
+  findButton('Collapse sample A1').props.onPress(); render();
+  findButton('Expand sample A1').props.onPress(); render();
+  assert.equal(findAll(tree, node => node.type === 'Modal').length, 0, 'collapse/reopen never revives information');
+  findButton('About this score').props.onPress(); render();
   const lateRich = deferred();
   props = { ...props, refreshKey: 'refresh-rich', readSavedAssessment: () => lateRich.promise };
-  render(); runEffects(); await flush();
+  render(); assert.equal(findAll(tree, node => node.type === 'Modal').length, 0, 'snapshot replacement immediately suppresses old information'); runEffects(); await flush();
   for (const secret of ['Floral floral', 'Phenolic · Cups', 'Flat dull roast', '#E61E8A']) assert(!strings(tree).includes(secret), 'new context hides previous note/pill/defect during loading');
   props = { ...props, sample: { ...props.sample, id: 'new-sample' }, readSavedAssessment: () => Promise.resolve({ response: { notes: 'Plain draft note' }, complete: false }) };
   render(); runEffects(); await flush(); render();

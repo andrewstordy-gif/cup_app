@@ -8,6 +8,13 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ---
 
+## [2026-11-30] — Codex PM/Release Manager
+
+- UI-SCORE-INFO-001 moves full Legacy and CVA scoring explanations into a shared
+  on-demand information dialog, preserving visible totals, count/adaptation
+  qualifiers and historical/unsupported CVA warnings. CVA saved-note descriptor
+  pills gain the same gap below their notes as Legacy. No scoring or data change.
+
 ## [2026-11-24] — Codex PM/Release Manager
 
 - UI-LEGACY-009 aligns expanded Legacy sample drawers with the approved design:
