@@ -28,6 +28,11 @@
 
 ## Handoff / review / DoD / release
 
+### Owner Stage1 checkpoint — 30 November
+
+- Andrew reported **yes i see a box with "No notes saved yet"..** on the same first Legacy card after current main044a067/Metro46022 handoff. **PASS — empty General notes box visibly present.** This is owner physical appearance evidence for that observation only, not full-stage acceptance, loading/error behavior, NFC or VoiceOver certification.
+- Populated note/pill preservation owner check remains pending; PM is asking the next single step. **Later consistency stages remain held until that populated check.** No source/test/build/release/Metro/device rerun or operation accompanies this evidence-only update.
+
 ### Protected integration / exactpostmerge evidence
 
 - [PR33](https://github.com/andrewstordy-gif/cup_app/pull/33) merged exact final head **3a867f072939327df582fc19cd23687c35c811de** into unchanged live main **dea72c9a12226575f878d7b81f122fcd0411e36e**. Final task-only delta from tested1636d35 leaves source/tests/guide/changelog unchanged. Connected PR metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentd55b6fe and executed scoped gates supply software approval.
