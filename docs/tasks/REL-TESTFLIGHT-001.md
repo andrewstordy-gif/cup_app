@@ -146,6 +146,14 @@ Separate numbering starts here for Andrew's Legacy-form test. The exact Legacy t
 - **Source:** Andrew, 19 November 2026: “The score sheet and the cupping details screen is not great.”
 - **Disposition:** Record dissatisfaction with Legacy score-sheet and cupping-details presentation alongside the more specific card/text feedback above. Exact screen references and desired changes remain to be established in design review; do not infer a scoring-calculation defect.
 
+### TF-LEG-006 — Legacy scores populate slowly after the form opens
+
+- **Source:** Andrew, 30 November 2026, supplied `ScreenRecording_11-30-2026 12.MP4` and reported: “It takes a long time for the scores to populate.” Explicit instruction: feedback only, does not need fixing now.
+- **Reported experience:** Opening the Legacy tasting form is followed by a noticeable wait before saved scores populate. Treat form opening and subsequent score population as separate latency stages; do not assume a scoring, persistence or data-loss defect.
+- **Attachment:** `/Users/andrewstordy/Downloads/ScreenRecording_11-30-2026 12.MP4`, local file present (4,336,634 bytes). Video itself is not committed or durably hosted by this record. No frame inspection or elapsed-time measurement has been performed for this intake; the observation is Andrew's report, not an independently timed diagnosis.
+- **Current test context:** iPhone13mini, reviewed Debug development client0.1.0(5), served main53d3c907 through Metro after REL-DEV-002 reconnection. This is a development-build observation, not a fresh TestFlight test; exact clip scenario, sample count, warm/cold launch and read timings remain unmeasured.
+- **Disposition:** Recorded for later performance triage, related to TF-FB-006 but specific to Legacy score population. No fix or new performance task started; do not expand UI-SCORE-INFO-001 or change loading, score calculation or save semantics in response. SPRINT-001's later measurement slot may assess it when reached, subject to Andrew's requested deferral.
+
 ## Cross-form field-test feedback — collected 19 November 2026
 
 ### TF-CROSS-001 — Coffee beans for the sample-completion animation
