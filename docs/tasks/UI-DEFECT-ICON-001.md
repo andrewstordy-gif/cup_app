@@ -28,6 +28,11 @@
 
 ## Implementation / review / Definition of Done / release
 
+### Release preparation
+
+- Clean task yielded with durable independent PASS **5afb8311cd9966da450b490af912925ae3661f06** for source **8cdcbc8521129dd3fa45fb5a8f6457e443d25f2d**, authordocsc335b92; conditional PM go fulfilled. Current remote main **6b63638592bc4eddb4c18e95f963702257acdbb7** unchanged. Release Manager edits scoped changelog/task only; reviewed source/probe/guide unchanged.
+- Required prospective/exactpost gates: Legacy+CVA existing card probes, defect-dialog-reachability and explicit candidate JS bundle. No inherited failures reported by author/reviewer; no unrelated DB/NFC/native/data/device/server operations. Owner both-form icon appearance remains pending after PM normalmain/Metro46022 refresh.
+
 Implementation complete at source8cdcbc8521129dd3fa45fb5a8f6457e443d25f2d; independent review/integration pending.
 
 ### Author handoff
