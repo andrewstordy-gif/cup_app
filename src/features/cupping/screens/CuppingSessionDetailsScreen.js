@@ -528,7 +528,7 @@ export function CuppingSessionDetailsScreen({
             setIsSessionDirty(true);
           }
         }
-        setScanStatusMessage("Loaded saved session.");
+        setScanStatusMessage("");
       } catch (error) {
         void logAppError({
           screen: "CuppingSessionDetails",
@@ -2314,10 +2314,8 @@ export function CuppingSessionDetailsScreen({
             </Pressable> : null}
         </View>
 
-        {sessionId && !ownsSavedSetup ? <Text style={styles.scanStatusText}>{setupAccess?.sessionId === sessionId
-          ? setupAccess.failed ? "Local ownership could not be checked. Session setup is unavailable; reopen the session to retry."
-          : setupAccess.isLocalCreator && setupAccess.started ? "Tasting has already begun, so session setup is read-only. You can still review available tasting assessments."
-          : "Session setup is read-only on this profile. You can still open available tasting assessments."
+        {sessionId && !ownsSavedSetup && (setupAccess?.sessionId !== sessionId || setupAccess.failed) ? <Text style={styles.scanStatusText}>{setupAccess?.sessionId === sessionId
+          ? "Local ownership could not be checked. Session setup is unavailable; reopen the session to retry."
           : "Checking local session ownership…"}</Text> : null}
         {draftRemoval ? <Text style={styles.scanStatusText}>{draftRemoval.phase==='verified'
           ? 'Removal is verified but not saved. Press REMOVE SAMPLE to retry saving; no cup write is needed.'
