@@ -1,6 +1,6 @@
 # UI-DEFECT-PILLS-001 — Compact grey defect pills on both cards
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner bean/roast pill appearance pending. Andrew approved compact-grey-defect-card.html and explicitly requested applying smaller grey defect pills to BOTH CVA and Legacy cards. Small owner-checked stages remain in force.
+- **Status:** Protected PR36 merged; exactpostmerge software PASS,30 November2026. After-lunch owner bean/roast pill appearance pending. Andrew approved compact-grey-defect-card.html and explicitly requested applying smaller grey defect pills to BOTH CVA and Legacy cards. Small owner-checked stages remain in force.
 - **Objective:** Identical shared neutral compact presentation for recorded bean and roast defects: grey filled pills, smaller labels/icons, no separate large icon disc or outlined outer pill. Preserve full recorded label/cup text and existing icon meanings.
 - **Authority:** PRODUCT_SPEC §6.6 independent response/defect/scoring meaning; §6.8 local visibility and roles; UI_STYLE_GUIDE shared tokens/defect observations/accessibility. UI-DEFECT-ICON-002 owner-approved mock refinement. No technical NDEF/form/data contract change.
 - **Base/branch/worktree:** clean main/origin f2ae0afb09d9a0c258264ed8a5ca9ebc4833d154; codex/ui-defect-pills-001-compact-grey; output/worktrees/ui-defect-pills-001.
@@ -31,6 +31,13 @@ A load-only compile of pending-blind-card-check.js through its existing native-l
 Already matched: note surfaces/text, summary numeric treatment, circled information control; Stage1 Legacy core note boxes persist. Still different: outer card corners/borders, section padding/headings, identity and expanded final-score sizes, some affordances, and canonical CVA empty-note handling/source-context refresh. Defect pills will match after this task; the whole cards will not yet be identical. Retain true form differences (7vs8 qualities, distinct note sources and Legacy Cup assessment). Andrew's status question was answered candidly while this authorised stage continued.
 
 ## Handoff / review / DoD / release
+
+### Protected integration / exactpostmerge evidence
+
+- [PR36](https://github.com/andrewstordy-gif/cup_app/pull/36) merged exact final head **a3a38d6203b79feded0d052a5915bf8aec433c12** into unchanged live main **f2ae0afb09d9a0c258264ed8a5ca9ebc4833d154**. Final task-only delta from tested0c3072b preserved source/tests/guide/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not treated as approval. Durable independent4624b2e/executed assigned gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **d43c64e533d16f5e530bd5975ce4528ffd02a26e**, parentsf2ae0af/a3a38d6, tree **948a69db8658213257bc5e76b652d4b325f23373**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: **all five assigned probes PASS** (three core plus both edited-loader checks), explicit candidate-relative iOSJSbundle **PASS**, SHA256 **fb1065364e3a36c24925b3f447e3f2aed525d0495d0c45be6663e983b46c2b11**, identical to independent/prospective source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle under output/worktrees/ui-defect-pills-001-prospective/output/ui-defect-pills-001-release/postmerge-* and postmerge.jsbundle. No broader tests run.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified it may clean-sync normalmain/singleMetro46022reload only while owner at lunch; **no phone reopen or new stage**. Release Manager made no device/server/native/install/data/backup operation. Owner both-form bean/roast pill appearance remains pending after lunch. Remaining wholecard/CVA context/empty differences explicitly remain; no fullV1/VoiceOver/NFC/pilot claim. Taskbranch retains postmerge evidence; main holds premerge approval snapshot.
 
 ### Release preparation
 
