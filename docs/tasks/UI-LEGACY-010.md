@@ -1,6 +1,6 @@
 # UI-LEGACY-010 — Completed-session initial Legacy card expansion
 
-- **Status:** Prepared for PM approval,30 November2026; record committed before source edits. Owner requests Legacy cards default expanded in completed sessions like current CVA.
+- **Status:** PM approved89a6493 before source edits,30 November2026. Owner requests Legacy cards default expanded in completed sessions like current CVA.
 - **Authority:** PRODUCT_SPEC §6.6 form/source meaning, §6.8 local completion/identity/inactive rules; UI_STYLE_GUIDE separate expand versus open actions. Existing operating model/task template applies. No protocol/scoring/data contract changes.
 - **Objective:** Match CVA's mount-only initial expansion: Legacy accepts defaultExpanded=false, initializes useState(defaultExpanded), and receives existing isSessionComplete from the shared Session Details Legacy branch.
 - **Base/branch/worktree:** clean normalmain/origin5bdf765c05e5883c534eec915720dd67ba6e782f; codex/ui-legacy-010-complete-expansion; output/worktrees/ui-legacy-010.
@@ -19,4 +19,6 @@
 
 ## Handoff / evidence / review / DoD
 
-Preparation only: verified clean main/origin5bdf765 and current source difference (CVA has useState(defaultExpanded), Legacy useState(false); parent passes flag only to CVA). No source edits/tests yet; await explicit PM approval. Source/tests/bundle, required DoD PASS/N/A rationales, independent findings, changelog and prospective/PR/main/postmerge references follow implementation. Changelog intent: completed Legacy sessions initially show expanded sample details like CVA, while respecting manual toggles and inactive suppression.
+Record89a6493 approved before source. Implementation is exactly the optional Legacy default prop/state initializer and parent flag, plus declared existing tests. Actual mount/default/manual toggle/rerender/inactive tests preserve no-new-read behavior; local UI probe evaluates both real JSX flag bindings. Exact source/tests/bundle and independent/release evidence follow stable source. Changelog intent: completed Legacy sessions initially show expanded sample details like CVA, while respecting manual toggles and inactive suppression.
+
+Author handoff: exactly three runtime edits (optional Legacy prop, initializer, existing parent flag) implement the approved mount-only behavior. No effects/keys/status/permissions/read/callback/content/style changes. Existing Legacy tests cover omitted/false/true mount defaults, both default-flag transitions after manual choice, saved-status rerenders and inactive=true with zero reads/details; local UI test evaluates actual Legacy and CVA JSX bindings. Exact stable-source validation/bundle follows; independent review/release remain pending.

@@ -175,6 +175,22 @@ async function main() {
   // operational states; copy cleanup must not suppress actionable feedback.
   const details = fs.readFileSync(path.join(root, 'src/features/cupping/screens/CuppingSessionDetailsScreen.js'), 'utf8');
   const detailsAst = parse(details, { sourceType: 'module', plugins: ['jsx'] });
+  const expansionBindings = {};
+  function collectExpansionBindings(node) {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'JSXOpeningElement' && ['LegacySampleCard', 'CoffeeSampleCard'].includes(node.name.name)) {
+      expansionBindings[node.name.name] = node.attributes.find(attribute => attribute.name?.name === 'defaultExpanded')?.value?.expression;
+    }
+    for (const value of Object.values(node)) for (const child of Array.isArray(value) ? value : [value]) collectExpansionBindings(child);
+  }
+  collectExpansionBindings(detailsAst);
+  for (const name of ['LegacySampleCard', 'CoffeeSampleCard']) {
+    assert.equal(expansionBindings[name]?.type, 'Identifier'); assert.equal(expansionBindings[name].name, 'isSessionComplete');
+    for (const status of ['new', 'pending', 'in_progress', 'complete']) {
+      const actual = new Function('isSessionComplete', `return (${generate(expansionBindings[name]).code});`)(status === 'complete');
+      assert.equal(actual, status === 'complete', `${name} receives the same explicit session-completion default`);
+    }
+  }
   const footerExpressions = [];
   function collectFooter(node) {
     if (!node || typeof node !== 'object') return;

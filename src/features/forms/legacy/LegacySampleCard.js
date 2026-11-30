@@ -36,8 +36,8 @@ function DefectPills({ defects, scale }) {
 // Legacy has seven exact quarter-point marks, not CVA's eight integer ratings.
 export function LegacySampleCard({ sample, index, status, scale = 1, fontScale = 1,
   sessionId = null, refreshKey = null, readSavedAssessment, onPress, onRemove,
-  canRemove = false, showRemove = false, inactive = false }) {
-  const [expanded, setExpanded] = useState(false);
+  canRemove = false, showRemove = false, inactive = false, defaultExpanded = false }) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
   const [snapshot, setSnapshot] = useState(null);
   const [retry, setRetry] = useState(0);
   const [rowWidth, setRowWidth] = useState(0);
