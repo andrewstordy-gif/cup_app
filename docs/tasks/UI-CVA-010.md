@@ -1,6 +1,6 @@
 # UI-CVA-010 — Fresh current-context CVA card details
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner phone checkpoint pending. PM approved434fd77 and the explicit retry/readiness conditions before source implementation. This record assigns only detail freshness, not empty-box/layout work.
+- **Status:** Protected PR40 merged; exactpostmerge software PASS,30 November2026. Owner phone checkpoint pending. PM approved434fd77 and the explicit retry/readiness conditions before source implementation. This record assigns only detail freshness, not empty-box/layout work.
 - **Authority:** PRODUCT_SPEC §6.6 committed source/form meaning and §6.8 local revision/role/blind/inactive boundaries; FR-013/014/035; existing operating model and UI_STYLE_GUIDE quiet status patterns. No NDEF/scoring/schema change.
 - **Base/branch/worktree:** clean normalmain/origin cfc6c89a2478114f14c02ce30016f7aa363550a1; codex/ui-cva-010-detail-freshness; output/worktrees/ui-cva-010.
 - **Objective:** Never display obsolete notes, descriptor pills, defects or open score information after sample/session/committed status/revision/parent refresh/expansion eligibility changes or failed reads. Preserve all supported note sources and current form/permission meaning.
@@ -24,6 +24,13 @@
 - Durable independent PASS, prospective current-main required checks BEFORE protected head-matched PR integration, exactpostmerge checks. PM alone syncs normalmain/Metro/owner handoff; author does no push/main/native/device/data operation. Empty-note consistency/layout remains a separately checked next stage.
 
 ## Handoff / evidence / DoD
+
+### Protected integration / exactpostmerge evidence
+
+- [PR40](https://github.com/andrewstordy-gif/cup_app/pull/40) merged exact final head **158a0f1f92086c633f096fdb3f550266ba3119a9** into unchanged live main **cfc6c89a2478114f14c02ce30016f7aa363550a1**. Final task-only delta from testedc56841a preserved source/tests/guide/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independent69b142d/resolvedABA/executed assigned gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **838aec69d63240f5146a1c3f8653cbe7dbb7a99d**, parentscfc6c89/158a0f1, tree **3fe5b256a8d26a2740f5226690214b85a7438431**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: **all five assigned checks PASS** (CVA, Legacy, localUI, UI-onlyparity, pendingblind); explicit candidate-relative iOSJSbundle **PASS**, SHA256 **ee9ecb7beccf400d906eecb2d27e58633cb52f4c9d01133811f0588acc3efc30**, identical to independent/prospective source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle under output/worktrees/ui-cva-010-prospective/output/ui-cva-010-release/postmerge-* and postmerge.jsbundle; no broadSQLitematrix.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro refreshed; no device/server/native/install/data operation by Release Manager. Owner actual freshness/VoiceOver/NFC/fullV1 certification unverified. Existing three reader calls provide UI coherence for known refresh epochs, not SQL atomicity or unnotified external writer detection. Emptybox/layout stage remains separate after owner checkpoint. Taskbranch retains postmerge evidence; main holds premerge approval snapshot.
 
 ### Release preparation
 
