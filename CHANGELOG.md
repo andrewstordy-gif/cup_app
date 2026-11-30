@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-CARD-CONSISTENCY-006 keeps every note field supported by the trusted form
+  version visible in expanded sample drawers, with truthful empty/loading/failure
+  states and original saved text. Existing recorded descriptor pills stay visible;
+  unsupported fields are not invented. The standing rule is documented for future drawers.
+
 - UI-CARD-CONSISTENCY-005 aligns Legacy shared Defect notes with CVA: after
   roast observations and before Final score, preserving the original saved
   string. Dedicated roast notes and all other source fields remain distinct.

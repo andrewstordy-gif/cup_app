@@ -74,6 +74,7 @@ const cache = new Map();
 function compile(file, source) {
   const mod = new Module(file, module); mod.filename = file; mod.paths = Module._nodeModulePaths(path.dirname(file));
   mod.require = request => {
+    if (request.endsWith('sampleNotePresentation')) return require(path.resolve(path.dirname(file), request));
     if (request === 'react') return react;
     if (request === 'react-native') return { View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', Modal: 'Modal',
       useWindowDimensions: () => ({ width: 390, height: 844, fontScale }), StyleSheet: { create: styles => styles } };
@@ -174,7 +175,7 @@ async function main() {
   // controls, and inactive/blind transitions cannot retain old data in probes.
   reset(); parent = true; let opened = 0, removed = 0;
   const ratings = { Fragrance: 8, Aroma: 7, Flavour: 9, Aftertaste: 8, Acidity: 7, Sweetness: 8, Mouthfeel: 7, Overall: 8 };
-  props = { sessionId: 'session', refreshKey: 0, detailStatusState: 'ready', sample: { id: 'sample', sampleCode: 'A1', cupUUID: 'TAG', coffeeNameOrigin: 'A1', identityHidden: true }, index: 0,
+  props = { formPin: { f: 1, ...require('../src/features/forms/contract').resolveForm('ndef4-r1', 1).identity }, sessionId: 'session', refreshKey: 0, detailStatusState: 'ready', sample: { id: 'sample', sampleCode: 'A1', cupUUID: 'TAG', coffeeNameOrigin: 'A1', identityHidden: true }, index: 0,
     status: { scoresByField: ratings, hasAnyFeedback: true, finalScore: '88.75' }, scale: 0.58, onOpenSample: () => opened++, onRemove: () => removed++, canRemove: true, showRemove: true };
   render(); runEffects(); await flush(); defer = true; measure();
   assert(json(tree).includes('Fragrance: 8.00')); assert(!json(tree).includes('SECRET_COFFEE')); assert.equal(reads, 0, 'collapsed row adds no persistence read');
@@ -293,10 +294,12 @@ async function main() {
   ] } };
   render(); runEffects(); await flush(); render();
   const canonicalPills = all(tree, node => node.type === 'KeywordPillRow');
-  assert.equal(canonicalPills.length, 2);
-  for (let i = 0; i < canonicalPills.length; i++) {
-    assert.equal(style(canonicalPills[i].props.style).marginTop, 10 * props.scale, 'canonical CVA notes-to-pill gap matches Legacy spacing.sm layout gap');
-    assert.deepEqual(canonicalPills[i].props.pills, [noteObservations[i]], 'spacing change preserves exact per-source recorded descriptors');
+  assert.equal(canonicalPills.length, 7);
+  const populatedPills = canonicalPills.filter(row => row.props.pills.length);
+  assert.equal(populatedPills.length, 2);
+  for (let i = 0; i < populatedPills.length; i++) {
+    assert.equal(style(populatedPills[i].props.style).marginTop, 10 * props.scale, 'canonical CVA notes-to-pill gap matches Legacy spacing.sm layout gap');
+    assert.deepEqual(populatedPills[i].props.pills, [noteObservations[i]], 'spacing change preserves exact per-source recorded descriptors');
   }
   assert.equal(textNodes('Floral note.').length, 1); assert.equal(textNodes('Apple note.').length, 1);
   for (const selected of [true, false]) {
@@ -401,7 +404,7 @@ async function main() {
       props = { ...base, defaultExpanded: true, status: { ...base.status, canonicalCva } };
       const beforeReads = reads; render(); assert.equal(textNodes('Defect notes').length, 0, 'description is hidden until current batch succeeds'); await settleDetails();
       const present = typeof description === 'string' && description.trim().length > 0;
-      assert.equal(textNodes('Defect notes').length, present ? 1 : 0);
+      assert.equal(textNodes('Defect notes').length, 1); if (!present) assert(textNodes('No notes saved yet.').length > 0);
       if (present) {
         assert.equal(textNodes(description).length, 1, 'saved description bytes displayed unchanged');
         const sections = all(tree, node => node.type === 'View' && all(node, child => child.type === 'Text' && child.props.children[0] === 'Defect notes').length && all(node, child => child.type === 'Text' && child.props.children[0] === description).length);
@@ -414,6 +417,60 @@ async function main() {
       }
       assert.equal(reads - beforeReads, 3, 'Defect notes adds no read'); assert.equal(JSON.stringify(source), beforeBytes);
     }
+  }
+  // Actual card: every pin-supported note is present, including optional
+  // category capture; unknown/older pins never borrow current fields.
+  const { canonicalize, sha256 } = require('../src/features/forms/contract/canonical');
+  const { NOTES } = require('../src/features/cupping/data/cvaResponse');
+  const pinFor = name => { const manifest = require(`../src/features/forms/contract/manifests/${name}.json`);
+    return { f: 1, form_key: manifest.form_key, form_version: manifest.form_version, form_hash: sha256(canonicalize(manifest)) }; };
+  const versions = [['cva-v1', 6], ['cva-v1.1', 7], ['cva-v2', 8], ['cva', 8]];
+  detailRead = null; noteObservations = []; savedDefects = {};
+  for (const [name, expected] of versions) {
+    for (const blank of ['', ' \n\t ']) {
+      reset(); noteObservations = []; props = { ...base, formPin: pinFor(name), defaultExpanded: true,
+        status: { ...base.status, noteGroups: [...Object.entries(NOTES).map(([key, label]) => ({ key, label: `${label} notes`, notes: blank })),
+          { key: 'general_affective_notes', label: 'General tasting notes', notes: name.startsWith('cva-v1') ? 'UNSUPPORTED_GENERAL' : blank },
+          { key: 'invented', label: 'UNSUPPORTED_LABEL', notes: 'UNSUPPORTED_TEXT' }] } };
+      const beforeReads = reads; render(); assert.equal(textNodes('No notes saved yet.').length, 0);
+      await settleDetails(); assert.equal(textNodes('No notes saved yet.').length, expected);
+      assert(!json(tree).includes('UNSUPPORTED_'));
+      assert(all(tree, node => node.type === 'KeywordPillRow').every(row => row.props.pills.length === 0));
+      assert.equal(reads - beforeReads, 3);
+    }
+  }
+  reset(); savedDefects = {}; noteObservations = [];
+  props = { ...base, defaultExpanded: true, formPin: pinFor('cva-v1.1'), status: { ...base.status, canonicalCva: false } };
+  render(); await settleDetails(); assert.equal(textNodes('No notes saved yet.').length, 3, 'historical summary retains its two sources and supported shared defect');
+  assert(all(tree, node => node.type === 'KeywordPillRow').every(row => row.props.pills.length === 0));
+  for (const canonicalCva of [true, false]) {
+    reset(); const recorded = { keyword: 'independently saved apple', sourceField: canonicalCva ? 'fragrance_aroma' : 'Fragrance', colour: '#66BB6A' };
+    noteObservations = [recorded]; props = { ...base, defaultExpanded: true, status: { ...base.status, canonicalCva, noteGroups: [] } };
+    render(); await settleDetails();
+    const preserved = all(tree, node => node.type === 'KeywordPillRow').flatMap(row => row.props.pills);
+    assert.deepEqual(preserved, [recorded], 'empty note text cannot hide independently saved source-matched descriptors');
+  }
+  reset(); noteObservations = [];
+  const filledGroups = Object.entries(NOTES).map(([key, label]) => ({ key, label: `${label} notes`, notes: `  ${key} saved.\nSecond line.  ` }));
+  filledGroups.push({ key: 'general_affective_notes', label: 'General tasting notes', notes: '  Mixed general source.  ' });
+  filledGroups.forEach(Object.freeze); Object.freeze(filledGroups);
+  const filledBytes = JSON.stringify(filledGroups);
+  props = { ...base, defaultExpanded: true, status: { ...base.status, noteGroups: filledGroups } };
+  savedDefects = { latest: { defectDescription: '  Separate shared defect source.  ' } };
+  render(); await settleDetails(); for (const group of filledGroups) assert.equal(textNodes(group.notes).length, 1);
+  assert.equal(textNodes(savedDefects.latest.defectDescription).length, 1); assert.equal(textNodes('No notes saved yet.').length, 0);
+  assert.equal(JSON.stringify(filledGroups), filledBytes);
+  // Equal pin objects are stable; changed pin synchronously removes private
+  // notes and information, including return to A before B can settle.
+  const stableReads = reads; props = { ...props, formPin: { ...base.formPin } }; render(); runEffects(); await flush(); render(); assert.equal(reads, stableReads);
+  const latePin = deferred(); detailRead = () => latePin.promise;
+  props = { ...props, formPin: pinFor('cva-v1') }; render(); assert(!json(tree).includes('Separate shared defect source')); runEffects(); await flush();
+  props = { ...props, formPin: base.formPin }; render(); assert(!json(tree).includes('Mixed general source')); assert.equal(textNodes('No notes saved yet.').length, 0);
+  detailRead = null; runEffects(); await flush(); render(); assert.equal(textNodes('  Mixed general source.  ').length, 1);
+  latePin.resolve({}); await flush(); render(); assert.equal(textNodes('  Mixed general source.  ').length, 1);
+  for (const formPin of [null, { ...base.formPin, form_hash: 'unknown' }]) {
+    props = { ...props, formPin, status: { ...base.status, noteGroups: [] } }; render(); await settleDetails();
+    assert.equal(textNodes('No notes saved yet.').length, 0, 'unknown pin gains no current note skeleton');
   }
   console.log('PASS CVA header saved/draft/count1/2/5/8/fallback/warnings/provenance/inactive/controls plus compact summary: two-decimal display-only1–9, immutable/per-item fill, exact default ScoreRow parity, actual parent opt-in/inactive/blind masking, native rotatedW/H bounds,48/56minimums, queued released-event/stale callbacks and normal/enlarged geometry. Software only; owner-phone acceptance pending.');
 }

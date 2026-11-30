@@ -484,14 +484,22 @@ context. Use quiet loading/unavailable feedback while refreshing or after a
 failed read, never old notes or a false empty state. Child read failure can
 retry by closing/reopening the card; unavailable parent status requires
 reopening the session or its existing refresh route. Header policy/warnings
-and note source categories stay unchanged; this does not add empty note boxes.
+and note source categories stay unchanged.
 Canonical CVA note groups keep spacing.sm between the note surface and their
 source-matched pills, matching the Legacy drawer; layout scale applies to this
 gap, never to typography.
-Active expanded Legacy cards retain both core Fragrance / Aroma and General
-notes surfaces even when empty. A successful current saved read may show
-`No notes saved yet.`; loading and unavailable states must be labelled as such,
-never misrepresented as empty. Derive no descriptor pills from placeholders.
+All expandable cupping drawers retain every notes field supported by their
+trusted pinned form, even when empty. This standing rule applies to future
+drawers as well as both sample cards. Only a successful current saved read may
+show `No notes saved yet.` for missing/empty/whitespace-only text; loading and
+unavailable remain distinct, never falsely empty. Preserve original nonempty
+saved text, source attribution and current privacy guards. Derive no descriptor
+pills from placeholders and introduce no field unsupported by the pinned form.
+CVA canonical drawers use their supported affective categories and general/shared
+defect notes; historical summaries keep only their supported sources. Legacy
+keeps aroma, general, shared defect and dedicated roast notes separate where
+supported. Shared Defect notes remains neutral after roast observations and
+before Final score. An unavailable/unknown form must not borrow active fields.
 Legacy note surfaces now match the CVA reference: `text_secondary_body` (15/600,
 inkSoft), letter spacing 0, panel background, padding 12 and radius 10×layout scale.
 Apply this only to note summaries, including existing saved Defect/Roast notes;

@@ -87,11 +87,12 @@ async function uiChecks(){
  const code=node=>require('@babel/generator').default(node).code;
  for(const name of ['LegacySampleCard','CoffeeSampleCard']){const binding=tree=>find(tree,n=>n.type==='JSXOpeningElement'&&n.name?.name===name),now=binding(currentRender),old=binding(priorRender),copy=binding(normalized);const attr=(node,key)=>node.attributes.find(a=>a.name?.name===key);let opened=0;const sample={id:'fixture',cupUUID:'tag',localRemoval:{canRemove:true}},deps={sample,index:0,samples:[sample],lockOperationRef:{current:null},isRemovingParticipantSample:false,isCompletingSession:false,canEditSessionSetup:true,showInProgressFooter:false,isSessionDirty:false,onOpenSample(){opened++;},requestSetupExit:fn=>fn(),savedSessionIdRef:{current:S},sampleStatusById:{},handleOpenEditSheet(){opened++;}};
   for(const key of ['canRemove','showRemove',...(name==='CoffeeSampleCard'?['onEditSample']:[])]){const actual=attr(now,key),original=attr(old,key);assert.equal(evaluate(actual.value.expression,{...deps,sessionStatusBadgeLabel:'Draft'}),key==='onEditSample'?undefined:false,'DRAFT appearance grants no deferred action');for(const status of ['Pending','In Progress','Complete']){const a=evaluate(actual.value.expression,{...deps,sessionStatusBadgeLabel:status}),b=evaluate(original.value.expression,{...deps,sessionStatusBadgeLabel:status});assert.equal(typeof a,typeof b);if(typeof a!=='function')assert.equal(a,b);else a();}attr(copy,key).value=JSON.parse(JSON.stringify(original.value));}
+  const pinFixture={formKey:'fixture',formVersion:'version',formHash:'hash'};assert.strictEqual(evaluate(attr(now,'formPin').value.expression,{sessionForm:pinFixture}),pinFixture,'existing trusted pin forwarded unchanged');
   assert.equal(evaluate(attr(now,name==='LegacySampleCard'?'onPress':'onOpenSample').value.expression,{...deps,sessionStatusBadgeLabel:'Draft'}),undefined,'DRAFT cannot open tasting');
   if(name==='LegacySampleCard'){
    // UI-LEGACY-002 adds display-only saved-response inputs. Assert each exact
    // binding before excluding only those four additions from historical parity.
-   const expected={sessionId:"sessionStatusBadgeLabel === 'Draft' ? null : sessionId",refreshKey:'presentationRevision',fontScale:'fontScale',readSavedAssessment:'getLegacyResponse',defaultExpanded:'isSessionComplete'};
+   const expected={formPin:'sessionForm',sessionId:"sessionStatusBadgeLabel === 'Draft' ? null : sessionId",refreshKey:'presentationRevision',fontScale:'fontScale',readSavedAssessment:'getLegacyResponse',defaultExpanded:'isSessionComplete'};
    for(const [key,expression] of Object.entries(expected)){
     assert.equal(now.attributes.filter(attribute=>attribute.name?.name===key).length,1,`exactly one Legacy ${key} binding`);
     assert.equal(attr(old,key),undefined,`Legacy ${key} is an intentional addition`);
@@ -107,7 +108,7 @@ async function uiChecks(){
    copy.attributes=copy.attributes.filter(attribute=>!Object.hasOwn(expected,attribute.name?.name));
   }
   if(name==='CoffeeSampleCard'){
-   const expected={sessionId:"sessionStatusBadgeLabel === 'Draft' ? null : sessionId",refreshKey:'presentationRevision',detailStatusState:'cvaDetailStatusState'};
+   const expected={formPin:'sessionForm',sessionId:"sessionStatusBadgeLabel === 'Draft' ? null : sessionId",refreshKey:'presentationRevision',detailStatusState:'cvaDetailStatusState'};
    for(const [key,expression] of Object.entries(expected)){
     assert.equal(now.attributes.filter(attribute=>attribute.name?.name===key).length,1,`exactly one CVA ${key} binding`);
     assert.equal(attr(old,key),undefined,`CVA ${key} is an intentional addition`);

@@ -158,6 +158,7 @@ function load(relative) {
   if (cache.has(file)) return cache.get(file).exports;
   const mod = new Module(file, module); mod.filename = file; mod.paths = Module._nodeModulePaths(path.dirname(file)); cache.set(file, mod);
   mod.require = request => {
+    if (request.endsWith('sampleNotePresentation')) return require(path.resolve(path.dirname(file), request));
     if (request === 'react') return react;
     if (request === 'react-native') return { View: 'View', Pressable: 'Pressable', ScrollView: 'ScrollView', Modal: 'Modal', StyleSheet: { create: value => value } };
     if (request.endsWith('TypographyAuditText')) return { TypographyAuditText: 'Text' };
@@ -207,7 +208,7 @@ function deliverPooled(handler, width, height = 16) {
 async function main() {
   let reads = 0, opens = 0, removes = 0;
   const first = deferred();
-  props = { sample: { id: 'sample-a', sampleCode: 'A1', coffeeNameOrigin: 'Test Coffee' }, index: 0,
+  props = { formPin: { f: 2, ...resolveForm(PROFILE, 2).identity }, sample: { id: 'sample-a', sampleCode: 'A1', coffeeNameOrigin: 'Test Coffee' }, index: 0,
     status: { hasAnyFeedback: true }, sessionId: 'session-a', refreshKey: 0, scale: 0.58,
     onPress: () => opens++, onRemove: id => { assert.equal(id, 'sample-a'); removes++; }, canRemove: true, showRemove: true,
     readSavedAssessment: () => { reads++; return first.promise; } };
@@ -452,37 +453,37 @@ async function main() {
   render(); runEffects(); await flush(); render();
   lateRich.resolve(rich); await flush(); render();
   assert(strings(tree).includes('Plain draft note')); assert(!strings(tree).includes('Floral floral')); assert(!strings(tree).includes('Final score'));
-  assert(!strings(tree).includes('Roast notes'), 'missing source never creates roast placeholder or invented note');
+  assert(textValues(byTitle('Roast notes')).includes('No notes saved yet.'), 'supported empty roast source remains visible');
   props = { ...props, inactive: true }; render(); runEffects(); assert(!strings(tree).includes('Plain draft note'));
   // Stage1: persistent core notes with truthful current-read placeholders.
   props = { ...props, inactive: false };
-  const noteTitles = ['Fragrance / Aroma', 'General notes'];
+  const noteTitles = ['Fragrance / Aroma', 'General notes', 'Roast notes', 'Defect notes'];
   const noteTexts = () => noteTitles.map(title => textValues(byTitle(title)).slice(1));
   for (const response of [null, {}, { aroma_qualities: '', notes: '' }, { aroma_qualities: '  \n ', notes: '\t ' }]) {
     let emptyReads = 0;
     const snapshot = { response, complete: false, recoveryDraft: { notes: 'UNSAVED_APPLE', aroma_qualities: 'UNSAVED_FLORAL' } };
     const beforeBytes = JSON.stringify(snapshot);
     props = { ...props, readSavedAssessment: () => { emptyReads++; return Promise.resolve(snapshot); } };
-    render(); assert.deepEqual(noteTexts(), [['Loading saved notes…'], ['Loading saved notes…']], 'both note sections persist while current read is in flight');
+    render(); assert.deepEqual(noteTexts(), Array(4).fill(['Loading saved notes…']), 'both note sections persist while current read is in flight');
     assert(!strings(tree).includes('No notes saved yet.'));
     runEffects(); await flush(); render();
-    assert.deepEqual(noteTexts(), [['No notes saved yet.'], ['No notes saved yet.']], 'only a successful current read establishes empty supported fields');
+    assert.deepEqual(noteTexts(), Array(4).fill(['No notes saved yet.']), 'only a successful current read establishes empty supported fields');
     for (const title of noteTitles) assert.equal(findAll(byTitle(title), node => node.type === 'View' && /^#[0-9a-f]{6}$/i.test(flatStyle(node.props?.style).backgroundColor)).length, 0, 'empty placeholders generate no coloured descriptor pills');
     assert(!strings(tree).includes('UNSAVED_')); assert.equal(JSON.stringify(snapshot), beforeBytes); assert.equal(emptyReads, 1);
   }
   const pendingEmpty = deferred(); let attempts = 0;
   props = { ...props, readSavedAssessment: () => ++attempts === 1 ? pendingEmpty.promise : Promise.resolve({ response: { aroma_qualities: 'Floral retry note', notes: 'Apple retry note' }, complete: false }) };
   render(); runEffects(); await flush(); render();
-  assert.deepEqual(noteTexts(), [['Loading saved notes…'], ['Loading saved notes…']]);
+  assert.deepEqual(noteTexts(), Array(4).fill(['Loading saved notes…']));
   pendingEmpty.reject(Error('PRIVATE_READ_ERROR')); await flush(); render();
-  assert.deepEqual(noteTexts(), [['Saved notes unavailable.'], ['Saved notes unavailable.']], 'failed read is not presented as empty');
+  assert.deepEqual(noteTexts(), Array(4).fill(['Saved notes unavailable.']), 'failed read is not presented as empty');
   assert(strings(tree).includes('Saved assessment unavailable.')); assert(!strings(tree).includes('PRIVATE_READ_ERROR')); assert(!strings(tree).includes('No notes saved yet.'));
   findAll(tree, node => node.type === 'Pressable' && strings(node).includes('Retry'))[0].props.onPress(); render();
-  assert.deepEqual(noteTexts(), [['Loading saved notes…'], ['Loading saved notes…']], 'retry hides failed or stale notes immediately');
+  assert.deepEqual(noteTexts(), Array(4).fill(['Loading saved notes…']), 'retry hides failed or stale notes immediately');
   runEffects(); await flush(); render();
   assert(noteTexts()[0].includes('Floral retry note')); assert(noteTexts()[1].includes('Apple retry note')); assert.equal(attempts, 2);
   props = { ...props, sessionId: null }; render(); runEffects();
-  assert.deepEqual(noteTexts(), [['Saved notes unavailable.'], ['Saved notes unavailable.']], 'no current read context cannot certify an empty saved field');
+  assert.deepEqual(noteTexts(), Array(4).fill(['Saved notes unavailable.']), 'no current read context cannot certify an empty saved field');
   assert.equal(attempts, 2, 'unavailable context adds no read');
   findButton('Collapse sample A1').props.onPress(); render();
   assert.equal(sections().length, 0, 'collapsed cards retain note suppression');
@@ -501,9 +502,9 @@ async function main() {
     const beforeBytes = JSON.stringify(snapshot); freeze(snapshot); let descriptionReads = 0;
     props = { ...props, inactive: false, defaultExpanded: true, sessionId: 'description-session',
       readSavedAssessment: () => { descriptionReads++; return Promise.resolve(snapshot); } };
-    render(); assert(!strings(tree).includes('Defect notes')); runEffects(); await flush(); render();
+    render(); assert(textValues(byTitle('Defect notes')).includes('Loading saved notes…')); runEffects(); await flush(); render();
     const present = typeof description === 'string' && description.trim().length > 0;
-    assert.equal(Boolean(byTitle('Defect notes')), present);
+    assert(byTitle('Defect notes')); if (!present) assert(textValues(byTitle('Defect notes')).includes('No notes saved yet.'));
     if (present) {
       assert(textValues(byTitle('Defect notes')).includes(description), 'original multiline whitespace bytes preserved');
       assert(!strings(byTitle('Roast notes')).includes(description), 'shared description is not roast-attributed');
@@ -521,11 +522,38 @@ async function main() {
     assert.equal(JSON.stringify(snapshot), beforeBytes, 'all source values stay immutable');
   }
 
+  // All supported note sources retain exact bytes. Pin transitions cannot
+  // resurrect an earlier snapshot before the new request settles (A-B-A).
+  hooks = []; cursor = 0; effects = []; stateQueue = [];
+  const currentPin = { f: 2, ...resolveForm(PROFILE, 2).identity };
+  const completeNotes = saved();
+  Object.assign(completeNotes.response, { aroma_qualities: '  Aroma\noriginal  ', notes: '  General original  ',
+    roast_level_note: '  Roast original  ', defect_description: '  Shared original  ' });
+  freeze(completeNotes); const completeBytes = JSON.stringify(completeNotes); let pinReads = 0; let pinReply = Promise.resolve(completeNotes);
+  const pinReader = () => { pinReads++; return pinReply; };
+  props = { ...props, inactive: false, defaultExpanded: true, sessionId: 'pin-session', formPin: currentPin, readSavedAssessment: pinReader };
+  render(); runEffects(); await flush(); render();
+  for (const [title, key] of [['Fragrance / Aroma', 'aroma_qualities'], ['General notes', 'notes'], ['Roast notes', 'roast_level_note'], ['Defect notes', 'defect_description']])
+    assert(textValues(byTitle(title)).includes(completeNotes.response[key]));
+  props = { ...props, formPin: { ...currentPin } }; render(); runEffects(); await flush(); render(); assert.equal(pinReads, 1, 'equal scalar pin does not reread');
+  const pendingPin = deferred(); pinReply = pendingPin.promise;
+  props = { ...props, formPin: { ...currentPin, form_hash: 'unsupported' } }; render(); runEffects(); await flush();
+  assert(!strings(tree).includes('Shared original')); assert(!strings(tree).includes('No notes saved yet.'));
+  props = { ...props, formPin: currentPin }; render(); assert(!strings(tree).includes('Shared original'), 'A-B-A cannot revive old A before effects');
+  assert(textValues(byTitle('Defect notes')).includes('Loading saved notes…'));
+  pinReply = Promise.resolve(completeNotes); runEffects(); await flush(); render(); assert(strings(tree).includes('Shared original'));
+  pendingPin.resolve({ response: { notes: 'B_LATE_PRIVATE' } }); await flush(); render(); assert(!strings(tree).includes('B_LATE_PRIVATE'));
+  assert.equal(JSON.stringify(completeNotes), completeBytes);
+  for (const formPin of [null, { ...currentPin, form_version: '2.0.0', form_hash: '2a0c0b02bf2bf2f9c5351d45d19c2083adea1dc704241af234ebca0f0c2440de' }]) {
+    props = { ...props, formPin }; render(); runEffects(); await flush(); render();
+    for (const title of ['Fragrance / Aroma', 'General notes', 'Roast notes', 'Defect notes']) assert(!byTitle(title), 'unknown/retired pins gain no current fields');
+  }
+
   // Match CVA's mount-only default; later props never override user toggles.
   for (const initial of [undefined, false, true]) {
     hooks = []; cursor = 0; effects = []; stateQueue = []; deferUpdaters = false;
     let mountReads = 0;
-    props = { sample: { id: 'initial', sampleCode: 'A1', coffeeNameOrigin: 'Initial sample' }, index: 0,
+    props = { formPin: { f: 2, ...resolveForm(PROFILE, 2).identity }, sample: { id: 'initial', sampleCode: 'A1', coffeeNameOrigin: 'Initial sample' }, index: 0,
       sessionId: 'initial-session', status: { hasAnyFeedback: true }, scale: 0.58,
       readSavedAssessment: () => { mountReads++; return Promise.resolve(saved(2)); }, defaultExpanded: initial };
     render(); runEffects(); await flush(); render();
