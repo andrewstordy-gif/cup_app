@@ -33,6 +33,12 @@
 - Durable independent PASS **d55b6fe96475cbb903f5c4e783794b525596f73a** covers finalsource **bf73ac398d4674f5c3ce1a53d88423a4ffe106da**/authordocs3d7d7c6; task clean/yielded, conditional PM go fulfilled. Fresh main **dea72c9a12226575f878d7b81f122fcd0411e36e** unchanged. Release Manager owns only scoped changelog/task edits, no source/probe/guide changes.
 - Proportionate prospective/exactpost gates: existing Legacy+CVA probes plus explicit candidate iOS JS bundle. No unrelated DB/NFC/native/data/device/server actions. Actual owner empty+populated appearance check remains prerequisite for later consistency stages; approved CVA visual direction retained.
 
+### Prospective validation / integration approval
+
+- Isolated prospective **1636d35271bc6e575ca09b388ad223a01f6361e6** validated before main changed against freshly fetched main **dea72c9a12226575f878d7b81f122fcd0411e36e**, an ancestor. Candidate/prospective merge tree both **621db665a13a0c4cf46323a8e1de735a786d0b4f**, no conflict/material source change.
+- Existing Legacy+CVA actual-component probes **both PASS** with verified Node22; explicit candidate-relative iOS JS bundle **PASS**, SHA256 **b187d969b6c1c5ab160b01b36ce9d566e4deffdf43e8d22e31b1b91de8348753**, matches independently reviewed source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle under prospective output/ui-card-consistency-002-release.
+- Software integration approval **PASS** after independentd55b6fe/no findings and exact scoped gates. DoD **PASS** software acceptance/meaningful updated tests/current relevant regressions/JSbundle, actual-source browser UX/accessibility review with limits, no unrelated changes, bounded guide, independent read/lifecycle/privacy review, clean history/handoffs/changelog. **N/A** native/radio/storage/schema/network/security-architecture changes and broader SQLite/NFC suites because no new reads/flow or such changes. Actual owner appearance/VoiceOver remains unverified and later-stage prerequisite; no pilot claim. Final task-only approval evidence must preserve source/tests/guide/changelog; protected exacthead/currentbase and exactpost gates remain mandatory.
+
 Implementation complete at source bf73ac398d4674f5c3ce1a53d88423a4ffe106da; independent review and integration pending.
 
 ### Author handoff
