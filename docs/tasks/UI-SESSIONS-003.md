@@ -1,6 +1,6 @@
 # UI-SESSIONS-003 — Remove generated list ordinals
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner phone checkpoint pending. PM approved recordffe2f3f before implementation.
+- **Status:** Protected PR46 merged; exactpostmerge software PASS,30 November2026. Owner phone checkpoint pending. PM approved recordffe2f3f before implementation.
 - **Authority:** Owner explicitly removes generated Session N labels from Sessions list. PRODUCT_SPEC §6.8 actual public session names/identity privacy and existing controls. UI-SESSIONS-002 Quiet rows works on phone at62c93fb; wider appearance approval still pending.
 - **Base/branch/worktree:** clean main/origin `62c93fb28ede36a56da57c02ca51b71f40a877c7`; `codex/ui-sessions-003-remove-ordinal`; `output/worktrees/ui-sessions-003`.
 - **Objective:** Remove generated ordinal row code from visual list, accessibility, search and delete dialog name; retain actual titles including a user name Session 1.
@@ -18,6 +18,13 @@
 6. Different-instance QA/UX/privacy/read-boundary review and proportionate actual-source narrow/enlarged visual check before Release Manager prospective current-main/protected head-matched PR and exact postmerge gates. PM coordinates owner checkpoint; no author main/push/Metro/native/device/data actions or physical certification.
 
 ## Audit / handoff
+
+### Protected integration / exactpostmerge evidence
+
+- [PR46](https://github.com/andrewstordy-gif/cup_app/pull/46) merged exact final head **ddac74f59c58a783dfc7f1fc0849d7a93eddf471** into unchanged live main **62c93fb28ede36a56da57c02ca51b71f40a877c7**. Final task-only delta from tested7f33e77 preserved source/probe/guide/changelog. Connected metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentaf100a7d/executed scoped gates supplied software approval.
+- Live protection enforced admins/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **162fd3f3558e3ed6a5e95f2c9fe98cec4221833a**, parents62c93fb/ddac74f, tree **4f2530b7919019d4b69949d8e3f59e4b879191cf**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: actual-screen/namevisibility/UI-onlyparity **all three PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **8073f8494a208fac74430ee0a64538b1cd2ebdcce344146b55e0d05d3185a57a**, identical to independent/prospective source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under output/worktrees/ui-sessions-003-prospective/output/ui-sessions-003-release/postmerge-* and postmerge.jsbundle; no broadSQLitematrix.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/Metro90548 refreshed; no native/install/data/device/server operation by Release Manager. Owner ordinal-removal appearance/interaction/VoiceOver/NFC/fullV1 unverified. Actual names and stored public Details codes preserved; taskbranch holds postmerge evidence, main premerge approval snapshot.
 
 ### Release preparation
 
