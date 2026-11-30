@@ -1,6 +1,6 @@
 # UI-DEFECT-ICON-001 — Shared Overdeveloped icon refinement
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner shared-icon appearance pending. Andrew now reports “legacy looks good” after the Stage2 handoff; this accepts his appearance checkpoint and authorises the next already-agreed shared-icon stage. Previous handoff had no independently observed fresh Metro bundle; record that source-load limit rather than inventing proof. A fresh main/phone handoff and icon appearance check follows this stage.
+- **Status:** Protected PR35 merged; exactpostmerge software PASS,30 November2026. Owner shared-icon appearance pending. Andrew now reports “legacy looks good” after the Stage2 handoff; this accepts his appearance checkpoint and authorises the next already-agreed shared-icon stage. Previous handoff had no independently observed fresh Metro bundle; retain that source-load limit rather than inventing proof. A fresh main/phone handoff and icon appearance check follows this stage.
 - **Owner feedback:** Screenshot `/Users/andrewstordy/Downloads/Screenshot 2026-11-30 at 12.18.18.png` shows Legacy Overdeveloped · Cup3 with large grey Od badge. Andrew clarified “i mean the icon for the over developed defect.” PM proposed a small flame-outline icon with full defect name retained; Andrew replied “make sure consistent with both forms.” Target is the ICON, not the label, explanation or scoring meaning. Earlier PM suggestion to alter row/explanation is not part of the requested correction.
 - **Objective:** Same neutral flame-outline glyph for Overdeveloped in Legacy and CVA wherever that defect is presented, with full accessible/readable Overdeveloped label. Existing bundled Ionicons is available; no dependency or external asset required. Preserve per-cup selections and observation-only/no-score semantics.
 - **Authority:** PRODUCT_SPEC §6.6 independent forms and observation meaning; UI_STYLE_GUIDE neutral defect icons/shared tokens, owner-selected CVA style; staged sequence in UI-CARD-CONSISTENCY-002/003. No scoring/protocol/schema change.
@@ -27,6 +27,13 @@
 6. PM sync normalmain and refresh existingMetro46022/current LAN. No reinstall or data action. Owner checks the previously criticised Legacy Overdeveloped icon and corresponding CVA icon; later styling stages await feedback. Existing appearance acceptance does not establish physical NFC, VoiceOver or fullV1 readiness.
 
 ## Implementation / review / Definition of Done / release
+
+### Protected integration / exactpostmerge evidence
+
+- [PR35](https://github.com/andrewstordy-gif/cup_app/pull/35) merged exact final head **2f09745bf0d5f8cdd6ba8d108ae96cff7b2a5140** into unchanged live main **6b63638592bc4eddb4c18e95f963702257acdbb7**. Final task-only delta from tested7c39312 preserved source/tests/guide/changelog. Connected PR metadata non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independent5afb831 and executed scoped gates supplied software approval.
+- Live protection enforced administrators/PRrule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead merge without bypass/directmainpush produced **f2ae0afb09d9a0c258264ed8a5ca9ebc4833d154**, parents6b636385/2f09745, tree **1ff801a792a8a6781a303c39e86bba1d42abd065**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: Legacy+CVA+defect-dialog-reachability **three probes PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **85864cbe65ed5b03191b7b95c8ef17048a2410130923b6942489e366abf177ff**, identical to independent/prospective source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle under output/worktrees/ui-defect-icon-001-prospective/output/ui-defect-icon-001-release/postmerge-* and postmerge.jsbundle; no unrelated suites.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified normalmain may be synced/existingMetro46022 refreshed. No device/server/native/install/data/backup operation by Release Manager. Owner both-form icon appearance/touch/VoiceOver still unverified; no fullV1/pilot claim. Evidence retained on task branch, main holds premerge approval snapshot; later work remains separately scoped.
 
 ### Release preparation
 
