@@ -53,7 +53,7 @@ assert.strictEqual(recordCvaSummaryMeasurement(measurement, 'old', 'quality-0:va
 
 // Execute actual parent/ScoreRow/new summary JSX, including queued functional
 // updates, cleanup and released native synthetic events. No native device claim.
-let hooks = [], cursor = 0, effects = [], queue = [], defer = false, fontScale = 1, reads = 0, noteObservations = [];
+let hooks = [], cursor = 0, effects = [], queue = [], defer = false, fontScale = 1, reads = 0, noteObservations = [], savedDefects = {};
 const react = {
   createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
   useState(initial) { const i = cursor++; if (!(i in hooks)) hooks[i] = initial;
@@ -76,9 +76,9 @@ function compile(file, source) {
     if (request === '@expo/vector-icons/AntDesign') return 'AntDesign';
     if (request.endsWith('KeywordPillRow')) return { KeywordPillRow: 'KeywordPillRow' };
     if (request.endsWith('sessionDetails')) return { getProcessLabel: () => 'Washed (Wet)' };
-    if (request.endsWith('DefectsSection')) return { BEAN_DEFECT_OPTIONS: [], ROAST_DEFECT_OPTIONS: [] };
+    if (request.endsWith('DefectsSection')) return { BEAN_DEFECT_OPTIONS: [], ROAST_DEFECT_OPTIONS: [{ key: 'overdeveloped', title: 'OVERDEVELOPED' }, { key: 'baked', title: 'BAKED' }] };
     if (request.endsWith('sessionRepository')) return { CUPPING_SCORE_FIELDS: ['Fragrance', 'Aroma', 'Flavour', 'Aftertaste', 'Acidity', 'Sweetness', 'Mouthfeel', 'Overall'],
-      getSampleFeedback: async () => { reads++; return {}; }, getSampleFlavourObservations: async () => { reads++; return noteObservations; }, getSampleDefects: async () => { reads++; return {}; } };
+      getSampleFeedback: async () => { reads++; return {}; }, getSampleFlavourObservations: async () => { reads++; return noteObservations; }, getSampleDefects: async () => { reads++; return savedDefects; } };
     if (request.startsWith('.')) return load(path.relative(root, path.resolve(path.dirname(file), request + '.js')));
     return require(request);
   };
@@ -289,6 +289,17 @@ async function main() {
     assert.deepEqual(canonicalPills[i].props.pills, [noteObservations[i]], 'spacing change preserves exact per-source recorded descriptors');
   }
   assert.equal(textNodes('Floral note.').length, 1); assert.equal(textNodes('Apple note.').length, 1);
+  for (const selected of [true, false]) {
+    reset(); savedDefects = { latest: { overdeveloped: selected, baked: true } };
+    props = { ...base, defaultExpanded: true }; render(); runEffects(); await flush(); render();
+    const icons = all(tree, node => node.type === 'AppIcon' && node.props.name === 'defect-overdeveloped');
+    assert.equal(icons.length, selected ? 1 : 0, 'Overdeveloped semantic icon exists only for its selected roast pill');
+    assert.equal(textNodes('OVERDEVELOPED').length, selected ? 1 : 0, 'existing full defect name/selection remains unchanged');
+    assert.equal(textNodes('BAKED').length, 1, 'other selected roast labels remain untouched');
+    if (selected) assert.equal(icons[0].props.role, 'icon_compact');
+    props = { ...props, inactive: true }; render();
+    assert.equal(all(tree, node => node.type === 'AppIcon' && node.props.name === 'defect-overdeveloped').length, 0, 'inactive card never exposes the selected defect icon');
+  }
   console.log('PASS CVA header saved/draft/count1/2/5/8/fallback/warnings/provenance/inactive/controls plus compact summary: two-decimal display-only1–9, immutable/per-item fill, exact default ScoreRow parity, actual parent opt-in/inactive/blind masking, native rotatedW/H bounds,48/56minimums, queued released-event/stale callbacks and normal/enlarged geometry. Software only; owner-phone acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

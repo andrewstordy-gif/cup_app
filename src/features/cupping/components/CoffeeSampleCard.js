@@ -379,6 +379,8 @@ export function CoffeeSampleCard({
                       },
                     ]}
                   >
+                    {defect.key === "overdeveloped" ? <AppIcon name="defect-overdeveloped" role="icon_compact"
+                      color={colors.inkSoft} style={{ marginRight: spacing.xs * scale }} /> : null}
                     <Text style={styles.defectPillText}>{defect.title}</Text>
                   </View>
                 ))}

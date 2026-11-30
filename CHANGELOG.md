@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-DEFECT-ICON-001 replaces Overdeveloped's letter glyph with the shared
+  neutral outline flame in both forms and their existing selectors; the CVA
+  saved summary gains that same icon beside its selected defect label. Labels,
+  cup selections and observation-only scoring meaning are unchanged.
+
 - UI-CARD-CONSISTENCY-003 matches Legacy read-only note surfaces to CVA's
   quieter text and panel treatment. Note content, placeholders and descriptor
   pills retain their existing meaning. This second stage waits for its own
