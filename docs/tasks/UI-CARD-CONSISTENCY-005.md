@@ -27,6 +27,12 @@ At `27cc8c7`, `legacyCardPresentation` projects shared description through trimm
 - Clean yield/durable independent QA/UX/privacy PASS **f1ec48db8fef380889bcdaf7464187f0347efc5f** verified for source **0ea3f3514ad9044ea7ae1d03fe195ef30818245a**, authordocs874f5ea; PM release go fulfilled. Fresh main **27cc8c762a670f736f343fbdaba9d144dbef6699** unchanged. Only scoped changelog/task release edits; source/probe unchanged.
 - Prospective/exactpost gates: Legacy+CVA probes plus explicit-source JSbundle. No broader tests/native/data/device/server actions. Owner shared-note appearance remains pending; emptybox/fetchpolicy outside scope.
 
+### Prospective validation / software approval
+
+- Isolated prospective **027b13030a421ca86f618f284b8ae80e1e766c1c** validated before main changed against freshly fetched main **27cc8c762a670f736f343fbdaba9d144dbef6699**, an ancestor. Candidate/prospective merge tree both **bf5d74e84d8d47780e25c0b7053e7ca1f37ea7ab**, no conflict/material source change.
+- Verified Node22 existing Legacy+CVA probes **both PASS**; explicit candidate-relative iOSJSbundle **PASS**, SHA256 **b45dfd81f3e26b68d9129e0201c13f17eac47df43994689bed2a453b03732089**, matches independent source. Clean checkout/diffcheck PASS; ignored logs/results/bundle under prospective output/ui-card-consistency-005-release.
+- Software approval/DoD **PASS** scoped acceptance/meaningful exact-source and order/omission/freshness tests/existing regressions/bundle, independent QA/UX/privacy review, no unrelated changes, clean history/handoffs/changelog/resolved findings. New guide/visualpattern/native/scoring/protocol/data/read/architecture/NFC/broader suites **N/A**, existing presentation/source contracts unchanged. Owner appearance/VoiceOver/NFC/fullV1 unverified. Final task-only evidence preserves source/tests/changelog; exact protected head/base/exactpost mandatory.
+
 Pending approved implementation, exact-source two card probes and explicit candidate JS bundle, proportionate DoD PASS/N/A evidence, separate independent disposition and release references. No new product/spec decision required. Changelog intent: Legacy shared Defect notes now follows roast observations before Final score and preserves saved text exactly, consistently with CVA. Empty-note-box policy remains a later separate stage.
 
 ### Author handoff — 30 November 2026
