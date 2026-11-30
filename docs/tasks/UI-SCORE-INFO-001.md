@@ -30,6 +30,11 @@
 
 ## Handoff / review / Definition of Done / release
 
+### Release preparation
+
+- Release Manager verified final amended runtime **a4610df969c5ed56a4ce0c87ba87f8952b54bc95**, author evidence84de1b3 and durable independent PASS **c86fa5e7a9671dbd8315770f2d9d4e30b6fece9a**, clean yielded tree. Conditional PM go satisfied; old41d2ac8 is not final approval. Bounded guide clarification independently reviewed; no unresolved findings.
+- Fresh live main **53d3c907ba20af1b634c579a74ec933df3324e59** unchanged. Only changelog/task release edits; reviewed source/tests/guide remain unchanged. Required prospective then exact postmerge five probes and explicit JS bundle; protected exact-head PR, no direct main push. PM owns normal-main/Metro37900 handoff; no native/data/device/server operations by Release Manager. Owner appearance remains pending.
+
 Implementation complete at amended source a4610df969c5ed56a4ce0c87ba87f8952b54bc95; independent review and integration pending.
 
 ### Author handoff
