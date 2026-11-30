@@ -21,6 +21,11 @@
 
 ## Remaining work and handoff
 
+### Release preparation
+
+- Clean task yield and durable independent PASS **066e932be4bffe2bb587be9c4afde7d026f22e9b** verified for source **85725b7de70cd77155923b7bd7e32cd95c0e359f**, authordocs09725bb. Conditional PM go fulfilled; fresh main **d43c64e533d16f5e530bd5975ce4528ffd02a26e** unchanged. Only scoped changelog/task release edits, reviewed source/probe/guide unchanged.
+- Required prospective/exactpost gates: existing Legacy+CVA probes and explicit JSbundle only. No broad DB/NFC/native/data/device/server actions. Preserve Legacy44-point expand target; future separately assigned CVA target increase44, never shrink Legacy. Whole-card pixel equivalence not claimed; owner frame/type check pending before next scope.
+
 This stage completes the assigned common Legacy visual frame/text alignment, not the entire two-form project. Canonical CVA still filters empty note groups and its detail cache still needs fresh sample/status/revision context. That remains separately scoped after this owner check; no fake CVA roast-note field or data inference. True7vs8 qualities/source-specific fields and Legacy Cup assessment remain appropriate form differences.
 
 Implementation complete at source85725b7de70cd77155923b7bd7e32cd95c0e359f; independent review/integration pending.
