@@ -91,7 +91,7 @@ async function uiChecks(){
   if(name==='LegacySampleCard'){
    // UI-LEGACY-002 adds display-only saved-response inputs. Assert each exact
    // binding before excluding only those four additions from historical parity.
-   const expected={sessionId:"sessionStatusBadgeLabel === 'Draft' ? null : sessionId",refreshKey:'presentationRevision',fontScale:'fontScale',readSavedAssessment:'getLegacyResponse'};
+   const expected={sessionId:"sessionStatusBadgeLabel === 'Draft' ? null : sessionId",refreshKey:'presentationRevision',fontScale:'fontScale',readSavedAssessment:'getLegacyResponse',defaultExpanded:'isSessionComplete'};
    for(const [key,expression] of Object.entries(expected)){
     assert.equal(now.attributes.filter(attribute=>attribute.name?.name===key).length,1,`exactly one Legacy ${key} binding`);
     assert.equal(attr(old,key),undefined,`Legacy ${key} is an intentional addition`);
@@ -103,11 +103,12 @@ async function uiChecks(){
    assert.equal(evaluate(attr(now,'refreshKey').value.expression,readDeps),17,'note-only presentation refresh is forwarded');
    assert.equal(evaluate(attr(now,'fontScale').value.expression,readDeps),1.5,'native text scale is forwarded');
    assert.equal(evaluate(attr(now,'readSavedAssessment').value.expression,readDeps),reader,'existing trusted read function is forwarded unchanged');
+   for(const isSessionComplete of [false,true])assert.equal(evaluate(attr(now,'defaultExpanded').value.expression,{isSessionComplete}),isSessionComplete,'initial expansion forwards exact explicit session completion');
    copy.attributes=copy.attributes.filter(attribute=>!Object.hasOwn(expected,attribute.name?.name));
   }
  }
  assert.equal(code(normalized),code(priorRender),'exact pre-R1-130 render structure and props except explicit DRAFT-only inert gates and individually asserted Legacy display-read inputs');assert(!current.includes('PreparationSampleCard'));assert(!fs.existsSync(path.join(root,'src/features/cupping/components/PreparationSampleCard.js')));
- console.log('PASS R1-131 exact pre-R1-130 card structure with DRAFT-only inert actions and four asserted Legacy display-read inputs; non-DRAFT actions, CVA props and participant footer/list flags retained.');
+ console.log('PASS R1-131 exact pre-R1-130 card structure with DRAFT-only inert actions and four asserted Legacy display-read inputs and explicit initial-expansion default; non-DRAFT actions, CVA props and participant footer/list flags retained.');
 }
 async function main(){for(const form of [1,2]){await lifecycle(form);await compatibility(form);}await negatives();await queue();await scanCaptureRaces();await uiChecks();}
 main().catch(error=>{console.error(error);process.exitCode=1;});

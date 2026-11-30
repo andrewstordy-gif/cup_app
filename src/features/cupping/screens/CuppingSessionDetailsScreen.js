@@ -2258,7 +2258,7 @@ export function CuppingSessionDetailsScreen({
 
           {samples.map((sample, index) => isSessionFormSupported && isLegacy ? (
             <LegacySampleCard key={sample.tastingActive == null ? sample.id : `${sample.id}:${sample.tastingActive ? 'active' : 'inactive'}`} sample={sessionId ? visibleIdentity.samples[index] : sample} inactive={sample.tastingActive === false} index={index} scale={scale} status={sampleStatusById?.[sample.id]}
-              sessionId={sessionStatusBadgeLabel === 'Draft' ? null : sessionId} refreshKey={presentationRevision} fontScale={fontScale} readSavedAssessment={getLegacyResponse}
+              sessionId={sessionStatusBadgeLabel === 'Draft' ? null : sessionId} refreshKey={presentationRevision} fontScale={fontScale} readSavedAssessment={getLegacyResponse} defaultExpanded={isSessionComplete}
               onRemove={handleRemoveSample} canRemove={sessionStatusBadgeLabel !== 'Draft' && Boolean(sample.localRemoval?.canRemove) && !isRemovingParticipantSample && !isCompletingSession}
               showRemove={sessionStatusBadgeLabel !== 'Draft' && Boolean(sample.localRemoval?.canRemove)}
               onPress={sample.tastingActive !== false && sessionStatusBadgeLabel !== 'Draft' && !isSessionDirty && sample.cupUUID && typeof onOpenSample === 'function'

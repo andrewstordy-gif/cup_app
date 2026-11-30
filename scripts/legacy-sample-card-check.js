@@ -491,6 +491,32 @@ async function main() {
   assert.equal(sections().length, 0, 'inactive cards retain note suppression');
   assert(!strings(tree).includes('Saved notes unavailable.')); assert(!strings(tree).includes('No notes saved yet.'));
 
+  // Match CVA's mount-only default; later props never override user toggles.
+  for (const initial of [undefined, false, true]) {
+    hooks = []; cursor = 0; effects = []; stateQueue = []; deferUpdaters = false;
+    let mountReads = 0;
+    props = { sample: { id: 'initial', sampleCode: 'A1', coffeeNameOrigin: 'Initial sample' }, index: 0,
+      sessionId: 'initial-session', status: { hasAnyFeedback: true }, scale: 0.58,
+      readSavedAssessment: () => { mountReads++; return Promise.resolve(saved(2)); }, defaultExpanded: initial };
+    render(); runEffects(); await flush(); render();
+    assert.equal(sections().length > 0, initial === true, 'only true initial default opens details');
+    assert.equal(mountReads, 1, 'initial expansion adds no read');
+    findButton(initial === true ? 'Collapse sample A1' : 'Expand sample A1').props.onPress(); render();
+    const manuallyExpanded = initial !== true;
+    assert.equal(sections().length > 0, manuallyExpanded);
+    for (const nextDefault of [false, true]) {
+      props = { ...props, defaultExpanded: nextDefault }; render(); runEffects(); await flush(); render();
+      assert.equal(sections().length > 0, manuallyExpanded, 'true/false default transitions cannot override manual choice after mount');
+      assert.equal(mountReads, 1, 'manual/default changes add no read');
+    }
+    props = { ...props, status: { hasAnyFeedback: true } }; render(); runEffects(); await flush(); render();
+    assert.equal(sections().length > 0, manuallyExpanded, 'saved-status rerender respects manual expansion choice');
+  }
+  hooks = []; cursor = 0; effects = []; stateQueue = []; let inactiveMountReads = 0;
+  props = { ...props, defaultExpanded: true, inactive: true, readSavedAssessment: () => { inactiveMountReads++; return Promise.resolve(saved()); } };
+  render(); runEffects(); await flush(); render();
+  assert.equal(sections().length, 0); assert.equal(inactiveMountReads, 0);
+  assert(!strings(tree).includes('Floral aroma')); assert(!strings(tree).includes('About this score'));
   console.log('PASS Legacy persistent core empty/loading/unavailable/retry/whitespace/read-context notes plus expanded source-local notes/coloured pills/dedup/icons/cups/neutral attribution/canonical components/immutability plus validated physical1/2/5/8 compact labels with safe fallback, canonical expanded/provenance retained, inactive/loading/error/stale-count guards, unchanged rotation/glyph geometry, deferred pooled events and card lifecycle. Software only; native owner acceptance pending.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
