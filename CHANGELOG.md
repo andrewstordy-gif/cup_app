@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-11-30] — Codex PM/Release Manager
 
+- UI-DEFECT-PILLS-001 gives recorded bean and roast defects on both sample cards
+  one shared compact grey pill treatment. Smaller neutral icons and labels
+  preserve recorded names and existing cup text. Other card differences and
+  CVA saved-detail refresh remain separately staged work.
+
 - UI-DEFECT-ICON-001 replaces Overdeveloped's letter glyph with the shared
   neutral outline flame in both forms and their existing selectors; the CVA
   saved summary gains that same icon beside its selected defect label. Labels,

@@ -32,6 +32,11 @@ Already matched: note surfaces/text, summary numeric treatment, circled informat
 
 ## Handoff / review / DoD / release
 
+### Release preparation
+
+- Clean task yielded with durable independent PASS **4624b2e3157db4d5f4b63269ae0aac7fff14ca5c** for source **5911ff55ec5ef444dd019b9bc665355e323d4ce4**, authordocs22c28f8; conditional PM go fulfilled. Fresh main **f2ae0afb09d9a0c258264ed8a5ca9ebc4833d154** unchanged. Release Manager only scoped changelog/task edits, reviewed source/tests/guide unchanged.
+- Proportionate gates include three core probes **plus both narrowly edited creator/pending-blind loader checks**, and explicit-source iOSJSbundle. No broader suites/native/data/device/server operations. Owner at lunch: finish only current authorized stage/software release; PM may sync main/single Metro reload, no device reopen or owner interruption. After-lunch both-form bean/roast pill check remains pending; no next styling stage.
+
 Implementation complete at source5911ff55ec5ef444dd019b9bc665355e323d4ce4; independent review/integration pending.
 
 ### Author handoff
