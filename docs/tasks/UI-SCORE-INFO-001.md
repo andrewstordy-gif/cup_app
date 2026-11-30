@@ -35,6 +35,13 @@
 - Release Manager verified final amended runtime **a4610df969c5ed56a4ce0c87ba87f8952b54bc95**, author evidence84de1b3 and durable independent PASS **c86fa5e7a9671dbd8315770f2d9d4e30b6fece9a**, clean yielded tree. Conditional PM go satisfied; old41d2ac8 is not final approval. Bounded guide clarification independently reviewed; no unresolved findings.
 - Fresh live main **53d3c907ba20af1b634c579a74ec933df3324e59** unchanged. Only changelog/task release edits; reviewed source/tests/guide remain unchanged. Required prospective then exact postmerge five probes and explicit JS bundle; protected exact-head PR, no direct main push. PM owns normal-main/Metro37900 handoff; no native/data/device/server operations by Release Manager. Owner appearance remains pending.
 
+### Prospective validation / software integration approval
+
+- Before main changed, isolated prospective **bf3363e88519edd573c62ca81938a5f1e192ca34** validated against current main **53d3c907ba20af1b634c579a74ec933df3324e59**. Main ancestor; candidate and prospective merge tree both **d9bd2106c6ff663882784d1f604fcf535908d2fd**, no conflict/material source change.
+- All five required Node22 probes **PASS**: Legacy+CVA card/info/spacing, all eight participant-parity groups, creator activation and pending blind. Explicit candidate-relative iOS JavaScript bundle **PASS**, SHA256 **d38e0ebb5e7c59c516aedbf753f4911fc4f04fce2b66c175b3fe097434867aa6**, matching final independent source. Clean checkout and diff check PASS. Ignored logs/results/bundle under prospective output/ui-score-info-001-release.
+- Software integration approval **PASS** after final independent c86fa5e, scoped changelog and exact prospective gates. Final task-only evidence must preserve source/tests/guide/changelog bytes; exact live head/base/protected PR and postmerge gates remain mandatory. **Actual owner/native appearance remains pending; no pilot claim.**
+- Operating-model software DoD dispositions: **PASS** scoped acceptance/updated meaningful tests/existing affected regression, JS bundle, documented manual browser UX/accessibility-structure evidence with limits, no unrelated changes, bounded guide update, independent privacy/read/lifecycle review, resolved findings, clean inspectable history and handoffs/changelog. **N/A** native binary/signing/storage-migration/radio/service/data-loss implementation gates: no such runtime boundary changed. Physical touch/VoiceOver/appearance unverified and remains owner checkpoint rather than simulation claim. Protected merge/exactpostchecks not yet complete at this approval snapshot.
+
 Implementation complete at amended source a4610df969c5ed56a4ce0c87ba87f8952b54bc95; independent review and integration pending.
 
 ### Author handoff
