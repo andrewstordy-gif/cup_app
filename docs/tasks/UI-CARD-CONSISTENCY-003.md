@@ -1,6 +1,6 @@
 # UI-CARD-CONSISTENCY-003 — Stage2 CVA-style Legacy note surfaces
 
-- **Status:** Independent software review PASS,30 November2026; protected integration and owner Stage2 appearance pending. Andrew selected CVA styling for both cards and small owner-checked stages. Stage1 UI-CARD-CONSISTENCY-002 empty General notes box was explicitly confirmed; PM then asked whether a populated Legacy card still showed notes and coloured pills correctly, and Andrew answered yes. Both required Stage1 phone checks are accepted; no broader device acceptance inferred.
+- **Status:** Protected PR34 merged; exactpostmerge software PASS,30 November2026. Owner Stage2 appearance pending. Andrew selected CVA styling for both cards and small owner-checked stages. Stage1 UI-CARD-CONSISTENCY-002 empty General notes box was explicitly confirmed; PM then asked whether a populated Legacy card still showed notes and coloured pills correctly, and Andrew answered yes. Both required Stage1 phone checks are accepted; no broader device acceptance inferred.
 - **Objective:** Match ONLY Legacy read-only note surfaces/text to current CVA reference. This is the next small checkable stage, not the remaining whole-card/CVA drawer work.
 - **Authority:** PRODUCT_SPEC §6.6 source-specific note/form meaning, §6.8 identity/inactive/revision rules; UI_STYLE_GUIDE current notes and approved owner CVA reference; UI-CARD-CONSISTENCY-001/002. No technical scoring/NDEF/persistence change.
 - **Base/branch/worktree:** clean normalmain/origin044a067548606bf6d8e301da888696206b36723f; codex/ui-card-consistency-003-cva-note-style; output/worktrees/ui-card-consistency-003.
@@ -22,6 +22,13 @@
 Use CVA styling, not the previous audit's Legacy recommendation. After this note-surface checkpoint, align remaining selected card typography/container/spacing without losing form-specific content; later fix CVA supported empty-note presentation with explicitly assigned fresh committed-detail context. Preserve recorded extra CVA categories and do not invent dedicated roast notes or new deduction calculations. These stages are not part of this commit.
 
 ## Handoff / review / DoD / release
+
+### Protected integration / exactpostmerge evidence
+
+- [PR34](https://github.com/andrewstordy-gif/cup_app/pull/34) merged exact approved head **0676bfc848a57a13db030651ac3114b4978c6a0f** into unchanged live main **044a067548606bf6d8e301da888696206b36723f**. Final task-only delta from tested75ce258 preserved source/guide/changelog. Connected metadata confirmed non-draft/mergeable/exact head/base; empty statuses not used as approval. Durable independentd6910d2 and executed scoped gates supplied software approval.
+- Live protection enforced administrators/PR rule, forcepush/delete disabled, technical reviewcount0/no requiredCI. Normal exacthead-matched merge without bypass/directmainpush produced **6b63638592bc4eddb4c18e95f963702257acdbb7**, parents044a067/0676bfc, tree **dcfa38ee43a7c828315a1dcad694928497a7b7a5**, equal to validated final prospective tree.
+- Exact remote merge isolated checkout: existing Legacy+CVA probes **both PASS**, explicit candidate-relative iOSJSbundle **PASS**, SHA256 **cc6f6676a5c922a647518ea2575eaa7c421a70fa4668648c5f5bb5d5c849dc96**, identical to independent/prospective source. Clean checkout/diffcheck PASS. Ignored logs/results/bundle: output/worktrees/ui-card-consistency-003-prospective/output/ui-card-consistency-003-release/postmerge-* and postmerge.jsbundle. No unrelated suites run.
+- Protected integration/exactpostmerge software DoD **PASS**. PM notified it may sync normalmain/reloadexistingMetro46022; Release Manager performed no native/install/data/device/server operation. **Actual Stage2 note appearance checkpoint required before later work.** No flame-icon implementation, no pilot/VoiceOver/NFC claim. Final evidence preserved on taskbranch; main contains premerge approval snapshot.
 
 ### Release preparation
 
