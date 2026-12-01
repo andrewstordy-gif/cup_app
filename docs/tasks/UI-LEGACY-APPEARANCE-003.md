@@ -20,3 +20,42 @@
 ## Handoff / review / release
 
 Pending. Changelog intent: remove remaining routine Legacy tasting copy and match approved quiet select-all actions. Initial canonical record must be committed before source; independent review and controlled release pending.
+
+## Author handoff — 1 December2026
+
+Initial scope commit **39ef82b** preceded source. Exact source/tests **714af5e111fe583aab240b2cc5e39357767de563** from clean synchronized main **ce2b1f4**. This handoff is record-only; clean ownership yielded to independent reviewer afterward.
+
+- Removed recurring CupSet visible count/fixed/unassessed/assessed-zero hints and Clean Cup exclusion paragraph. Numeric dash/zero/selected cup controls retain actual state; complete assessment/count/fixed-rule meaning remains in score accessibility labels. Same numeric toggle handler and eligible cup lists remain.
+- Select all actions match approved quiet neutral text with no fill/border, minimum44 target and existing selected/disabled accessibility/exclusion labels.
+- Quality row retains exact selected mark/accessibility but no repeated extended-range paragraph. Existing native selector still explains protocol printed table/extension, shows exact current extended selection including10.00, and retains explicit lower reveal and low-mark provenance. No source/policy/calculation/pin change.
+- Essential observation/note labels, actual validation/errors/Save failure, notes/pills/source guards/save queue/defects unchanged. Only Legacy screen, two affected tests, guide and task changed. No shared/CVA/repository/scoring/native source touched.
+
+### Exact-source software evidence
+
+All commands exit0 at **714af5e**, repeated as a fail-fast set:
+
+```sh
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-appearance-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-ui-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-select-all-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-save-queue-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/notes-keyboard-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/defect-dialog-reachability-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/form-contract-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/assessment-header-check.js
+git diff ce2b1f4 --check
+TMPDIR="$PWD/output/validation-tmp" ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/legacy-clean-entry.js --platform ios --bundle-output output/ios/main.jsbundle --assets-dest output/ios --dev false
+```
+
+Actual appearance probe additionally executes real CupSet rows for null/zero/one/all/fixed-onecup states: routine visible copy absent, numeric and accessible meanings/toggle unchanged. Quiet select-all retains44 target/readonly/selected state and exclusion accessibility. Actual QualityRuler marks0/5.75/6/9.75/10 show exact values and extended accessibility; actual native selector contains selected0 and10 provenance and lower reveal. Existing source-note/disclosure/failure/ABA checks remain. UI/select-all/queue/keyboard/dialog/header regressions and239 contract assertions pass.
+
+Explicit ignored entry imports candidate `../App` then registers through Expo. Bundle778 modules/four assets, exit0; log `output/legacy-clean-bundle.log`; SHA256 **6c2c1926644bbe3739a03d2c105c27ade23532a1477d36fa396b0d3245b0fa1d**. No native build or device action. Empty diff confirmed to CVA/repository/contract sources.
+
+### Definition of done and limitations
+
+- Scoped implementation/actual software acceptance/regressions/candidate bundle/diff: author PASS within stated software limits.
+- Independent different-agent QA/UX/privacy/light-boundary review: pending, not self-approved.
+- User video contact sheet inspected as mismatch evidence; new native rendering, keyboard/VoiceOver/DynamicType/phone/NFC acceptance not performed. Owner device approval remains pending controlled delivery.
+- No protocol/storage/scoring/native gate changes; broad inherited legacy-vertical DB fixture remains the documented pre-UI baseline failure from Legacy002, not rerun or misrepresented as PASS here. Not relevant to this presentation-only followup; full pilot conformance not claimed.
+- Prospective current-main integration/protected exact-head PR/postmerge validation/changelog/device delivery remain PM/Release Manager responsibilities.
+- Changelog intent for RM: remove remaining routine Legacy tasting prose, retain accessible assessment meaning, use quiet select-all text and keep extended provenance in native exact-score selector.
