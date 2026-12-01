@@ -289,7 +289,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
           {n > 1 ? <AssessmentCupSelector label="Non-uniform" selectedSlots={nonUniform || []} maxCount={n}
             onChange={cups => update({ non_uniform_cups: cups })} disabled={disabled} scale={scale} /> : null}
         </View>
-        <View testID="cva-defects" onLayout={event => {
+        <View testID="cva-defects" style={defectsExpanded ? styles.expandedDefects : undefined} onLayout={event => {
           positions.current.defects = event.nativeEvent.layout.y;
           if (defectsExpanded && pendingMissingDefects.current === contextKey) {
             pendingMissingDefects.current = null;
@@ -359,6 +359,7 @@ const styles = StyleSheet.create({
   section: { borderBottomWidth: 1, borderColor: colors.quietBorder, paddingVertical: spacing.md },
   title: { ...typography.text_section_title, color: colors.ink, flexShrink: 1 },
   inputDivider: { borderTopWidth: 1, borderColor: colors.quietBorder },
+  expandedDefects: { borderBottomWidth: 1, borderColor: colors.quietBorder },
   defectsSummary: { minHeight: 64, paddingVertical: spacing.md },
   disclosureTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexShrink: 1 },
   footerHeading: { flexDirection: 'row', alignItems: 'center', flex: 1, flexShrink: 1 },
