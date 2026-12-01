@@ -21,7 +21,6 @@ import { PROFILE, resolveForm, scoreResponse } from '../contract';
 import { ORDINARY_MARKS, visibleMarks, scoreText, isExtendedMark, revealLowerForSelected, defectDeductionText, unavailableBeanCups } from './legacyQualityPresentation';
 import { legacyScoreGridLayout } from './legacyScoreGridLayout';
 import { createLegacySaveQueue } from './legacySaveQueue';
-import { selectAllQualifyingCups, sameCupSelection } from './legacyCupSelection';
 
 const QUALITY = [
   ['fragrance_aroma', 'Fragrance / Aroma'], ['flavor', 'Flavour'], ['aftertaste', 'Aftertaste'],
@@ -76,7 +75,7 @@ function QualityRuler({ label, value, onPress, disabled, showDivider = true }) {
   </Pressable>;
 }
 
-function CupSet({ label, value, count, onChange, fixed = false, readOnly = false, score = null, scoreAction = false, selectAllCups = null, scale = 1 }) {
+function CupSet({ label, value, count, onChange, fixed = false, readOnly = false, score = null, scoreAction = false, scale = 1 }) {
   const selected = Array.isArray(value) ? value : [];
   const affected = label === 'Defective cups';
   const zeroAction = label === 'Uniformity' ? 'mark no cups consistent' : 'mark no cups qualifying';
@@ -91,14 +90,6 @@ function CupSet({ label, value, count, onChange, fixed = false, readOnly = false
     <View style={styles.cupSelectorRow}>
       <AssessmentCupSelector label={label} selectedSlots={selected} maxCount={count} onChange={onChange} disabled={fixed || readOnly} scale={scale} />
     </View>
-    {selectAllCups && <View style={styles.selectAllGroup}>
-      <Pressable onPress={() => onChange(selectAllCups)} disabled={readOnly} accessibilityRole="button"
-        accessibilityLabel={`${label}: ${label === 'Clean Cup' ? 'select all eligible cups; cups with bean defects are excluded' : 'select all cups'}`}
-        accessibilityState={{ disabled: readOnly, selected: sameCupSelection(value, selectAllCups) }}
-        style={[styles.selectAllAction, { paddingHorizontal: spacing.md * scale }, readOnly && styles.choiceDisabled]}>
-        <Text style={styles.selectAllText}>{label === 'Clean Cup' ? 'Select all eligible cups' : 'Select all cups'}</Text>
-      </Pressable>
-    </View>}
     {!fixed && !affected && !scoreAction && <View style={styles.wrap}>
       <Choice label="None qualify" selected={Array.isArray(value) && value.length === 0} disabled={readOnly} onPress={() => onChange([])} />
       <Choice label="Not assessed" selected={value == null} disabled={readOnly} onPress={() => onChange(null)} />
@@ -366,9 +357,6 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
   if (loading || !response) return <View style={styles.screen}><AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} hideUnavailableTemperature onBackPress={onBackPress} scale={scale} /><Text style={styles.hint}>{message || 'Loading saved assessment…'}</Text></View>;
   const defect = response.scored_defect;
   const beanTypeCups = selectedTypeCups(response.bean_defect_type_masks, BEAN_DEFECT_OPTIONS);
-  const scoredBeanCups = Array.isArray(defect?.affected_cups) ? defect.affected_cups : [];
-  const eligibleCleanCups = selectAllQualifyingCups(n, [...beanTypeCups, ...scoredBeanCups]);
-  const allSweetCups = selectAllQualifyingCups(n);
   const disabledBeanCups = unavailableBeanCups(response.clean_cups);
   const roastTypeCups = selectedTypeCups(response.roast_defect_type_masks, ROAST_DEFECT_OPTIONS);
   const pendingGroup = pendingDefectChoice && DEFECT_GROUPS[pendingDefectChoice.group];
@@ -431,10 +419,9 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
       <CupSet label="Uniformity" score={componentScore(response.consistent_cups, n, true)} scoreAction={n > 1} value={n === 1 ? [1] : response.consistent_cups} count={n} fixed={n === 1} readOnly={readOnly} scale={scale} onChange={value => edit(r => ({ ...r, consistent_cups: value }))} />
       {QUALITY.slice(5, 6).map(renderQualitySection)}
       <CupSet label="Clean Cup" score={componentScore(response.clean_cups, n)} scoreAction value={response.clean_cups} count={n} readOnly={readOnly} scale={scale}
-        selectAllCups={eligibleCleanCups}
         onChange={value => edit(r => ({ ...r, clean_cups: value }))} />
       <CupSet label="Sweetness" score={componentScore(response.sweet_cups, n)} scoreAction value={response.sweet_cups} count={n} readOnly={readOnly} scale={scale}
-        selectAllCups={allSweetCups} onChange={value => edit(r => ({ ...r, sweet_cups: value }))} />
+        onChange={value => edit(r => ({ ...r, sweet_cups: value }))} />
       {QUALITY.slice(6).map(renderQualitySection)}
       <NotesField key={`${appearanceContext}:general`} label="General tasting notes" flavourPills value={response.notes} readOnly={readOnly} scale={scale} onFocus={focusNotes} onBlur={blurNotes} onChange={value => edit(r => ({ ...r, notes: value }))} />
       <View style={styles.defectsSection}>
@@ -555,10 +542,6 @@ const styles = StyleSheet.create({
   severitySegmentSelected: { backgroundColor: colors.ink },
   checkSection: { gap: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border, paddingVertical: spacing.md },
   cupSelectorRow: { width: '100%', flexDirection: 'row', justifyContent: 'center' },
-  selectAllGroup: { alignItems: 'center', gap: spacing.xs },
-  selectAllAction: { minHeight: 44,
-    alignItems: 'center', justifyContent: 'center' },
-  selectAllText: { ...typography.text_secondary_body, color: colors.inkSoft },
   verticalObservationSection: { gap: spacing.sm, paddingVertical: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border },
   intensityHeading: { alignSelf: 'center' },
   verticalRulerGroup: { alignSelf: 'center', flexDirection: 'row', gap: spacing.lg },

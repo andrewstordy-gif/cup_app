@@ -36,20 +36,10 @@ for (const n of [1, 5, 8]) {
 
 for (const bad of [0, 9, 1.5, NaN]) assert.deepEqual(selectAllQualifyingCups(bad), []);
 const screen = readFileSync(join(__dirname, '../src/features/forms/legacy/LegacyCuppingScreen.js'), 'utf8');
-assert.match(screen, /const eligibleCleanCups = selectAllQualifyingCups\(n, \[\.\.\.beanTypeCups, \.\.\.scoredBeanCups\]\)/,
-  'Clean Cup excludes bean defect type selections and scored affected cups');
-assert.match(screen, /<CupSet label="Clean Cup"[^>]*selectAllCups=\{eligibleCleanCups\}/s);
-assert.match(screen, /<CupSet label="Sweetness"[^>]*selectAllCups=\{allSweetCups\}/s);
-assert.doesNotMatch(screen, /<CupSet label="Uniformity"[^>]*selectAllCups=/s, 'Uniformity has no bulk action');
-assert.match(screen, /<Pressable onPress=\{\(\) => onChange\(selectAllCups\)\} disabled=\{readOnly\}/,
-  'bulk action respects read-only state');
-assert.match(screen, /selectAllAction: \{ minHeight: 44,/, 'bulk action has a 44-point touch target');
-assert.match(screen, /style=\{\[styles\.selectAllAction, \{ paddingHorizontal: spacing\.md \* scale \}, readOnly && styles\.choiceDisabled\]\}/,
-  'quiet bulk action scales padding without scaling typography or the touch-target minimum');
-assert.match(screen, /accessibilityLabel=\{`\$\{label\}: \$\{label === 'Clean Cup' \? 'select all eligible cups; cups with bean defects are excluded'/,
-  'Clean Cup accessibility name explains the exclusion');
-assert.match(screen, /accessibilityState=\{\{ disabled: readOnly, selected: sameCupSelection\(value, selectAllCups\) \}\}/,
-  'bulk action exposes read-only and selected states');
-console.log('Legacy select-all checks passed.');
-
-assert.doesNotMatch(screen.match(/selectAllAction: \{[^}]*\}/)[0], /border|background/, 'quiet select-all has no box or fill');
+assert.doesNotMatch(screen, /selectAllCups|selectAllAction|selectAllGroup|selectAllText|Select all eligible cups|Select all cups|legacyCupSelection/, 'Legacy no longer renders or wires bulk cup actions');
+for (const label of ['Uniformity', 'Clean Cup', 'Sweetness']) assert.match(screen, new RegExp(`<CupSet label="${label}"`), `${label} retains individual cup section`);
+assert.match(screen, /<AssessmentCupSelector label=\{label\} selectedSlots=\{selected\} maxCount=\{count\} onChange=\{onChange\} disabled=\{fixed \|\| readOnly\}/, 'manual selectors preserve selected state, handler and read-only behavior');
+assert.match(screen, /const disabledBeanCups = unavailableBeanCups\(response\.clean_cups\)/, 'clean cups remain unavailable as bean defects');
+assert.match(screen, /disabledSlots=\{disabledBeanCups\} disabledReason="marked Clean Cup"/, 'typed bean selection still excludes clean cups');
+assert.match(screen, /Defective cups cannot also be marked Clean Cup/, 'actual conflict remains visible');
+console.log('Legacy reusable cup-selection helper regressions and absent bulk/manual-selector wiring checks passed.');
