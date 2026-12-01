@@ -6,7 +6,7 @@
 - **Base/branch/worktree:** Clean main/origin b58b8e13d640df938687d69683468934a1b477d3; codex/ui-cva-appearance-003; output/worktrees/ui-cva-appearance-003.
 - **Author/review:** cva_footer_info_author; different independent reviewer covers QA/UX/privacy read boundary; Release Manager protected integration.
 - **Risk:** Low, presentation removal only.
-- **Expected files:** src/features/cupping/screens/CanonicalCvaScreen.js; scripts/cva-appearance-check.js narrowly affected actual-footer assertions; this task. No shared file ownership.
+- **Expected files:** src/features/cupping/screens/CanonicalCvaScreen.js; scripts/cva-appearance-check.js narrowly affected actual-footer assertions; docs/UI_STYLE_GUIDE.md only the now-obsolete footer-info paragraph (PM allocated); this task. No shared file ownership.
 - **Non-scope:** Scores/policies/metadata/history/persistence/NFC/privacy/notes/defects/Legacy/shared components/native/config/changelog; no replacement control or unasked copy. Author does not change main/Metro/device or push/merge.
 
 ## Acceptance / decisions
