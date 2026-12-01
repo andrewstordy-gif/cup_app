@@ -24,3 +24,51 @@
 ## Handoff / review / release
 
 Pending implementation. Changelog intent for PM/RM: clean Legacy tasting layout, labelled growing source-note fields/pills and collapsible defects while preserving Legacy inputs and scoring. No device acceptance or TestFlight availability claimed.
+
+## Author handoff — 1 December 2026
+
+- Initial record commit **f34bf6d** preceded source. Exact stable source/test commit **7e59c742540c4a4f38de8b9bf988f5acdb45adb3** (production **24cc98d**, final header-probe adjustment only in7e59c74). This handoff changes documentation only.
+- Changed Legacy tasting screen and directly affected presentation/keyboard/header probes; new actual-screen appearance probe. Narrow ProductSpec6.6 exception and guide record the owner-approved display. No shared production/CVA/card/scoring/repository/protocol/native source changed.
+- Trusted identity panel and unavailable-temperature opt-ins, plain total, removal of intro and result duplicate. Native quality and observation selectors/order remain; conditional extended-range provenance remains. Cup-set selection/select-all and consistency remain untouched.
+- Three visible notes titles with compact64 minimum, native measured growth/shrink, primitive event capture and geometry-generation fencing. React note keys include load epoch, so A–B–A cannot revive old field state; only recorded aroma/general source text is tokenized into existing pills. Native Done/focus/blur/read-only wiring retained.
+- White Defects disclosure defaults closed and resets per loaded context; adjacent chevron/right deduction, existing typed selectors and conditional severity/defect notes when open. Actual local score errors and repository failed-Save defect errors open it; missing severity stays `—`. No replacement summary/helper/i controls or new Save workflow.
+- Existing recovery, autosave queue, lineage and permission logic is unchanged; no data migration or implicit upload. Legacy success remains its existing cleared message.
+
+### Exact-source validation
+
+All eight commands individually exit0, then repeated as a fail-fast set at **7e59c74**:
+
+```sh
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-appearance-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-ui-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-select-all-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-save-queue-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/notes-keyboard-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/defect-dialog-reachability-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/form-contract-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/assessment-header-check.js
+git diff fc73af4 --check
+```
+
+Actual appearance probe runs the real Legacy component and callbacks with explicit native/shared-leaf adapters and repository double, using the real score contract/save queue/tokenizer. Covers identity guard, canonical/unknown result, seven rulers/four observations/three cup sets, typed defects/severity/missing severity, failed-Save auto-opening, A–B–A disclosure/note keys, read-only/load failure and source-only pills/empty notes/focus/native size changes. It is software evidence, not native rendering or physical persistence verification. Pure contract239 checks and existing queue/select-all/keyboard/dialog/header regressions pass. Header test changed only approved Legacy caller opt-in expectation; parser/default/zero/negative tests retained.
+
+Explicit candidate App iOS JS bundle (exit0,778 modules/four assets):
+
+```sh
+TMPDIR="$PWD/output/validation-tmp" ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/legacy-clean-entry.js --platform ios --bundle-output output/ios/main.jsbundle --assets-dest output/ios --dev false
+```
+
+Ignored entry registers `App` imported from `../App`, avoiding shared dependency-tree resolution to normal main. Bundle log `output/legacy-clean-bundle.log`; bundle SHA256 **1491945ff3ca00c718c855725c7e0612db38e01bf737209537d1f593f707a4b9**. Production source unchanged during bundle; final7e59c74 changes test expectation/task scope only.
+
+### Inherited obsolete database fixture — explicitly not PASS
+
+Unchanged `scripts/legacy-vertical-check.js` exits1 before UI or assertions at line83: `Unsupported sample-code profile. No session was saved.` Reproduced on clean baseline **fc73af4** in `/Volumes/external/code/cup_app` and this candidate using the same Node22 command. Its old DB setup conflicts with current required sample-code provenance. No database gate was weakened or fake receipts introduced. Actual screen observation/native-selector wiring is protected by the retained Legacy UI probe; scoring contracts/queue checks pass. PM/reviewer should disposition this known inherited broad-fixture limitation, not count it as a passing candidate DB matrix.
+
+### Definition of done / release boundaries
+
+- Scoped acceptance/source and targeted checks/bundle/diff: author PASS within software evidence limits.
+- Independent QA/UX/privacy/light boundary review: pending different-agent evidence; author does not self-approve. Reviewer receives clean source and record ownership after this handoff.
+- Native iPhone rendering/keyboard/DynamicType/VoiceOver and physical NFC acceptance: not performed; no device/Metro/native actions or data exposure. User development-build acceptance remains pending release.
+- Persistence/schema/NDEF/scoring-policy/native build broad gates: N/A to unchanged sources, with inherited fixture failure above explicitly retained. No claim of full pilot readiness.
+- Protected current-main prospective integration, exact-head PR, main merge/postmerge checks, changelog and device delivery: PM/Release Manager responsibility pending independent approval.
+- Changelog intent: approved clean Legacy tasting display, compact labelled source notes/flavour pills and collapsible typed defects while preserving Legacy scores/controls.
