@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-002 — Approved clean Legacy tasting form
 
-- Status: Independent software review PASS; protected release preparation, 1 December 2026. Initial record preceded production edits.
+- Status: Software integrated through protected PR51; exact postmerge checks PASS, 1 December 2026. Owner native acceptance pending; initial record preceded production edits.
 - Authority: Owner approved full Legacy proposal and open Defects view, then requested implementation; PM allocation based on UI-LEGACY-APPEARANCE-001 (cf5239a), PRODUCT_SPEC §6.6/6.8 and UI_STYLE_GUIDE. Exact approved proposal: thread visualization `legacy-defects-open.html`.
 - Objective: Apply approved clean CVA visual language to Legacy tasting while retaining Legacy scoring meaning and actual controls.
 - Base: clean synchronized main/origin fc73af4ebf48440bd11157d2af253183fc12254d.
@@ -99,3 +99,17 @@ Before main changed, isolated prospective **7dcf888fd1e4d3eb2cc172138a4612ff0354
 **PASS** all eight exact prospective author gate commands using the recorded Node22 executable: actual Legacy appearance, Legacy UI, select-all, Save queue, notes keyboard, typed defect dialog, pure form contract239 checks and shared assessment header, each exit0. **PASS** same explicit candidate `../App` iOS export/external TMPDIR,778modules/fourassets/exit0. Bundle SHA256 **1491945ff3ca00c718c855725c7e0612db38e01bf737209537d1f593f707a4b9**, byte-identical to independently reviewed author evidence. Clean checkout and diff-check PASS; ignored entry/assets/bundle under prospective output. Inherited legacy-vertical database fixture remains explicitly NOT PASS; unchanged-domain broad DB/NFC/native limits are retained, not waived.
 
 **Scoped release software DoD PASS:** acceptance/source, eight meaningful relevant regressions, independent QA/UX/privacy/light boundary and narrow source layouts, explicit bundle, approved specification/guide, clean handoff, no unrelated changes and changelog satisfied. Owner physical appearance remains pending; this is not full V1/pilot approval. Only task evidence changes after these checks; final exact-head/base protection and separate exact postmerge checks remain required.
+
+## Protected integration and exact postmerge evidence
+
+Final task-evidence-only PR head **a92e93527aa50a6082bfcc55a833c3cb06b01d86** was trial-merged to isolated **9fe6c5b9b20016158cbc43cc91e49b236243b4e7**. Its tree **7852f9471e63a37466a9b7b9b0c5d92a8bc51d78** exactly matched the candidate, and runtime/probes/specification/guide/changelog paths were unchanged from tested prospective7dcf888. Live main/base remained fc73af4 immediately before controlled integration. PR51 reported CLEAN/MERGEABLE and was merged with `gh pr merge 51 --merge --match-head-commit a92e93527aa50a6082bfcc55a833c3cb06b01d86`, without admin bypass or direct main push.
+
+Protected [PR51](https://github.com/andrewstordy-gif/cup_app/pull/51) merged to actual main **ce2b1f41d11a8b47f27e4e880ad3d30ff9aa0e9e**, tree **7852f9471e63a37466a9b7b9b0c5d92a8bc51d78** matching final prospective. After fetching the actual merge object, separate exact-postmerge validation ran in the clean detached isolated checkout: all eight recorded targeted commands **PASS**, each exit0 (actual Legacy appearance/UI, select-all, Save queue, notes keyboard, typed defect dialog, pure form contract239 checks and shared header). Same explicit candidate `../App` iOS export/external TMPDIR **PASS**,778modules/fourassets/exit0. Bundle SHA256 **1491945ff3ca00c718c855725c7e0612db38e01bf737209537d1f593f707a4b9**, byte-identical to independent/prospective evidence. Clean checkout/diff-check PASS.
+
+Scoped software release DoD PASS as recorded. The unchanged obsolete legacy-vertical database setup remains explicitly NOT PASS, with baseline reproduction and meaningful affected-path coverage above; no receipts, production checks or scoring were weakened. Unchanged-domain broad DB/NFC/native requirements retain N/A reasons for this presentation task, not full V1/pilot approval. PM may sync the normal checkout and coordinate Metro/owner phone appearance and native keyboard checks. RM performed no normal-main source edits, Metro/phone/native operations or owner-data access. This final evidence commit changes only this record and is preserved on the task branch.
+
+- **Reviewed source/tests:** 7e59c742540c4a4f38de8b9bf988f5acdb45adb3
+- **Independent approval:** 0f31285c2fdbd927011061422577a882634d8e39
+- **Final PR head:** a92e93527aa50a6082bfcc55a833c3cb06b01d86
+- **Merged main:** ce2b1f41d11a8b47f27e4e880ad3d30ff9aa0e9e
+- **Merge reference:** https://github.com/andrewstordy-gif/cup_app/pull/51
