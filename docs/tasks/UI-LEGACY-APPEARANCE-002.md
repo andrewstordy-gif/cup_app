@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-002 — Approved clean Legacy tasting form
 
-- Status: PM-approved implementation, 1 December 2026. Initial record before production edits.
+- Status: Independent software review PASS; protected release preparation, 1 December 2026. Initial record preceded production edits.
 - Authority: Owner approved full Legacy proposal and open Defects view, then requested implementation; PM allocation based on UI-LEGACY-APPEARANCE-001 (cf5239a), PRODUCT_SPEC §6.6/6.8 and UI_STYLE_GUIDE. Exact approved proposal: thread visualization `legacy-defects-open.html`.
 - Objective: Apply approved clean CVA visual language to Legacy tasting while retaining Legacy scoring meaning and actual controls.
 - Base: clean synchronized main/origin fc73af4ebf48440bd11157d2af253183fc12254d.
@@ -87,3 +87,7 @@ Unchanged `scripts/legacy-vertical-check.js` exits1 before UI or assertions at l
 - The plain Total score footer is covered by the explicit owner-approved section6.6 presentation exception. Canonical calculation, pins, numeric precision, adaptation/extended-quality metadata and existing Session Details information/history/export qualification remain unchanged; the review does not invent a new policy or explanation flow.
 - Remaining gates: Release Manager protected prospective integration/exact head/postmerge checks and development-build delivery, then Andrew's native visual/keyboard acceptance. Author candidate-App bundle evidence is recorded above; no TestFlight availability, physical NFC verification or pilot-ready claim is made.
 - Canonical record ownership is now yielded cleanly to PM/Release Manager after this review commit; no production source edits were made by the reviewer.
+
+## Release preparation
+
+Release Manager verified clean independent approval **0f31285c2fdbd927011061422577a882634d8e39** for exact source/tests **7e59c742540c4a4f38de8b9bf988f5acdb45adb3**, author handoff **97d904a**. Fresh live main remains **fc73af4ebf48440bd11157d2af253183fc12254d**. Scoped changelog/task preparation only; reviewed runtime, probes and approved specification/guide remain unchanged. PM authorizes prospective current-main validation of the eight recorded targeted checks and explicit candidate-App bundle before protected exact-head PR, followed by separate exact postmerge checks. Inherited legacy-vertical pre-UI database fixture failure remains explicitly not PASS; broad unchanged DB/NFC/native matrices are not substituted for the meaningful actual-screen/queue/contracts checks. Owner physical acceptance remains pending, with no RM phone/Metro/native action.
