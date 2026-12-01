@@ -22,3 +22,17 @@
 ## Validation and handoff
 
 Initial record first. Build/install/runtime provenance and logs follow. Production unit/merge gates N/A: no production implementation. Final screenshot visual review and source fidelity by PM remain required. Physical NFC and actual-phone evidence explicitly unverified. No changelog entry warranted for output-only preparation.
+
+## Preparation checkpoint
+
+Owner selected iPhone 15 Pro. Original existing model is iOS17.5; two task-owned fresh allocations failed when the internal disk had only102MiB free. Compiler discovery independently failed with ENOSPC. ExternalTMPDIR permits Swift discovery; external custom simulator-device set was rejected by CoreSimulator daemon permissions, without changing global permissions. PM/root recovered only disposable task-owned temporary caches; one bounded fresh standard-set retry succeeded:1535B5F3-815F-4966-9041-0AEC326819A5, Cup Screenshots iPhone15Pro, iOS26.2. Boot succeeded. Existing simulators/phone contents preserved.
+
+Initial nativebuild failed ENOSPC; first retry had invalid combined generic-destination/-arch command, corrected to ARCHS=arm64. Current unsigned Debug simulator build uses normal namedmain b3337a1, external DerivedData/TMPDIR, ONLY_ACTIVE_ARCH=YES. Logs under output; nativebuild result pending.
+
+PM authorized ignored-output native display-fixture harness importing exact named-main real screens/components with mocked READ boundaries only, separate Metro8083 (owner8081 untouched). No stored receipts, observation provenance, schema, production data, or physical NFC proof is fabricated. Five proposed real UI captures: Sessions list; SessionDetails assigned list; CVA tasting top; CVA notes; completed SessionDetails expanded result. Demo fixtures will be explicitly identified as screenshot data, not full workflow tests. Source may follow newer namedmain after protected UI002 integration; no arbitrarybranch user-test source.
+
+## Paused preparation / concrete environment blocker
+
+PM stopped further screenshot work while the Mac repeatedly stalls under native setup/storage pressure. No native client or screenshots have completed. Build process28998 (tool session35169) is the task-owned unsigned arm64 simulator build; interrupt requested, preserve output/DerivedData and simulator-build-arm64.log. Task-owned simulator1535B5F3-815F-4966-9041-0AEC326819A5 had booted successfully; shutdown requested in session85868, confirmation pending. No existing simulator, owner phone, app data or Metro8081 changed. No fixture harness files or mocked data writes performed.
+
+Recovery after environment health: confirm no task-owned build remains, verify simulator state via simctl list, then rerun xcodebuild from named current main with externalTMPDIR, ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO and the retained externalDerivedData. The first attempt ENOSPC and corrected arm64 retry logs remain. Complete real native client build/install before screenshot captures; use approved read-only actual-screen fixture harness on separate8083 only after PM resumes. Do not label proposed/incomplete captures as actual app screenshots.
