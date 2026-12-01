@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-004 — Remove Legacy select-all actions
 
-- Status: PM-authorized implementation; initial scope before source, 1 December2026.
+- Status: Independent PASS; PM-authorized protected release preparation, 1 December2026.
 - Authority: Owner explicitly requests removing Select all eligible cups and Select all cups from Legacy Clean Cup/Sweetness, retaining individual cup selectors. PRODUCT_SPEC6.6/6.8 and UI_STYLE_GUIDE apply; no scoring-policy change.
 - Base: verified clean synchronized main/origin d898b8c385e1d84aae17688775b9248cbc91f304. Branch codex/ui-legacy-appearance-004; isolated output/worktrees/ui-legacy-appearance-004.
 - Author: legacy_form_clean_author. Different-agent independent QA/UX/light privacy/boundary review; protected Release Manager integration required.
@@ -49,3 +49,7 @@ Explicit candidate-App iOS JS bundle exit0,777 modules/four assets. Ignored entr
 - No replacement text/control, shared/CVA source, score/modal, notes, save queue, store/schema/protocol, logging/network/permission or identity exposure changes. Source shows unchanged clean/bean exclusion and actual conflict feedback. UI guide narrowly records owner decision. Existing native control and typography/layout conventions retained.
 - Proportionate scope: unaffected queue/keyboard/dialog/header checks and the known inherited obsolete vertical DB fixture were not rerun for this control-removal-only diff. Four focused passing gates, unchanged-source review and prior independent regression evidence suffice for this scope; this does not convert the inherited fixture failure into PASS. No new screenshot/native/physical NFC or owner acceptance claim. Author candidate-App bundle evidence is recorded above; protected Release Manager integration/postmerge and Andrew's phone acceptance remain pending.
 - Review changed only this task record. Worktree and canonical record ownership yielded to PM/Release Manager after review commit.
+
+## Release preparation
+
+RM confirms durable different-agent PASS **3dc91ad** for exact source **e147a66**, author handoff **ede95b1**, and baseline main **d898b8c385e1d84aae17688775b9248cbc91f304**. PM authorizes proportionate four-gate prospective integration, explicit App bundle, head-matched protected PR and exact postmerge validation. Changelog consolidated by RM; no production edits.
