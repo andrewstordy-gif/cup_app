@@ -1,6 +1,6 @@
 # UI-CVA-APPEARANCE-003 — Remove tasting-footer information control
 
-- **Status:** Independent review PASS; protected release preparation, 1 December 2026. Initial record committed before implementation.
+- **Status:** Software integrated through protected PR49 with exact postmerge checks PASS, 1 December 2026. Owner phone appearance pending; initial record preceded source edits.
 - **Authority:** Owner explicitly requests removing circled information button from canonical CVA total-score/Scan footer (15:05 screenshot). PRODUCT_SPEC §6.6/6.8 versioned scoring, adapted qualification and unchanged Save/Scan; UI_STYLE_GUIDE; operating model.
 - **Objective:** Remove only the footer information control and its unused local wiring; keep total, adapted qualifier and existing actions.
 - **Base/branch/worktree:** Clean main/origin b58b8e13d640df938687d69683468934a1b477d3; codex/ui-cva-appearance-003; output/worktrees/ui-cva-appearance-003.
@@ -63,3 +63,17 @@ Before main changed, isolated prospective **9e247f3ae94d51646990224ed509086944d1
 **PASS** exact prospective `NODE22 scripts/cva-appearance-check.js` and `NODE22 scripts/cva-response-ui-save-check.js`, each exit0; **PASS** same explicit candidate-entry iOS export from author handoff with process-local external TMPDIR,778modules/fourassets, exit0. SHA256 **cc6035e2c333fbaa2d4282ad997255a49aa4bfd3ea992fb2ac0e24e93a38d0da**, matching independent evidence. PASS clean prospective checkout and diff-check. Ignored validation files under prospective output. Native/device/NFC/VoiceOver not verified; broad DB/storage/scoring gates N/A unchanged as documented.
 
 **Release software DoD PASS:** scoped acceptance, existing targeted regressions, bundle, independent QA/UX/privacy and narrow layout, no unrelated changes, guidance/changelog/handoff and source provenance satisfied. Owner phone appearance remains pending; this is not full V1/pilot approval. Only task evidence changes after these checks; final exact-head/base protection and distinct exact postmerge checks remain required. No change to the adapted label is part of this task.
+
+## Protected integration and exact postmerge evidence
+
+Final task-evidence-only PR head **49591f09933fef85ffe941d6ace673d71a833c8f** was trial-merged to isolated **c014b2bdfa8549c6becfc96532d59f1dd5c187fc**. Its tree **fea4d73823802701410fa559d2304ad1beeabfb2** exactly matched the candidate; production/probe/guide/changelog paths were unchanged from tested prospective9e247f3. Live main/base was rechecked b58b8e1 immediately before integration. PR49 reported CLEAN/MERGEABLE and was merged using `gh pr merge 49 --merge --match-head-commit 49591f09933fef85ffe941d6ace673d71a833c8f`, without admin bypass or direct main push.
+
+Protected [PR49](https://github.com/andrewstordy-gif/cup_app/pull/49) merged to actual main **c43f3c579d5dcbe00b7e701d3ade94864838f8dd**, tree **fea4d73823802701410fa559d2304ad1beeabfb2** matching final prospective. Separate exact-postmerge validation ran in the clean detached isolated checkout after fetching the actual merge object: **PASS** actual `cva-appearance-check.js`, **PASS** `cva-response-ui-save-check.js`, each exit0; **PASS** same candidate-relative explicit App iOS export/external TMPDIR, exit0/four assets. Cached Metro summary reported736 modules; bundle SHA256 **cc6035e2c333fbaa2d4282ad997255a49aa4bfd3ea992fb2ac0e24e93a38d0da** is byte-identical to reviewed/prospective778-module export. PASS clean checkout/diff-check. No physical/native/NFC/VoiceOver acceptance inferred.
+
+All scoped software release gates above PASS; unchanged storage/scoring/protocol/broad DB/native requirements retain documented N/A reasons for this presentation-only change, not full V1 approval. PM may fast-forward normal development checkout and coordinate phone reload/appearance check. Release Manager did not change normal-main files, Metro, phone contents or native binaries. The adapted label is unchanged; subsequent owner discussion is not silently implemented here. This final release-evidence commit changes only this record and is preserved on the task branch.
+
+- **Reviewed source:** d8ea93d
+- **Independent approval:** 1c7e813a1b12a2423e34ee0258cadeaf028169b6
+- **Final PR head:** 49591f09933fef85ffe941d6ace673d71a833c8f
+- **Merged main:** c43f3c579d5dcbe00b7e701d3ade94864838f8dd
+- **Merge reference:** https://github.com/andrewstordy-gif/cup_app/pull/49
