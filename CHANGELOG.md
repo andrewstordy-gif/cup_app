@@ -10,6 +10,9 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-01] — Codex PM/Release Manager
 
+- UI-LEGACY-APPEARANCE-004 removes Legacy Clean Cup and Sweetness bulk
+  selection actions, retaining individual cup controls and assessment semantics.
+
 - UI-LEGACY-APPEARANCE-003 removes remaining routine Legacy tasting hints,
   uses quiet text for Select all and keeps extended-mark explanations in the
   exact-score selector. Accessible assessment meaning and scoring are unchanged.
