@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-001 — Legacy tasting form mockup
 
-- Status: Owner approved expanded design, 1 December 2026; implementation assigned separately as UI-LEGACY-APPEARANCE-002.
+- Status: Owner accepted the implemented Legacy form appearance on the development build, 1 December 2026, after UI-LEGACY-APPEARANCE-004.
 - Objective: Show a complete Legacy tasting-form proposal using approved CVA visual simplicity as a reference while retaining distinct Legacy inputs.
 - Authority: PRODUCT_SPEC §6.6 Legacy quality scales/cup checks/independent form semantics; UI_STYLE_GUIDE; current LegacyCuppingScreen input order as descriptive reference.
 - Author: PM, design coordination only. No production implementation assigned.
@@ -13,6 +13,8 @@
 ## Mockup handoff
 
 ## Owner approval and implementation assignment
+
+Final owner appearance acceptance: after removing both select-all actions, Andrew reports “That looks better. I'm happy with the Legacy form now.” Served main is `485790e224956a5da9325ba61ee619049a2552ed`. This closes the Legacy tasting appearance checkpoint; CVA appearance was separately accepted earlier today. This is bounded owner visual acceptance, not physical NFC, save durability, TestFlight distribution or full release acceptance.
 
 Andrew approved the expanded `legacy-defects-open.html` proposal with “Ok, i like it. Implement this design please.” Implementation is bounded by UI-LEGACY-APPEARANCE-002, initially committed at `f34bf6d` on `codex/ui-legacy-appearance-002`, based on main `fc73af4`. Production acceptance remains separate from design approval. Preserve Legacy scales, cup checks, deductions, persistence, privacy and existing native exact-score selector. The approved clean tasting footer extends the CVA presentation exception to Legacy through a narrowly reviewed PRODUCT_SPEC §6.6 update; qualification in existing result information/export/history remains intact. Independent QA/UX/privacy-boundary review and controlled release gates are assigned to separate agents. No new native build or TestFlight upload is implied.
 

@@ -1,6 +1,6 @@
 # SPRINT-001 — Offline TestFlight milestone, 30 November–4 December 2026
 
-- **Status:** Product Owner selected a polished TestFlight milestone for real cupping on 30 November, with remaining V1 work explicitly tracked. Target is Friday 4 December; it is a target subject to validation, not a promise or full V1/pilot approval. No sprint implementation has started.
+- **Status:** Product Owner selected a polished TestFlight milestone for real cupping on 30 November, with remaining V1 work explicitly tracked. Target is Friday 4 December; it is a target subject to validation, not a promise or full V1/pilot approval. As of1December, the owner has accepted CVA and Legacy tasting-form appearance in the development build; reliability/device and standalone TestFlight gates remain separate.
 - **PM:** /root, Andrew's single interface. Temporary implementation/review/release agents assigned per small task; no production implementation by PM. Normal protected-main process and mandatory specialist gates remain unchanged.
 - **Authority:** PRODUCT_SPEC §§5.1,6.6,6.8,10,18 and applicable P0 requirements; NDEF_PROTOCOL; RELEASE_1_ARCHITECTURE_DATA_CONTRACT. This milestone does not amend or waive any requirement. Each implementation needs its own canonical task record before source work.
 - **Audit baseline:** Clean normal checkout /Volumes/external/code/cup_app, main/local origin and live remote 53d3c907ba20af1b634c579a74ec933df3324e59. Live read-only release audit confirmed PR30 merged and protection enforced; zero GitHub required reviews/checks means independent durable/process gates remain essential. No fetch, source edits, installations, builds, devices or tests during this sprint audit. PM coordination checkout is codex/china-testflight; old coordination-only records do not substitute for current main.
@@ -20,6 +20,10 @@
 The daily plan is a capacity ordering, not preapproved broad implementation scope. No parallel edits to shared card/repository/NFC contracts. Independent audit/QA/design or nonoverlapping small work can run in parallel; same-contract work, integration and device acceptance are sequenced. Keep main user-testable after every merge. Fix a broken main before further merges.
 
 ## First concrete step and current checkpoint
+
+### Current checkpoint — 1 December, after form appearance approval
+
+Andrew accepted CVA appearance (UI-CVA-APPEARANCE-001/004) and now Legacy appearance after UI-LEGACY-APPEARANCE-004, served from main `485790e224956a5da9325ba61ee619049a2552ed`. Earlier pending appearance statements below are historical checkpoints superseded by this acceptance. Both forms and the revised Sessions list are development-build increments; no new TestFlight availability is implied. PM recommends next a small real-phone ordinary-NFC-tag save/reopen/rescan test on each form, checking exact scores/notes/defects and expanded summaries, followed by a two-phone session. Measure scan-to-form and Save acknowledgement delays separately if observed; TF-LEG-006 remains a deferred diagnosis/fix until selected, not silently implemented. No new implementation is authorized by this planning recommendation. Retain Friday's milestone boundary and unresolved full V1 gaps.
 
 UI-LEGACY-009 is software integrated at baseline main, but actual Legacy expanded appearance has not been reported. PM asked Andrew one question on30Nov: looks right / not checked / needs corrections. Pending response. The next implementation is the already-requested CVA expanded drawer stage, with an explicit fresh committed detail context to prevent stale note/defect display. Create its task only after coordinating current sources/owner checkpoint. Preserve source-specific canonical notes, neutral shared defect notes, existing correctly sourced pills and per-cup defect icons; roast observations above final score. Canonical CVA has no dedicated roast-note field and no canonical deduction-component projection; adding either is separately scoped, not invented in the card. Legacy mixed response.notes remains General notes.
 
@@ -52,7 +56,7 @@ Full V1 dependency chain: approved policies/provider -> protected production dat
 ## Decisions, access and reporting
 
 - **Approved by Andrew:** Friday target is the polished TestFlight milestone, not all specified V1. Existing two-form-only scope retained.
-- **Pending owner feedback:** Legacy drawer appearance checkpoint. Ask further product questions one at a time when they actually block an assigned task.
+- **Owner feedback:** CVA and Legacy tasting-form appearance accepted1December. Next real-device reliability step recommended above; ask further product questions one at a time when they actually block an assigned task.
 - **PM/specialists decide:** Small-task decomposition, ordinary copy/style choices, diagnostic instrumentation with minimal safe logs, test strategy, file ownership, sequencing and independent review.
 - **Escalate when needed:** New product/architecture scope, genuine spec ambiguity, account/signing credentials or billing approval, destructive action, provider/jurisdiction and finite commercial/retention policy decisions for later V1 work.
 - **External constraints:** Confirm signing/App Store Connect/build history at release time; arrange supported test devices/tester availability. Do not assume prior authentication, owner phone state or current TestFlight install.
