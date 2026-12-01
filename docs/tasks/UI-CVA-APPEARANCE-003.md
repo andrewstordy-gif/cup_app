@@ -1,6 +1,6 @@
 # UI-CVA-APPEARANCE-003 — Remove tasting-footer information control
 
-- **Status:** PM-approved initial scope; record committed before implementation, 1 December 2026.
+- **Status:** Independent review PASS; protected release preparation, 1 December 2026. Initial record committed before implementation.
 - **Authority:** Owner explicitly requests removing circled information button from canonical CVA total-score/Scan footer (15:05 screenshot). PRODUCT_SPEC §6.6/6.8 versioned scoring, adapted qualification and unchanged Save/Scan; UI_STYLE_GUIDE; operating model.
 - **Objective:** Remove only the footer information control and its unused local wiring; keep total, adapted qualifier and existing actions.
 - **Base/branch/worktree:** Clean main/origin b58b8e13d640df938687d69683468934a1b477d3; codex/ui-cva-appearance-003; output/worktrees/ui-cva-appearance-003.
@@ -51,3 +51,7 @@ Different agent instance `cva_footer_info_review` independently reviewed exact s
 - **DoD/evidence PASS:** initial record predates source, guide correction matches approved owner decision, meaningful targeted assertions retained, clean handoff/diff-check and inspectable history verified. Storage/API/schema/NDEF/scoring/broad DB/native gates N/A because these sources/behaviors are untouched; physical phone/NFC/keyboard/VoiceOver and owner appearance unverified, not inferred from browser/mock/bundle evidence. Final prospective current-main and protected exact-head integration plus distinct postmerge checks remain Release Manager gates; review does not waive them or certify full product readiness.
 
 Task yielded clean to Release Manager after this review-only record commit.
+
+## Release preparation
+
+Release Manager verified clean independent review **1c7e813a1b12a2423e34ee0258cadeaf028169b6** for source **d8ea93d**, author evidence **521a532**. Live GitHub main remains **b58b8e13d640df938687d69683468934a1b477d3**, matching the clean baseline. Main protection enforces administrators and prohibits direct uncontrolled integration; hosted required review count is0 and status checks null, so durable independent/process gates remain mandatory. Scoped changelog and release evidence only; runtime, probes and guide unchanged. A later owner discussion of the adapted label is explicitly separate, not included in this release. Prospective exact-source appearance/Save/bundle checks precede any main change; exact postmerge checks follow separately. Owner phone appearance remains pending.
