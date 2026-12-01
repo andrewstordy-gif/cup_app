@@ -308,7 +308,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
           <DefectsSection variant="designC" inline scale={scale}
             inlineHeadings={{ bean: <CvaInstructionHeading title="Bean defects" context={instructionContext}
               instruction="Select cups with bean defects. Other is an observation only and does not affect the score."
-              trailing={<Text style={styles.impact}>{beanValue}</Text>} />,
+              trailing={<Text style={styles.impact} accessibilityLiveRegion="polite" accessibilityLabel={`Bean defects score impact ${beanValue === '—' ? 'not yet available' : `${beanValue} points`}`}>{beanValue}</Text>} />,
               roast: <CvaInstructionHeading title="Roast defects" context={instructionContext}
                 instruction="Select cups with roast defects. Roast defects are observations only and do not affect the score." /> }} cupTotal={n} defectCupSlots={cvaUiMasks(response)}
             scoredDefectCount={sourceCups.length} defectiveCupSlots={response.defective_cups || []}
