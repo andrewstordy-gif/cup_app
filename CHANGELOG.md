@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-01] — Codex PM/Release Manager
 
+- UI-LEGACY-APPEARANCE-003 removes remaining routine Legacy tasting hints,
+  uses quiet text for Select all and keeps extended-mark explanations in the
+  exact-score selector. Accessible assessment meaning and scoring are unchanged.
+
 - UI-LEGACY-APPEARANCE-002 aligns the Legacy tasting form with the approved
   clean appearance: compact labelled notes and flavour pills, trusted coffee
   header and collapsible typed defects. Legacy rulers, cup checks, native

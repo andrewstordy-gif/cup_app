@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-003 — Legacy clean-design fidelity correction
 
-- Status: PM-authorized implementation, initial record before source, 1 December2026.
+- Status: Independent software review PASS; protected release preparation, 1 December2026. Initial record preceded source.
 - Authority: Owner video feedback and previously approved legacy-defects-open.html; PRODUCT_SPEC6.6/6.8; UI_STYLE_GUIDE. Contact sheet evidence: PM output/legacy-video-review-2026-12-01/contact-sheet.jpg.
 - Objective: Remove remaining routine hint paragraphs/boxed select-all controls so actual Legacy display matches approved clean proposal.
 - Base: verified clean main/origin ce2b1f41d11a8b47f27e4e880ad3d30ff9aa0e9e. Branch codex/ui-legacy-appearance-003; isolated output/worktrees/ui-legacy-appearance-003.
@@ -71,3 +71,7 @@ Explicit ignored entry imports candidate `../App` then registers through Expo. B
 - Privacy/context/save boundary remains unchanged; prior guarded identity, unknown totals, disclosure auto-open, A–B–A reset and queue behavior still pass the targeted probes. No new logging, network or data exposure path. Author bundle evidence is recorded above; not represented as a new device build or TestFlight release.
 - The inherited `legacy-vertical-check.js` obsolete DB setup failure is **not PASS**, as independently reproduced candidate/main in UI-LEGACY-APPEARANCE-002. Not rerun or repaired for this copy/style-only follow-up; unchanged selector/observation paths retain meaningful actual/UI and contract coverage. Native owner acceptance and protected Release Manager integration/postmerge gates remain outstanding.
 - Record ownership yielded cleanly to PM/Release Manager after this review-only commit. Reviewer changed no production source.
+
+## Release preparation
+
+Release Manager verified independent approval **8c0b72252513e2fc9cb2131b7748cbceb48a08cc** and clean author handoff **a1babef**, exact source/tests **714af5e111fe583aab240b2cc5e39357767de563**. Fresh live main remains **ce2b1f41d11a8b47f27e4e880ad3d30ff9aa0e9e**. Only scoped changelog/task preparation follows; reviewed runtime/tests/guide remain unchanged. PM authorizes one prospective current-main validation cycle with the eight recorded targeted checks and candidate-App bundle, protected exact-head PR, then separate exact postmerge checks. Inherited obsolete vertical DB fixture remains NOT PASS. Native/owner acceptance remains pending; no RM phone/Metro/native action.
