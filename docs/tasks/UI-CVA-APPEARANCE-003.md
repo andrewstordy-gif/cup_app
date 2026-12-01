@@ -20,3 +20,23 @@
 ## Handoff / evidence / DoD
 
 Initial record before code; exact source, commands, results, limitations and independent disposition follow. Changelog intent: remove CVA tasting footer information button, preserving total/adapted label and Session Details information.
+
+## Author handoff — 1 December 2026
+
+Exact tested source **d8ea93d**; initial scope **994411b** preceded source edits. Removed only the canonical tasting screen's ScoreInformation import/hook/control, its empty fixed-width wrapper and unused footerHeading style. Footer label directly uses flexible remaining width; canonical total source/precision, non-five adapted label and Scan/Save handlers remain unchanged. Scoped appearance probe now requires no footer info control and unchanged canonical saved display_score; the now-irrelevant footer-hook brewing assertion is removed. Shared info lifecycle coverage and all other appearance/save checks remain. PM allocated only the guide paragraph describing this control; it now points to unchanged Session Details Final score information for canonical interpretation. No scoring/metadata/history/data/privacy change.
+
+### Exact-source validation
+
+Commands ran from this worktree with verified Node22.14.0 at `../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node` (`NODE22`):
+
+- **PASS** `NODE22 scripts/cva-appearance-check.js`: actual screen absence of footer info, preserved canonical total/adapted qualifier, existing disclosure/source/identity/shared-default and notes checks. Exit0.
+- **PASS** `NODE22 scripts/cva-response-ui-save-check.js`: actual Save callback/newer-edit/failure/context isolation and original other behavior. Exit0.
+- **PASS** `TMPDIR="$PWD/output/validation-tmp" NODE22 node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/cva-footer-entry.js --platform ios --bundle-output output/ios/main.jsbundle --assets-dest output/ios --dev false`:778 modules/four assets, exit0, ordinary NO_COLOR warning only. Ignored entry imports Expo registerRootComponent and candidate `../App`, so no shared-dependency main-entry ambiguity. SHA256 **cc6035e2c333fbaa2d4282ad997255a49aa4bfd3ea992fb2ac0e24e93a38d0da**.
+- **PASS** actual-source320px browser layout: generated current actual screen host tree with existing explicit test adapters and actual theme/shared leaves; `output/footer-320.png` visually inspected. Footer shows Total score · adapted, full79.50 and Scan Cup without info/overlap; other instruction info remains. Capture/render scripts and HTML are ignored output copied from UI002 harness with only candidate/output paths. This is browser layout corroboration, not native/VoiceOver/physical proof. Headless isolated task profile exited0; no user browser touched. React list-key warnings come from test adapters, not a new production change.
+- **PASS** `git diff --check`, clean exact-source tree before this evidence-only commit. Baseline diff to Session Details/ScoreInformation/shared components/repository/metadata/scoring/Legacy remains empty.
+
+### Definition of Done / limits
+
+**PASS:** scoped acceptance and meaningful updated actual-screen assertions; relevant existing Save regression; explicit candidate iOS bundle; no unrelated refactoring; directly affected UI guidance; author UI/source/QA/privacy self-review; unchanged numerical source, retained adapted label and existing Session Details provenance; exact source evidence and clean handoff. **N/A with reason:** storage/API/schema/NDEF/scoring contract changes and broad DB/native suites, none touched by presentation removal. **N/A author physical/native/iPhone/NFC/VoiceOver acceptance:** not performed, browser/tests/bundle cannot establish these. Required different-instance QA/UX/privacy review, prospective integrated-current-main checks, protected exact-head PR and separate exact postmerge evidence remain pending with reviewer/Release Manager. Owner phone appearance follows PM delivery, not inferred here. No author main/Metro/device/push/release action. Changelog intent remains removing only the tasting footer's information button.
+
+Task record yielded to independent reviewer after this evidence commit; no further author source edits planned.
