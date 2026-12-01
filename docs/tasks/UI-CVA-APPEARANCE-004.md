@@ -1,6 +1,6 @@
 # UI-CVA-APPEARANCE-004 — Owner-approved clean CVA tasting form
 
-- **Status:** Independent software review PASS; protected release preparation, 1 December 2026. Owner device acceptance pending.
+- **Status:** Software integrated through protected PR50; exact postmerge checks PASS, 1 December 2026. Owner device acceptance pending.
 - **Authority:** Owner one-question interview and approval of combined `cva-clean-review.html` (PM record UI-CVA-APPEARANCE-001 at447acb2); PRODUCT_SPEC §6.6/6.8; UI_STYLE_GUIDE; operating model. UI003 is completed history and not resumed.
 - **Objective:** Remove agreed tasting-screen clutter while preserving all assessments, notes/pills, canonical values, data/provenance and existing operational behavior.
 - **Base/branch/worktree:** clean live main/origin c43f3c579d5dcbe00b7e701d3ade94864838f8dd; codex/ui-cva-appearance-004; output/worktrees/ui-cva-appearance-004.
@@ -86,3 +86,17 @@ Before main changed, isolated prospective **ad880899bbe78faebaea9786969b442a50bc
 **PASS** exact prospective cva-appearance, cva-response-ui-save and assessment-header checks using the verified Node22 executable and commands in the author handoff, each exit0. **PASS** same explicit candidate `../App` iOS export, process-local external TMPDIR, four assets, exit0; fresh Metro summary778modules (author765 cached summary), byte-identical bundle SHA256 **0a07e9d21c4821e2155e85fe1109acf908a3416f44b74996069e383ede68b983**. PASS clean prospective checkout/diff-check. Ignored validation files under prospective output. No broad DB/native/device evidence inferred; unchanged-domain N/A reasons above remain applicable.
 
 **Release software DoD PASS:** scoped acceptance, three relevant actual-source regressions, independent QA/UX/privacy/light boundary review and source-based narrow views, explicit bundle, owner-approved specification/guide wording, no unrelated churn, clean handoffs and changelog satisfied. Owner physical appearance remains pending; this is not full V1/pilot approval. Only task evidence changes after these checks; final exact-head/base protection and separate exact postmerge checks remain required.
+
+## Protected integration and exact postmerge evidence
+
+Final task-evidence-only head **275b36407beaaf6aad87fbfc503972a8dd3926e8** was trial-merged to isolated **ed7b0d663d52f9cd5ec2ed024d984018e1ccd056**. Tree **54427f794fe06efa8e8bbb6b896f17b6d7a8e269** exactly matched the candidate; production/probes/Product Specification/guide/changelog paths remained unchanged from tested prospective ad880899. Live main/base was rechecked c43f3c5 immediately before integration. PR50 reported CLEAN/MERGEABLE and was merged with `gh pr merge 50 --merge --match-head-commit 275b36407beaaf6aad87fbfc503972a8dd3926e8`, without admin bypass or direct main push.
+
+Protected [PR50](https://github.com/andrewstordy-gif/cup_app/pull/50) merged to actual main **fc73af4ebf48440bd11157d2af253183fc12254d**, tree **54427f794fe06efa8e8bbb6b896f17b6d7a8e269** matching final prospective. After fetching the actual merge object, separate exact-postmerge checks in the clean detached isolated checkout **PASS** actual cva-appearance, cva-response-ui-save including acknowledgement races, and assessment-header, all exit0; same candidate-relative explicit App iOS export/external TMPDIR **PASS**,778modules/fourassets/exit0. SHA256 **0a07e9d21c4821e2155e85fe1109acf908a3416f44b74996069e383ede68b983**, byte-identical to independent/prospective evidence. Clean checkout/diff-check PASS.
+
+Scoped software release DoD PASS as recorded; unchanged-domain N/A reasons are retained, not full V1/pilot approval. PM may fast-forward the normal development checkout and coordinate Metro/owner appearance checks. Owner physical Save timing, available/unavailable temperature and appearance are not inferred from software/browser evidence. Release Manager performed no normal-main source edits, phone/Metro/native operations or owner-data access. This final evidence commit changes only this record and is preserved on the task branch.
+
+- **Reviewed source:** bbe3d5c2c12810a20dfe998f3d19184d7bc40101
+- **Independent approval:** e9951ff7601e6209f5262242b916915417ad2b39
+- **Final PR head:** 275b36407beaaf6aad87fbfc503972a8dd3926e8
+- **Merged main:** fc73af4ebf48440bd11157d2af253183fc12254d
+- **Merge reference:** https://github.com/andrewstordy-gif/cup_app/pull/50
