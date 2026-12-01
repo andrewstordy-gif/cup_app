@@ -294,6 +294,7 @@ Purchasing/selection is not a Release 1 form and has no assigned NDEF form value
 - With five cups, these three cup-wise calculations reproduce the historical 2-points-per-qualifying-cup rule. For other counts they are Cup App adaptations.
 - For each Legacy taint or fault affecting `a` of `n` cups (`1 ≤ n ≤ 8`, `0 ≤ a ≤ n`), the deduction is `severity × a × 5 ÷ n`, where severity is 2 for a taint or 4 for a fault. With five cups this reproduces the historical per-affected-cup deduction; for other counts it is a five-cup-equivalent Cup App adaptation.
 - Any displayed non-five-cup Legacy total must be clearly labelled as adapted, not presented as an unqualified standard five-cup SCAA result. The exact form-definition version, numeric precision, and presentation require independent design review before implementation.
+- **Owner-approved tasting-footer exception (1 December 2026):** both CVA and Legacy tasting footers may use plain **Total score**. Non-five-cup adaptations and Legacy extended-quality provenance remain explicitly qualified in existing Session Details result information and existing export/history contracts. This presentation exception changes no calculation, precision, immutable form pin or historical meaning. Other result presentations retain the qualification requirements above.
 - The host selects the form for the session; participants do not select or change it during tasting.
 - The product may simplify screen layout for use at the table, but it must preserve the meaning and required fields of the selected form.
 

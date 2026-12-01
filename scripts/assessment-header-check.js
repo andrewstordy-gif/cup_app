@@ -68,5 +68,6 @@ assert.match(cva, /<AssessmentHeader[\s\S]*?temperature=\{cupStatus\?\.temp\}/);
 assert.match(legacy, /<AssessmentHeader[^>]*temperature=\{cupStatus\?\.temp\}/);
 assert.doesNotMatch(cva, /debugTag="CuppingScreen"/);
 assert.doesNotMatch(legacy, /headerUnavailable|temperatureText \?/);
-assert.doesNotMatch(cva + legacy, /hideUnavailableTemperature/, 'other existing form callers retain default header behavior');
+assert.doesNotMatch(cva, /hideUnavailableTemperature/, 'old CVA caller retains default header behavior');
+assert.equal((legacy.match(/<AssessmentHeader[^>]*hideUnavailableTemperature/g) || []).length, 2, 'approved Legacy loading and tasting headers opt in');
 console.log('Shared assessment header sample, measured/unavailable temperature, navigation and both-form wiring checks passed.');

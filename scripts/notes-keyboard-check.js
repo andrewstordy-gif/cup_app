@@ -27,8 +27,8 @@ const legacyKeyboardWrapEnd = legacy.indexOf('</KeyboardAvoidingView>', legacyKe
 const legacyFooter = legacy.indexOf('<View style={styles.footer}>', legacyKeyboardWrapStart);
 assert.ok(legacyKeyboardWrapStart >= 0 && legacyKeyboardWrapEnd > legacyKeyboardWrapStart && legacyFooter > legacyKeyboardWrapEnd,
   'Legacy keyboard avoidance applies to scrolling notes, not the fixed score/action footer');
-for (const label of ['Qualities', 'Flavour Notes', 'Describe the defect']) {
-  assert.match(legacy, new RegExp(`<NotesField label="${label}"[^>]*onFocus=\\{focusNotes\\}[^>]*onBlur=\\{blurNotes\\}`), `${label} scrolls above the keyboard and cancels on blur`);
+for (const label of ['Fragrance / Aroma notes', 'General tasting notes', 'Defect notes']) {
+  assert.match(legacy, new RegExp(`<NotesField[^>]*label="${label}"[^>]*onFocus=\\{focusNotes\\}[^>]*onBlur=\\{blurNotes\\}`), `${label} scrolls above the keyboard and cancels on blur`);
 }
 assert.match(defects, /onFocusDefectDescription,[\s\S]*?<NotesInput[^>]*onFocus=\{onFocusDefectDescription\} onBlur=\{onBlurDefectDescription\}/,
   'inline CVA defect notes forwards focus');

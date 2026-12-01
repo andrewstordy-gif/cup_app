@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-01] — Codex PM/Release Manager
 
+- UI-LEGACY-APPEARANCE-002 aligns the Legacy tasting form with the approved
+  clean appearance: compact labelled notes and flavour pills, trusted coffee
+  header and collapsible typed defects. Legacy rulers, cup checks, native
+  selectors, saved scores and recovery behavior are preserved.
+
 - UI-CVA-APPEARANCE-004 removes introductory and instruction clutter from the
   canonical CVA tasting screen, uses a plain Total score label and briefly
   acknowledges successful saves. Unavailable temperature is hidden only there;

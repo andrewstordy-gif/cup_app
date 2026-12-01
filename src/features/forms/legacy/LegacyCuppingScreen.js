@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { TypographyAuditText as Text } from '../../../components/ui/TypographyAuditText';
 import { NotesInput } from '../../../components/ui/NotesInput';
+import { AppIcon } from '../../../components/ui/AppIcon';
+import { KeywordPillRow } from '../../cupping/components/KeywordPillRow';
+import { tokenizeFlavourKeywords } from '../../cupping/data/flavourKeywords';
 import { AssessmentHeader } from '../../cupping/components/AssessmentHeader';
 import { AssessmentSampleIdentity } from '../../cupping/components/AssessmentSampleIdentity';
-import { AssessmentFormIntro } from '../../cupping/components/AssessmentFormIntro';
-import { AssessmentResultSection } from '../../cupping/components/AssessmentResultSection';
 import { LocalTastingActions } from '../../cupping/components/LocalTastingActions';
 import { AssessmentCupSelector } from '../../cupping/components/AssessmentCupSelector';
 import { focusNotesAboveKeyboard } from '../../cupping/components/focusNotesAboveKeyboard';
@@ -15,7 +16,7 @@ import { colors } from '../../../theme/colors';
 import { spacing } from '../../../theme/spacing';
 import { typography } from '../../../theme/typography';
 import { getLegacyResponse, saveLegacyResponse, discardLegacyRecoveryDraft } from '../../../data/sessionRepository';
-import { getProcessLabel, normalizeCuppingModeKey } from '../../cupping/constants/sessionDetails';
+import { getProcessLabel } from '../../cupping/constants/sessionDetails';
 import { PROFILE, resolveForm, scoreResponse } from '../contract';
 import { ORDINARY_MARKS, visibleMarks, scoreText, isExtendedMark, revealLowerForSelected, defectDeductionText, unavailableBeanCups } from './legacyQualityPresentation';
 import { legacyScoreGridLayout } from './legacyScoreGridLayout';
@@ -138,13 +139,32 @@ function VerticalObservationSection({ heading, children, footer }) {
   </View>;
 }
 
-function NotesField({ label, value, onChange, onFocus, onBlur, readOnly, placeholder, scale, showLabel = true }) {
-  return <View style={styles.observation}>{showLabel && <Text style={styles.rowLabel}>{label}</Text>}<NotesInput
-    value={value || ''} onChangeText={onChange} onFocus={onFocus} onBlur={onBlur} disabled={readOnly}
-    placeholder={placeholder || `Add ${label.toLowerCase()}`} accessibilityLabel={label}
-    style={{ minHeight: 114 * scale, borderRadius: 13 * scale, paddingHorizontal: 15 * scale,
-      paddingTop: 8 * scale, paddingBottom: 8 * scale, marginTop: spacing.sm }} /></View>;
+function NotesField({ label, value, onChange, onFocus, onBlur, readOnly, placeholder, scale, flavourPills = false }) {
+  const { width, fontScale } = useWindowDimensions();
+  const geometry = `${width}:${fontScale}`;
+  const geometryGeneration = useRef({ geometry });
+  if (geometryGeneration.current.geometry !== geometry) geometryGeneration.current = { geometry };
+  const generation = geometryGeneration.current;
+  const [measurement, setMeasurement] = useState({ geometry, height: 64 });
+  const height = value && measurement.geometry === geometry ? measurement.height : 64;
+  const [focused, setFocused] = useState(false);
+  if (measurement.geometry !== geometry) setMeasurement({ geometry, height: 64 });
+  return <View style={styles.observation}><Text style={styles.hint}>{label}</Text><NotesInput
+    value={value || ''} onChangeText={text => { if (!text) setMeasurement({ geometry, height: 64 }); onChange(text); }}
+    onFocus={event => { setFocused(true); onFocus?.(event); }}
+    onBlur={() => { setFocused(false); onBlur?.(); }} disabled={readOnly}
+    placeholder={placeholder || `Add ${label.toLowerCase()}...`} accessibilityLabel={label}
+    style={{ minHeight: 64, height }} onContentSizeChange={event => {
+      const contentHeight = event?.nativeEvent?.contentSize?.height;
+      if (typeof contentHeight !== 'number' || !Number.isFinite(contentHeight) || contentHeight <= 0) return;
+      const nextHeight = Math.max(64, Math.ceil(contentHeight) + 2);
+      setMeasurement(previous => geometryGeneration.current !== generation || previous.geometry !== geometry || previous.height === nextHeight ? previous : { geometry, height: nextHeight });
+    }} />
+    {flavourPills && !focused ? <KeywordPillRow pills={tokenizeFlavourKeywords(value || '').filter(token => token.type === 'pill')}
+      scale={scale} style={{ marginTop: spacing.xs }} /> : null}</View>;
 }
+
+const hasDefectError = errors => (errors || []).some(error => /^(scored_defect|bean_defect_type_masks|roast_defect_type_masks|defect_description)([.:]|$)/.test(error));
 
 function componentScore(value, n, oneCupUniformity = false) {
   if (oneCupUniformity && n === 1) return '10.00';
@@ -172,7 +192,13 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
   const [verticalField, setVerticalField] = useState(null);
   const [showLowerScores, setShowLowerScores] = useState(false);
   const [pendingDefectChoice, setPendingDefectChoice] = useState(null);
-  const [showResultBreakdown, setShowResultBreakdown] = useState(false);
+  const [defectsDisclosure, setDefectsDisclosure] = useState({ context: null, open: false });
+  const appearanceContext = `${sessionId}:${sampleId}:${savedContext?.loadEpoch ?? 'loading'}`;
+  const defectsOpen = defectsDisclosure.context === appearanceContext && defectsDisclosure.open;
+  const openDefectsForErrors = errors => {
+    if (hasDefectError(errors)) setDefectsDisclosure({ context: appearanceContext, open: true });
+  };
+  useEffect(() => { openDefectsForErrors(errors); }, [errors, appearanceContext]);
   const [loading, setLoading] = useState(true);
   const [readOnly, setReadOnly] = useState(false);
   const [hasPendingChanges, setHasPendingChanges] = useState(false);
@@ -221,7 +247,10 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
     setLoading(true);
     setReadOnly(true);
     setSavedContext(null);
-    setShowResultBreakdown(false);
+    setDefectsDisclosure({ context: null, open: false });
+    setPendingDefectChoice(null);
+    setQualityField(null);
+    setVerticalField(null);
     getLegacyResponse(sessionId, sampleId).then(saved => {
       if (cancelled) return;
       const loaded = saved?.recoveryDraft || saved?.response || { quality_ratings: {}, consistent_cups: n === 1 ? [1] : null };
@@ -270,6 +299,7 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
     const currentResponse = responseRef.current;
     const score = scoreResponse({ profile: PROFILE, f: 2, identity: form.identity, cup_count: n,
       response: currentResponse }, { profile: PROFILE, f: 2, identity: form.identity });
+    openDefectsForErrors(score?.errors);
     const shouldComplete = Boolean(score?.ok);
     const wasComplete = savedCompleteRef.current;
     setIsSavingDraft(true);
@@ -288,6 +318,7 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
         setMessage('');
         if (shouldComplete && !wasComplete) triggerBalloons();
       } else {
+        openDefectsForErrors(saved.errors);
         setMessage(`Could not save assessment: ${saved.error?.message || errorText(saved.errors)}`);
       }
     } finally {
@@ -338,7 +369,7 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
     ]);
   };
 
-  if (loading || !response) return <View style={styles.screen}><AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} onBackPress={onBackPress} scale={scale} /><Text style={styles.hint}>{message || 'Loading saved assessment…'}</Text></View>;
+  if (loading || !response) return <View style={styles.screen}><AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} hideUnavailableTemperature onBackPress={onBackPress} scale={scale} /><Text style={styles.hint}>{message || 'Loading saved assessment…'}</Text></View>;
   const defect = response.scored_defect;
   const beanTypeCups = selectedTypeCups(response.bean_defect_type_masks, BEAN_DEFECT_OPTIONS);
   const scoredBeanCups = Array.isArray(defect?.affected_cups) ? defect.affected_cups : [];
@@ -373,26 +404,11 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
     selectorScroll.current?.scrollTo({ y: 0, animated: false });
     setQualityField(key);
   };
-  const resultRows = result?.ok ? [
-    ...QUALITY.map(([key, label]) => ({ key, label, value: scoreText(response.quality_ratings[key]) })),
-    { key: 'quality', label: 'Quality subtotal', value: (result.components.quality.numerator / result.components.quality.denominator).toFixed(2) },
-    { key: 'uniformity', label: 'Uniformity', value: (result.components.uniformity.numerator / result.components.uniformity.denominator).toFixed(2) },
-    { key: 'sweetness', label: 'Sweetness', value: (result.components.sweetness.numerator / result.components.sweetness.denominator).toFixed(2) },
-    { key: 'clean-cup', label: 'Clean Cup', value: (result.components.clean_cup.numerator / result.components.clean_cup.denominator).toFixed(2) },
-    { key: 'bean', label: 'Bean-defect deduction', value: defectDeductionText(result.components.defect_deduction) },
-    { key: 'total', label: 'Total score', value: result.display_score, total: true },
-  ] : [];
-  const resultSummary = result?.ok ? <AssessmentResultSection
-    formLabel={`SCA Legacy · version ${result.identity.form_version}`}
-    provenance={result.label}
-    details={result.quality_scale_provenance?.outside_published_table_fields?.length ? [result.quality_scale_provenance.note] : []}
-    rows={resultRows} expanded={showResultBreakdown}
-    onToggle={() => setShowResultBreakdown(value => !value)} scale={scale} /> : null;
   const renderQualitySection = ([key, label]) => <View key={key}>
     <QualityRuler label={label} value={response.quality_ratings?.[key]} onPress={() => openQuality(key)}
       disabled={readOnly} showDivider={!['fragrance_aroma', 'acidity', 'body'].includes(key)} />
     {key === 'fragrance_aroma' && <VerticalObservationSection heading="Intensity" footer={
-      <NotesField label="Qualities" showLabel={false} placeholder="Add qualities..." value={response.aroma_qualities} readOnly={readOnly} scale={scale} onFocus={focusNotes} onBlur={blurNotes} onChange={value => edit(r => ({ ...r, aroma_qualities: value }))} />}>
+      <NotesField key={`${appearanceContext}:aroma`} label="Fragrance / Aroma notes" flavourPills value={response.aroma_qualities} readOnly={readOnly} scale={scale} onFocus={focusNotes} onBlur={blurNotes} onChange={value => edit(r => ({ ...r, aroma_qualities: value }))} />}>
         <VerticalRuler label="Dry" accessibilityContext={VERTICAL_FIELDS.dry_aroma_intensity} value={response.dry_aroma_intensity} readOnly={readOnly} scale={scale} onPress={() => setVerticalField('dry_aroma_intensity')} />
         <VerticalRuler label="Break" accessibilityContext={VERTICAL_FIELDS.break_aroma_intensity} value={response.break_aroma_intensity} readOnly={readOnly} scale={scale} onPress={() => setVerticalField('break_aroma_intensity')} />
     </VerticalObservationSection>}
@@ -404,14 +420,13 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
     </VerticalObservationSection>}
   </View>;
   return <View style={styles.screen}>
-    <AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} onBackPress={goBack} scale={scale} />
+    <AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} hideUnavailableTemperature onBackPress={goBack} scale={scale} />
     {showOpenIdentity ? <AssessmentSampleIdentity name={savedContext.identity.name}
-      process={getProcessLabel(savedContext.identity.process) || savedContext.identity.process} scale={scale} /> : null}
+      process={getProcessLabel(savedContext.identity.process) || savedContext.identity.process} scale={scale} appearance="panel" /> : null}
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <View style={styles.formContent}>
     <ScrollView style={styles.formScroll} ref={formScroll} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive"
       contentContainerStyle={[styles.content, { paddingHorizontal: 24 * scale }]}>
-      <AssessmentFormIntro form={2} cuppingMode={cuppingMode} cupCount={n} />
       <LocalTastingActions showCompletion={false} sessionId={sessionId} sampleId={sampleId} access={savedContext?.access} tasting={savedContext?.tasting}
         disabled={hasPendingChanges || isSavingDraft} onAdopted={saved => {
           setSavedContext(saved); responseRef.current = saved.response; setResponse(saved.response);
@@ -427,10 +442,17 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
       <CupSet label="Sweetness" score={componentScore(response.sweet_cups, n)} scoreAction value={response.sweet_cups} count={n} readOnly={readOnly} scale={scale}
         selectAllCups={allSweetCups} onChange={value => edit(r => ({ ...r, sweet_cups: value }))} />
       {QUALITY.slice(6).map(renderQualitySection)}
-      <NotesField label="Flavour Notes" showLabel={false} placeholder="Add flavour notes..." value={response.notes} readOnly={readOnly} scale={scale} onFocus={focusNotes} onBlur={blurNotes} onChange={value => edit(r => ({ ...r, notes: value }))} />
+      <NotesField key={`${appearanceContext}:general`} label="General tasting notes" flavourPills value={response.notes} readOnly={readOnly} scale={scale} onFocus={focusNotes} onBlur={blurNotes} onChange={value => edit(r => ({ ...r, notes: value }))} />
       <View style={styles.defectsSection}>
+      <Pressable onPress={() => setDefectsDisclosure({ context: appearanceContext, open: !defectsOpen })}
+        accessibilityRole="button" accessibilityLabel="Defects" accessibilityState={{ expanded: defectsOpen }} style={styles.defectsHeading}>
+        <View style={styles.defectsTitle}><Text style={styles.sectionTitle}>Defects</Text>
+          <AppIcon name={defectsOpen ? 'chevron-up' : 'chevron-down'} role="icon_navigation" /></View>
+        <Text style={styles.rowValue} accessibilityLabel={`Defects score impact ${beanDefectImpact === '—' ? 'not yet available' : `${beanDefectImpact} points`}`}>{beanDefectImpact}</Text>
+      </Pressable>
+      {defectsOpen && <View>
       <View style={styles.defectGroup}>
-      <DesignCDefectTypeItem title="Bean defects" description="Tap a cup to choose its defect type. Clean cups are unavailable."
+      <DesignCDefectTypeItem title="Bean defects"
         selectedSlots={beanTypeCups} maxCount={n} options={BEAN_DEFECT_OPTIONS} defectCupSlots={response.bean_defect_type_masks || {}}
         disabled={readOnly} disabledSlots={disabledBeanCups} disabledReason="marked Clean Cup"
         scale={scale} isLastInGroup paddingVertical={0} scoreImpact={beanDefectImpact}
@@ -449,18 +471,18 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
       </>}
       </View>
       <View style={styles.defectGroup}>
-      <DesignCDefectTypeItem title="Roast defects" description="Tap a cup to choose its roast defect. No impact on score."
+      <DesignCDefectTypeItem title="Roast defects"
         selectedSlots={roastTypeCups} maxCount={n} options={ROAST_DEFECT_OPTIONS} defectCupSlots={response.roast_defect_type_masks || {}}
         disabled={readOnly} scale={scale} isLastInGroup paddingVertical={0}
         onSlotPress={cup => setPendingDefectChoice({ group: 'roast', cup })} />
       </View>
       <View style={styles.defectGroup}>
-      <NotesField label="Describe the defect" showLabel={false} value={response.defect_description} readOnly={readOnly} scale={scale} placeholder="Describe the defect..." onFocus={focusNotes} onBlur={blurNotes}
+      <NotesField key={`${appearanceContext}:defect`} label="Defect notes" value={response.defect_description} readOnly={readOnly} scale={scale} placeholder="Add defect notes..." onFocus={focusNotes} onBlur={blurNotes}
         onChange={value => edit(r => ({ ...r, defect_description: value }))} />
       </View>
+      </View>}
       </View>
       {errors.length > 0 && <View style={styles.section}><Text style={styles.error}>Assessment needs attention:</Text><Text style={styles.error}>{errorText(errors)}</Text></View>}
-      {resultSummary}
     </ScrollView>
     </View>
     </KeyboardAvoidingView>
@@ -468,7 +490,7 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
       options={pendingGroup?.options || []} selectedKeys={pendingSelectedTypes} onSelect={selectDefectType}
       onClose={() => setPendingDefectChoice(null)} scale={scale} />
     <View style={styles.footer}>
-      <View style={styles.overallRow} accessibilityLiveRegion="polite"><Text style={styles.rowLabel}>{displayedResult?.ok && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text><Text style={styles.overallValue}>{displayedResult?.ok ? displayedResult.display_score : '—'}</Text></View>
+      <View style={styles.overallRow} accessibilityLiveRegion="polite"><Text style={styles.rowLabel}>Total score</Text><Text style={styles.overallValue}>{displayedResult?.ok ? displayedResult.display_score : '—'}</Text></View>
       <Pressable onPress={hasPendingChanges ? saveAssessment : scanNextCup}
       disabled={isSavingDraft || (!hasPendingChanges && typeof onScanPress !== 'function')} accessibilityRole="button"
       accessibilityLabel={hasPendingChanges ? 'Save Legacy assessment' : 'Scan cup'}
@@ -558,6 +580,8 @@ const styles = StyleSheet.create({
   formContent: { flex: 1 },
   formScroll: { flex: 1 },
   defectsSection: { gap: 0 },
+  defectsHeading: { minHeight: 64, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingVertical: spacing.md },
+  defectsTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexShrink: 1 },
   defectGroup: { gap: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: spacing.md },
   overallRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: spacing.sm },
   overallValue: { ...typography.text_secondary_metric, color: colors.ink },
