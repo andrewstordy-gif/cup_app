@@ -97,11 +97,11 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   }
   const defectsExpanded = defectDisclosure.context === contextKey && defectDisclosure.expanded;
   const finalResult = !dirty && saved?.complete && loadedContext === contextKey ? saved.result : null;
-  const scoreInformation = useScoreInformation([Boolean(finalResult), contextKey, saved?.loadEpoch, finalResult]);
+  const brewing = cupStateNumber === 2 && !startInFinalMode;
+  const scoreInformation = useScoreInformation([Boolean(finalResult) && !brewing, contextKey, saved?.loadEpoch, finalResult]);
   const autoScrolled = useRef(null);
   const layoutReady = useRef(false);
   const [displayElapsedSeconds, setDisplayElapsedSeconds] = useState(elapsedSeconds);
-  const brewing = cupStateNumber === 2 && !startInFinalMode;
   useEffect(() => { setDisplayElapsedSeconds(elapsedSeconds); }, [elapsedSeconds, sampleId]);
   useEffect(() => {
     if (!brewing) return undefined;
