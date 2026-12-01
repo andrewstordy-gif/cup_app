@@ -9,7 +9,10 @@ import { ScoreSelector } from '../../../components/ui/ScoreSelector';
 import { AssessmentHeader } from '../components/AssessmentHeader';
 import { AssessmentSampleIdentity } from '../components/AssessmentSampleIdentity';
 import { AssessmentFormIntro } from '../components/AssessmentFormIntro';
-import { AssessmentResultSection } from '../components/AssessmentResultSection';
+import { ScoreInformation, useScoreInformation } from '../components/ScoreInformation';
+import { CvaInstructionHeading } from '../components/CanonicalCvaAppearance';
+import { canonicalCvaDefectSummary } from '../components/canonicalCvaDefectSummary';
+import { AppIcon } from '../../../components/ui/AppIcon';
 import { LocalTastingActions } from '../components/LocalTastingActions';
 import { AssessmentCupSelector } from '../components/AssessmentCupSelector';
 import { DefectsSection } from '../components/DefectsSection';
@@ -33,13 +36,28 @@ function ZeroAssessment({ label, cups, amount, onPress, disabled }) {
     accessibilityState={{ disabled }}><Text style={styles.impact}>{value}</Text></Pressable>;
 }
 
-function CaptureNotes({ label, value, onChange, disabled, scrollRef, showLabel = false }) {
+function CaptureNotes({ label, value, onChange, disabled, scrollRef, context = '', showLabel = true }) {
+  const { width, fontScale } = useWindowDimensions();
+  const key = JSON.stringify([context, label, width, fontScale]);
+  const [measurement, setMeasurement] = useState({ key, context, height: 64 });
+  const height = !value ? 64 : measurement.context === context ? measurement.height : 64;
+  if (measurement.key !== key) setMeasurement({ key, context, height });
   const cancel = useRef(null);
   const [focused, setFocused] = useState(false);
   useEffect(() => () => cancel.current?.(), []);
   return <View style={styles.notes}>
     {showLabel ? <Text style={styles.hint}>{label}</Text> : null}
-    <NotesInput value={value || ''} onChangeText={onChange} disabled={disabled}
+    <NotesInput key={`${context}:${label}`} value={value || ''} onChangeText={text => {
+      if (!text) setMeasurement(previous => previous.key !== key || previous.height === 64 ? previous : { key, context, height: 64 });
+      onChange?.(text);
+    }} disabled={disabled}
+      style={{ minHeight: 64, height }}
+      onContentSizeChange={event => {
+        const contentHeight = event?.nativeEvent?.contentSize?.height;
+        if (typeof contentHeight !== 'number' || !Number.isFinite(contentHeight) || contentHeight <= 0) return;
+        const nextHeight = Math.max(64, Math.ceil(contentHeight) + 2);
+        setMeasurement(previous => previous.key !== key || previous.height === nextHeight ? previous : { key, context, height: nextHeight });
+      }}
       placeholder={`Add ${label.toLowerCase()}...`} accessibilityLabel={label}
       onFocus={event => { setFocused(true); cancel.current?.(); cancel.current = focusNotesAboveKeyboard(scrollRef, event, spacing.md); }}
       onBlur={() => { setFocused(false); cancel.current?.(); }} />
@@ -71,12 +89,19 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState(false);
-  const [categoryExpanded, setCategoryExpanded] = useState(false);
-  const [breakdownExpanded, setBreakdownExpanded] = useState(false);
+  const [defectDisclosure, setDefectDisclosure] = useState({ context: contextKey, expanded: false });
+  const pendingMissingDefects = useRef(null);
+  if (defectDisclosure.context !== contextKey) {
+    setDefectDisclosure({ context: contextKey, expanded: false });
+    pendingMissingDefects.current = null;
+  }
+  const defectsExpanded = defectDisclosure.context === contextKey && defectDisclosure.expanded;
+  const finalResult = !dirty && saved?.complete && loadedContext === contextKey ? saved.result : null;
+  const brewing = cupStateNumber === 2 && !startInFinalMode;
+  const scoreInformation = useScoreInformation([Boolean(finalResult) && !brewing, contextKey, saved?.loadEpoch, finalResult]);
   const autoScrolled = useRef(null);
   const layoutReady = useRef(false);
   const [displayElapsedSeconds, setDisplayElapsedSeconds] = useState(elapsedSeconds);
-  const brewing = cupStateNumber === 2 && !startInFinalMode;
   useEffect(() => { setDisplayElapsedSeconds(elapsedSeconds); }, [elapsedSeconds, sampleId]);
   useEffect(() => {
     if (!brewing) return undefined;
@@ -210,27 +235,26 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
     response.defective_cups.length === 0 && response.defect_type_masks != null && (independentDeductions || response.evenly_defective_all_cups === false);
   const needsNoSourceAssessment = sourceCups.length === 0 && !noSourceRecorded;
   const showEven = !independentDeductions && n > 1 && sourceCups.length === n;
-  const finalResult = !dirty && saved.complete ? saved.result : null;
-  const notes = (key, label) => <CaptureNotes label={`${label} notes`} showLabel={key !== 'fragrance_aroma'} value={response.affective_notes?.[key]}
+  const notes = (key, label) => <CaptureNotes label={`${label} notes`} showLabel context={`${contextKey}:${saved.loadEpoch}`} value={response.affective_notes?.[key]}
     disabled={disabled} scrollRef={scroll} onChange={text => update(previous => ({ ...previous,
       affective_notes: { ...previous.affective_notes, [key]: text } }))} />;
   const jumpToMissing = () => {
     const first = inspection.final.errors[0]?.split(':')[0];
     const field = first?.startsWith('ratings.') ? first.slice(8) : first === 'ratings' ? 'fragrance'
       : first === 'non_uniform_cups' ? 'uniformity' : 'defects';
+    if (field === 'defects' && !defectsExpanded) {
+      pendingMissingDefects.current = contextKey;
+      setDefectDisclosure({ context: contextKey, expanded: true });
+      return;
+    }
     scroll.current?.scrollTo({ y: positions.current[field] || 0, animated: true });
   };
   const beanValue = needsNoSourceAssessment ? '—' : sourceCups.length ? `−${(20 * sourceCups.length / n).toFixed(2)}` : '0.00';
-  const rows = finalResult ? [
-    ...Object.entries(RATINGS).map(([label, key]) => ({ key, label, value: saved.response.ratings[key].toFixed(2) })),
-    { key: 'base', label: 'Base CVA score', value: (21 * Object.values(saved.response.ratings).reduce((sum, value) => sum + value, 0) / 32 + 211 / 4).toFixed(2) },
-    { key: 'uniformity', label: 'Uniformity deduction', value: `−${(10 * saved.response.non_uniform_cups.length / n).toFixed(2)}` },
-    { key: 'defects', label: 'Bean-defect deduction', value: `−${(20 * saved.response.defective_cups.length / n).toFixed(2)}` },
-    { key: 'total', label: 'Total score', value: finalResult.display_score, total: true },
-  ] : [];
+  const defectSummary = canonicalCvaDefectSummary(response, n, sourceCups, needsNoSourceAssessment);
+  const instructionContext = `${contextKey}:${saved.loadEpoch}`;
   return <View style={styles.screen} {...pager.panHandlers}>
     <AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} onBackPress={goBack} scale={scale} />
-    {saved.identity?.visible ? <AssessmentSampleIdentity name={saved.identity.name} process={getProcessLabel(saved.identity.process) || saved.identity.process} scale={scale} /> : null}
+    {saved.identity?.visible ? <AssessmentSampleIdentity appearance="panel" name={saved.identity.name} process={getProcessLabel(saved.identity.process) || saved.identity.process} scale={scale} /> : null}
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets={false}
         onLayout={() => { layoutReady.current = true; scrollToInitialTarget(); }}
@@ -252,28 +276,41 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
               <Text style={[styles.ratingText, response.ratings?.[key] === value && styles.selectedText]}>{value}</Text>
             </Pressable>)}
           </View>
-          {key === 'aroma' ? notes('fragrance_aroma', NOTES.fragrance_aroma) : null}
+          {key === 'aroma' ? <><View style={[styles.inputDivider, { marginTop: spacing.sm * scale }]} />{notes('fragrance_aroma', NOTES.fragrance_aroma)}</> : null}
         </View>)}
-        <CaptureNotes label="General tasting notes" showLabel value={response.general_affective_notes} disabled={disabled} scrollRef={scroll}
+        <CaptureNotes label="General tasting notes" context={`${contextKey}:${saved.loadEpoch}`} showLabel value={response.general_affective_notes} disabled={disabled} scrollRef={scroll}
           onChange={text => update({ general_affective_notes: text })} />
-        <Pressable style={styles.action} accessibilityRole="button" accessibilityState={{ expanded: categoryExpanded }}
-          accessibilityLabel="Category notes optional" onPress={() => setCategoryExpanded(value => !value)}>
-          <Text style={styles.actionText}>{categoryExpanded ? 'Hide category notes (optional)' : 'Category notes (optional)'}</Text>
-        </Pressable>
-        {categoryExpanded ? Object.entries(NOTES).filter(([key]) => key !== 'fragrance_aroma').map(([key, label]) =>
-          <View key={key}>{notes(key, label)}</View>) : null}
         <View style={[styles.section, { paddingVertical: spacing.md * scale }]} onLayout={event => { positions.current.uniformity = event.nativeEvent.layout.y; }}>
-          <View style={styles.titleRow}><Text style={styles.title}>Uniformity</Text>
-            {n === 1 ? <Text style={styles.impact}>0.00</Text> : <ZeroAssessment label="Uniformity" cups={nonUniform}
-              amount={10 * (nonUniform?.length || 0) / n} onPress={() => update({ non_uniform_cups: nonUniform == null ? [] : null })} disabled={disabled} />}
-          </View>
-          <Text style={styles.hint}>{n === 1 ? 'Not applicable with one cup.' : nonUniform == null
-            ? 'Not assessed. Tap — to record no non-uniform cups.' : nonUniform.length ? 'Select cups that are not uniform.' : 'Assessed: none. Tap 0.00 to mark unassessed.'}</Text>
+          <CvaInstructionHeading title="Uniformity" context={instructionContext}
+            instruction={n === 1 ? 'Not applicable with one cup.' : nonUniform == null ? 'Not assessed. Tap — to record no non-uniform cups.' : 'Select cups that are not uniform. Tap 0.00 to mark unassessed when no cups are selected.'}
+            trailing={n === 1 ? <Text style={styles.impact}>0.00</Text> : <ZeroAssessment label="Uniformity" cups={nonUniform}
+              amount={10 * (nonUniform?.length || 0) / n} onPress={() => update({ non_uniform_cups: nonUniform == null ? [] : null })} disabled={disabled} />} />
+          {nonUniform == null && n > 1 ? <Text style={styles.hint}>Uniformity not assessed.</Text> : null}
           {n > 1 ? <AssessmentCupSelector label="Non-uniform" selectedSlots={nonUniform || []} maxCount={n}
             onChange={cups => update({ non_uniform_cups: cups })} disabled={disabled} scale={scale} /> : null}
         </View>
-        <View onLayout={event => { positions.current.defects = event.nativeEvent.layout.y; }}>
-          <DefectsSection variant="designC" inline scale={scale} cupTotal={n} defectCupSlots={cvaUiMasks(response)}
+        <View testID="cva-defects" style={defectsExpanded ? styles.expandedDefects : undefined} onLayout={event => {
+          positions.current.defects = event.nativeEvent.layout.y;
+          if (defectsExpanded && pendingMissingDefects.current === contextKey) {
+            pendingMissingDefects.current = null;
+            scroll.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: true });
+          }
+        }}>
+          <Pressable style={styles.defectsSummary} accessibilityRole="button"
+            accessibilityState={{ expanded: defectsExpanded }} accessibilityLabel={`Defects, ${beanValue === '—' ? 'not assessed' : `bean deduction ${beanValue} points`}, ${defectSummary.text}${defectSummary.notes ? ', Notes recorded' : ''}`}
+            onPress={() => setDefectDisclosure({ context: contextKey, expanded: !defectsExpanded })}>
+            <View style={styles.titleRow}><View style={styles.disclosureTitle}><Text style={styles.title}>Defects</Text><AppIcon name={defectsExpanded ? 'chevron-up' : 'chevron-down'} role="icon_navigation" /></View><Text style={styles.impact}>{beanValue}</Text></View>
+            <Text style={styles.hint}>{defectSummary.text}</Text>
+            {defectSummary.notes ? <Text style={styles.hint}>Notes recorded</Text> : null}
+          </Pressable>
+          {defectsExpanded ? <>
+
+          <DefectsSection variant="designC" inline scale={scale}
+            inlineHeadings={{ bean: <CvaInstructionHeading title="Bean defects" context={instructionContext}
+              instruction="Select cups with bean defects. Other is an observation only and does not affect the score."
+              trailing={<Text style={styles.impact} accessibilityLiveRegion="polite" accessibilityLabel={`Bean defects score impact ${beanValue === '—' ? 'not yet available' : `${beanValue} points`}`}>{beanValue}</Text>} />,
+              roast: <CvaInstructionHeading title="Roast defects" context={instructionContext}
+                instruction="Select cups with roast defects. Roast defects are observations only and do not affect the score." /> }} cupTotal={n} defectCupSlots={cvaUiMasks(response)}
             scoredDefectCount={sourceCups.length} defectiveCupSlots={response.defective_cups || []}
             disabled={disabled} onChangeDefectCupSlots={(key, cups) => update(previous => changeCvaMask(previous, key, cups, n))}
             beanAssessment={{ value: beanValue,
@@ -295,18 +332,19 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
               <Text style={[styles.hint, response.evenly_defective_all_cups === value && styles.selectedText]}>{label}</Text>
             </Pressable>)}
           </View> : null}
-          <CaptureNotes label="Defect description" value={response.defect_description} disabled={disabled} scrollRef={scroll}
+          <View style={styles.inputDivider} />
+          <CaptureNotes label="Defect notes" context={`${contextKey}:${saved.loadEpoch}`} value={response.defect_description} disabled={disabled} scrollRef={scroll}
             onChange={text => update({ defect_description: text })} />
+          </> : null}
         </View>
         {message ? <Text accessibilityLiveRegion="polite" style={[styles.hint, error && styles.error]}>{message}</Text> : null}
         {guidance.length ? <View style={styles.section}><Text style={styles.hint}>Still needed: {guidance.join('; ')}.</Text>
           <Pressable style={styles.action} accessibilityRole="button" onPress={jumpToMissing}><Text style={styles.actionText}>Review first unfinished field</Text></Pressable></View> : null}
-        {finalResult ? <AssessmentResultSection formLabel={`CVA · Affective · version ${saved.trusted.identity.form_version}${saved.historicalReadOnly ? ' · historical read-only' : ''}`} provenance={finalResult.label}
-          rows={rows} expanded={breakdownExpanded} onToggle={() => setBreakdownExpanded(value => !value)} scale={scale} /> : null}
+
       </ScrollView>
     </KeyboardAvoidingView>
     <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
-      <View style={styles.titleRow}><Text style={styles.footerLabel}>{finalResult && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text>
+      <View style={[styles.titleRow, styles.footerScoreRow]}><View style={styles.footerHeading}><Text style={styles.footerLabel}>{finalResult && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text>{finalResult ? <View style={{ width: 44 }}><ScoreInformation heading="" paragraphs={[finalResult.label]} {...scoreInformation} /></View> : null}</View>
         <Text style={styles.total}>{finalResult?.display_score || '—'}</Text></View>
       <FullPageButton label={dirty ? 'SAVE' : 'SCAN CUP'} onPress={dirty ? save : onScanPress}
         loading={pending || isScanInProgress} disabled={pending || isScanInProgress || (dirty ? disabled : typeof onScanPress !== 'function')}
@@ -320,20 +358,26 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.surface },
   section: { borderBottomWidth: 1, borderColor: colors.quietBorder, paddingVertical: spacing.md },
   title: { ...typography.text_section_title, color: colors.ink, flexShrink: 1 },
+  inputDivider: { borderTopWidth: 1, borderColor: colors.quietBorder },
+  expandedDefects: { borderBottomWidth: 1, borderColor: colors.quietBorder },
+  defectsSummary: { minHeight: 64, paddingVertical: spacing.md },
+  disclosureTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs, flex: 1, minWidth: 0 },
+  footerHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flex: 1, minWidth: 44 },
+  footerScoreRow: { flexWrap: 'wrap' },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   ratingRow: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'nowrap' },
   rating: { borderWidth: 2.3, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
   ratingText: { ...typography.text_body, color: colors.ink, fontWeight: '600', lineHeight: 23 },
   selected: { backgroundColor: colors.ink }, selectedText: { color: colors.surface },
   hint: { ...typography.text_secondary_body, color: colors.inkSoft, marginVertical: spacing.xs },
-  impact: { ...typography.text_body, color: colors.action },
+  impact: { ...typography.text_body, color: colors.action, flexShrink: 0 },
   zeroAction: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' },
   notes: { marginVertical: spacing.sm },
   action: { minHeight: 44, justifyContent: 'center', paddingVertical: spacing.sm },
   actionText: { ...typography.text_secondary_body, color: colors.action },
   evenChoice: { minHeight: 44, borderWidth: 1, borderColor: colors.quietBorder, borderRadius: 12, padding: spacing.sm, marginVertical: spacing.xs },
   footer: { backgroundColor: colors.surface, borderTopWidth: 1, borderColor: colors.quietBorder, paddingTop: spacing.sm, gap: spacing.md },
-  total: { ...typography.text_secondary_metric, color: colors.ink },
-  footerLabel: { ...typography.text_body, color: colors.ink },
+  total: { ...typography.text_secondary_metric, color: colors.ink, flexShrink: 0, marginLeft: 'auto' },
+  footerLabel: { ...typography.text_body, color: colors.ink, flexShrink: 1, minWidth: 0 },
   error: { color: colors.danger },
 });

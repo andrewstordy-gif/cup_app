@@ -8,6 +8,16 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ---
 
+## [2026-12-01] — Codex PM/Release Manager
+
+- UI-CVA-APPEARANCE-002 simplifies the canonical CVA tasting form with a
+  distinct coffee header, compact growing notes and a collapsible Defects
+  section. Instructions move behind circled information controls; optional
+  category inputs and the full Result section are removed from this view.
+  Saved scoring rules, hidden note values, identity guards and other forms'
+  default styling are preserved. The canonical total and scoring qualification
+  remain available.
+
 ## [2026-11-30] — Codex PM/Release Manager
 
 - UI-SESSIONS-005 adds a truthful local sample count beside each row's form

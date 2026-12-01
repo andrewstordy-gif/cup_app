@@ -9,6 +9,7 @@ export function IconButton({
   onPress,
   disabled = false,
   accessibilityLabel,
+  accessibilityState,
   style,
   iconStyle,
   color,
@@ -22,6 +23,7 @@ export function IconButton({
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      {...(accessibilityState ? { accessibilityState } : {})}
       style={({ pressed }) => [
         styles.button,
         {
