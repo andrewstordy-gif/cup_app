@@ -7,6 +7,7 @@ const { PROFILE, resolveForm } = require('../src/features/forms/contract');
 const responseTools = require('../src/features/cupping/data/cvaResponse');
 const root = path.resolve(__dirname, '..');
 const filename = path.join(root, 'src/features/cupping/screens/CanonicalCvaScreen.js');
+let deferState = false; const deferred = [];
 const hooks = []; let cursor = 0, effects = [], pendingWrite, calls = [], celebrations = 0, readFailure = false, alerts = [], exits = 0, scrolls = [], swipes = [];
 const react = {
   createElement: (type, props, ...children) => {
@@ -15,7 +16,7 @@ const react = {
   },
   useRef(value) { const index = cursor++; return hooks[index] || (hooks[index] = { current: value }); },
   useState(value) { const index = cursor++; if (!(index in hooks)) hooks[index] = typeof value === 'function' ? value() : value;
-    return [hooks[index], next => { hooks[index] = typeof next === 'function' ? next(hooks[index]) : next; }]; },
+    return [hooks[index], next => { const apply = () => { hooks[index] = typeof next === 'function' ? next(hooks[index]) : next; }; if (deferState && typeof next === 'function') deferred.push(apply); else apply(); }]; },
   useEffect(effect, deps) { const index = cursor++; const old = hooks[index];
     if (!old || deps.some((value, i) => value !== old.deps[i])) {
       old?.cleanup?.(); const record = { deps }; hooks[index] = record; effects.push(() => { record.cleanup = effect(); });
@@ -154,4 +155,81 @@ async function main() {
   for (const hook of hooks) hook?.cleanup?.();
   console.log('CVA actual component Save callback checks passed: no pre-commit acknowledgement, retained newer edits, static failures, context isolation.');
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+main().then(successMessageTimingChecks).catch(error => { console.error(error); process.exitCode = 1; });
+
+async function successMessageTimingChecks() {
+  const originalSetTimeout = global.setTimeout, originalClearTimeout = global.clearTimeout;
+  let now = 0, nextTimer = 0;
+  const timers = new Map();
+  global.setTimeout = (callback, delay) => { const id = ++nextTimer; timers.set(id, { callback, due: now + delay }); return id; };
+  global.clearTimeout = id => timers.delete(id);
+  const advance = duration => {
+    now += duration;
+    for (const [id, timer] of [...timers]) if (timer.due <= now) { timers.delete(id); timer.callback(); }
+  };
+  const reset = async () => {
+    hooks.forEach(hook => hook?.cleanup?.()); hooks.length = 0; cursor = 0; effects = []; calls = []; timers.clear(); deferred.length = 0;
+    readFailure = false;
+    const response = { ...responseTools.createCvaDraft(3), ratings: Object.fromEntries(Object.values(responseTools.RATINGS).map(key => [key, 7])) };
+    Object.assign(initial, { n: 3, response, complete: true, result: responseTools.inspectCvaResponse(response, trusted, 3).result,
+      revision: 1, sessionComplete: false, access: { canWrite: true }, identity: { visible: false }, tasting: { contextToken: 'timer-context' } });
+    props = { sessionId: 'timer-session', sampleId: 'A', tagType: 'ntag_cup', startInFinalMode: true, onScanPress() {} };
+    render(); await tick(); return render();
+  };
+  const hasText = value => JSON.stringify(render()).includes(value);
+  const startSave = () => {
+    let tree = render();
+    const eight = find(tree, node => node.props?.accessibilityLabel === 'Fragrance 8 of 9');
+    find(tree, node => node.props?.accessibilityLabel === `Fragrance ${eight.props.accessibilityState.selected ? 7 : 8} of 9`).props.onPress();
+    tree = render(); return find(tree, node => node.type === 'FooterButton').props.onPress();
+  };
+  const acknowledge = async (pending, complete = true) => {
+    const response = calls.at(-1).response;
+    pendingWrite.resolve({ saved: true, revision: calls.length + 1, response, complete,
+      result: complete ? responseTools.inspectCvaResponse(response, trusted, 3).result : null, errors: complete ? [] : ['ratings'] });
+    await pending; render();
+  };
+  const currentCallback = () => { assert.equal(timers.size, 1); return [...timers.values()][0].callback; };
+  try {
+    await reset(); await acknowledge(startSave());
+    assert(hasText('Assessment saved.')); advance(2999); assert(hasText('Assessment saved.'));
+    advance(1); assert(!hasText('Assessment saved.'), 'successful current acknowledgement hides after three seconds');
+
+    await reset(); await acknowledge(startSave()); const first = currentCallback(); advance(2000);
+    await acknowledge(startSave()); const second = currentCallback();
+    first(); assert(hasText('Assessment saved.'), 'older same-text acknowledgement cannot clear newer success');
+    advance(2999); assert(hasText('Assessment saved.')); advance(1); assert(!hasText('Assessment saved.'));
+
+    await reset(); await acknowledge(startSave()); const beforeNewSave = currentCallback();
+    const pending = startSave(); let tree = render(); find(tree, node => node.type === 'AssessmentHeader').props.onBackPress();
+    beforeNewSave(); assert(hasText('Saving the assessment. Please wait before leaving.'), 'old success timer cannot clear a pending-save message');
+    pendingWrite.reject(new Error('SECRET timer test failure')); await pending;
+    beforeNewSave(); advance(10000); assert(hasText('Could not save the assessment.'), 'errors are not transient success');
+
+    await reset(); const draft = startSave(); await acknowledge(draft, false);
+    assert(hasText('Draft saved. Still needed:')); assert.equal(timers.size, 0); advance(10000); assert(hasText('Draft saved. Still needed:'));
+
+    await reset(); const newerEdits = startSave(); tree = render();
+    find(tree, node => node.props?.accessibilityLabel === 'Aroma 8 of 9').props.onPress();
+    await acknowledge(newerEdits); assert(hasText('Your newer edits still need saving.')); assert.equal(timers.size, 0);
+
+    await reset(); await acknowledge(startSave()); const oldContext = currentCallback();
+    props = { ...props, sampleId: 'B' }; render(); await tick(); render();
+    readFailure = true; props = { ...props, sampleId: 'A', scanRevision: 2 }; render(); await tick(); render();
+    oldContext(); advance(10000); assert(hasText('Could not load this assessment.'), 'A-B-A navigation cannot revive old timer effects');
+
+    await reset(); await acknowledge(startSave()); const queued = currentCallback();
+    deferState = true; queued(); deferState = false; assert.equal(deferred.length, 1);
+    const failure = startSave(); pendingWrite.reject(new Error('SECRET later failure')); await failure;
+    deferred.splice(0).forEach(apply => apply());
+    assert(hasText('Could not save the assessment.'), 'deferred older clear cannot overwrite a later failure');
+
+    await reset(); await acknowledge(startSave()); const unmounted = currentCallback();
+    hooks.forEach(hook => hook?.cleanup?.()); const afterCleanup = JSON.stringify(hooks);
+    unmounted(); assert.equal(JSON.stringify(hooks), afterCleanup, 'unmounted acknowledgement timer is inert'); assert.equal(timers.size, 0);
+    console.log('CVA success acknowledgement timing passed: expiry, repeated success, pending/error/draft/newer edits, A-B-A context, deferred updater and unmount.');
+  } finally {
+    hooks.forEach(hook => hook?.cleanup?.());
+    global.setTimeout = originalSetTimeout; global.clearTimeout = originalClearTimeout; deferState = false; deferred.length = 0;
+  }
+}

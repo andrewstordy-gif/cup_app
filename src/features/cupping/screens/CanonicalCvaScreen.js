@@ -8,7 +8,6 @@ import { CupStatusStrip } from '../../../components/ui/CupStatusStrip';
 import { ScoreSelector } from '../../../components/ui/ScoreSelector';
 import { AssessmentHeader } from '../components/AssessmentHeader';
 import { AssessmentSampleIdentity } from '../components/AssessmentSampleIdentity';
-import { AssessmentFormIntro } from '../components/AssessmentFormIntro';
 import { CvaInstructionHeading } from '../components/CanonicalCvaAppearance';
 import { canonicalCvaDefectSummary } from '../components/canonicalCvaDefectSummary';
 import { AppIcon } from '../../../components/ui/AppIcon';
@@ -86,7 +85,21 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   const [loadedContext, setLoadedContext] = useState(null);
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessageValue] = useState('');
+  const messageGeneration = useRef(0);
+  const successMessageTimer = useRef(null);
+  const setMessage = text => {
+    messageGeneration.current += 1;
+    if (successMessageTimer.current != null) clearTimeout(successMessageTimer.current);
+    successMessageTimer.current = null;
+    setMessageValue(text);
+    return messageGeneration.current;
+  };
+  useEffect(() => () => {
+    messageGeneration.current += 1;
+    if (successMessageTimer.current != null) clearTimeout(successMessageTimer.current);
+    successMessageTimer.current = null;
+  }, []);
   const [error, setError] = useState(false);
   const [defectDisclosure, setDefectDisclosure] = useState({ context: contextKey, expanded: false });
   const pendingMissingDefects = useRef(null);
@@ -110,6 +123,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => {
     let active = true;
+    setMessage('');
     const epoch=++loadEpoch.current;
     exitPrompt.current=null;
     if(saved?.tasting?.activeSelection){saving.current=false;setPending(false);}
@@ -165,6 +179,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
     const scoped=Boolean(saved?.tasting?.activeSelection),submittedEpoch=saved?.loadEpoch,operation={epoch:submittedEpoch,context:contextKey};
     if(scoped&&(submittedEpoch!==loadEpoch.current||currentContext.current!==contextKey))return;
     exitPrompt.current=null;
+    setMessage('');
     saving.current = scoped?operation:true; setPending(true);
     const submittedVersion = editVersion.current;
     const submittedContext = contextKey;
@@ -177,7 +192,15 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
       setDirty(!stillCurrent);
       const text = !stillCurrent ? 'Saved. Your newer edits still need saving.' : acknowledgement.complete ? 'Assessment saved.'
         : `Draft saved. Still needed: ${cvaGuidance(acknowledgement.errors, acknowledgement.response, saved.n).join('; ')}.`;
-      setMessage(text); setError(false); AccessibilityInfo.announceForAccessibility(text);
+      const generation = setMessage(text); setError(false); AccessibilityInfo.announceForAccessibility(text);
+      if (text === 'Assessment saved.') {
+        const acknowledgementEpoch = loadEpoch.current;
+        successMessageTimer.current = setTimeout(() => {
+          if (!mounted.current || messageGeneration.current !== generation || currentContext.current !== submittedContext || loadEpoch.current !== acknowledgementEpoch) return;
+          successMessageTimer.current = null;
+          setMessageValue(previous => mounted.current && messageGeneration.current === generation && currentContext.current === submittedContext && loadEpoch.current === acknowledgementEpoch && previous === 'Assessment saved.' ? '' : previous);
+        }, 3000);
+      }
       if (acknowledgement.firstComplete && stillCurrent) triggerBalloons();
     } catch (cause) {
       if (!mounted.current || currentContext.current !== submittedContext || scoped&&loadEpoch.current!==submittedEpoch) return;
@@ -204,7 +227,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
     onBackPress?.();
   };
   if (!response || !saved || loadedContext !== contextKey) return <View style={styles.screen}>
-    <AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} onBackPress={onBackPress} scale={scale} />
+    <AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} hideUnavailableTemperature onBackPress={onBackPress} scale={scale} />
     <Text style={styles.hint}>{message || 'Loading assessment…'}</Text></View>;
   const n = saved.n;
   if (brewing) {
@@ -249,15 +272,13 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   };
   const beanValue = needsNoSourceAssessment ? '—' : sourceCups.length ? `−${(20 * sourceCups.length / n).toFixed(2)}` : '0.00';
   const defectSummary = canonicalCvaDefectSummary(response, n, sourceCups, needsNoSourceAssessment);
-  const instructionContext = `${contextKey}:${saved.loadEpoch}`;
   return <View style={styles.screen} {...pager.panHandlers}>
-    <AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} onBackPress={goBack} scale={scale} />
+    <AssessmentHeader sampleNumber={sampleNumber} sampleCode={sampleCode} cupIndex={cupIndex} temperature={cupStatus?.temp} hideUnavailableTemperature onBackPress={goBack} scale={scale} />
     {saved.identity?.visible ? <AssessmentSampleIdentity appearance="panel" name={saved.identity.name} process={getProcessLabel(saved.identity.process) || saved.identity.process} scale={scale} /> : null}
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets={false}
         onLayout={() => { layoutReady.current = true; scrollToInitialTarget(); }}
         contentContainerStyle={{ paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }}>
-        <View style={{ paddingVertical: spacing.md * scale }}><AssessmentFormIntro form={1} cuppingMode={cuppingMode} cupCount={n} /></View>
         {saved.historicalReadOnly ? <Text style={styles.hint}>Historical CVA version 2.0.0 — read-only. Saved assessments retain their original scoring rules. Start a new session to use independent deductions.</Text> : null}
         <LocalTastingActions showCompletion={false} sessionId={sessionId} sampleId={sampleId} access={saved.access} tasting={saved.tasting}
           disabled={dirty || pending} onAdopted={value => { setSaved(value); setResponse(value.response || createCvaDraft(value.n)); setDirty(false); }}
@@ -279,8 +300,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
         <CaptureNotes label="General tasting notes" context={`${contextKey}:${saved.loadEpoch}`} showLabel value={response.general_affective_notes} disabled={disabled} scrollRef={scroll}
           onChange={text => update({ general_affective_notes: text })} />
         <View style={[styles.section, { paddingVertical: spacing.md * scale }]} onLayout={event => { positions.current.uniformity = event.nativeEvent.layout.y; }}>
-          <CvaInstructionHeading title="Uniformity" context={instructionContext}
-            instruction={n === 1 ? 'Not applicable with one cup.' : nonUniform == null ? 'Not assessed. Tap — to record no non-uniform cups.' : 'Select cups that are not uniform. Tap 0.00 to mark unassessed when no cups are selected.'}
+          <CvaInstructionHeading title="Uniformity"
             trailing={n === 1 ? <Text style={styles.impact}>0.00</Text> : <ZeroAssessment label="Uniformity" cups={nonUniform}
               amount={10 * (nonUniform?.length || 0) / n} onPress={() => update({ non_uniform_cups: nonUniform == null ? [] : null })} disabled={disabled} />} />
           {nonUniform == null && n > 1 ? <Text style={styles.hint}>Uniformity not assessed.</Text> : null}
@@ -298,17 +318,13 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
             accessibilityState={{ expanded: defectsExpanded }} accessibilityLabel={`Defects, ${beanValue === '—' ? 'not assessed' : `bean deduction ${beanValue} points`}, ${defectSummary.text}${defectSummary.notes ? ', Notes recorded' : ''}`}
             onPress={() => setDefectDisclosure({ context: contextKey, expanded: !defectsExpanded })}>
             <View style={styles.titleRow}><View style={styles.disclosureTitle}><Text style={styles.title}>Defects</Text><AppIcon name={defectsExpanded ? 'chevron-up' : 'chevron-down'} role="icon_navigation" /></View><Text style={styles.impact}>{beanValue}</Text></View>
-            <Text style={styles.hint}>{defectSummary.text}</Text>
-            {defectSummary.notes ? <Text style={styles.hint}>Notes recorded</Text> : null}
           </Pressable>
           {defectsExpanded ? <>
 
           <DefectsSection variant="designC" inline scale={scale}
-            inlineHeadings={{ bean: <CvaInstructionHeading title="Bean defects" context={instructionContext}
-              instruction="Select cups with bean defects. Other is an observation only and does not affect the score."
+            inlineHeadings={{ bean: <CvaInstructionHeading title="Bean defects"
               trailing={<Text style={styles.impact} accessibilityLiveRegion="polite" accessibilityLabel={`Bean defects score impact ${beanValue === '—' ? 'not yet available' : `${beanValue} points`}`}>{beanValue}</Text>} />,
-              roast: <CvaInstructionHeading title="Roast defects" context={instructionContext}
-                instruction="Select cups with roast defects. Roast defects are observations only and do not affect the score." /> }} cupTotal={n} defectCupSlots={cvaUiMasks(response)}
+              roast: <CvaInstructionHeading title="Roast defects" /> }} cupTotal={n} defectCupSlots={cvaUiMasks(response)}
             scoredDefectCount={sourceCups.length} defectiveCupSlots={response.defective_cups || []}
             disabled={disabled} onChangeDefectCupSlots={(key, cups) => update(previous => changeCvaMask(previous, key, cups, n))}
             beanAssessment={{ value: beanValue,
@@ -342,7 +358,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
       </ScrollView>
     </KeyboardAvoidingView>
     <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
-      <View style={[styles.titleRow, styles.footerScoreRow]}><Text style={styles.footerLabel}>{finalResult && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text>
+      <View style={[styles.titleRow, styles.footerScoreRow]}><Text style={styles.footerLabel}>Total score</Text>
         <Text style={styles.total}>{finalResult?.display_score || '—'}</Text></View>
       <FullPageButton label={dirty ? 'SAVE' : 'SCAN CUP'} onPress={dirty ? save : onScanPress}
         loading={pending || isScanInProgress} disabled={pending || isScanInProgress || (dirty ? disabled : typeof onScanPress !== 'function')}

@@ -50,10 +50,23 @@ const unavailable = AssessmentHeader({ sampleNumber: 1, cupIndex: 0, temperature
 assert.equal(unavailable.props.rightContent.props.accessibilityLabel, 'Temperature unavailable');
 assert.equal(unavailable.props.rightContent.props.children[1].props.children[0], '— °C');
 
+// Opt-in suppression is presentation-only; shared defaults and real readings stay.
+for (const temperature of [null, undefined, '', 'N/A', '-- °C', '21 bad', {}, Infinity, NaN]) {
+  const hidden = AssessmentHeader({ sampleCode: 'A4', temperature, hideUnavailableTemperature: true });
+  assert.equal(hidden.props.rightContent, null, `absent reading ${String(temperature)} is hidden only when opted in`);
+}
+for (const [temperature, expected] of [[0, '0 °C'], ['0 C', '0 °C'], [-2, '-2 °C'], ['-2.4°C', '-2 °C'], [21, '21 °C']]) {
+  const visible = AssessmentHeader({ sampleCode: 'A4', temperature, hideUnavailableTemperature: true });
+  assert.equal(visible.props.rightContent.props.accessibilityLabel, `Measured temperature ${expected}`);
+}
+const canonical = readFileSync(path.join(root, 'src/features/cupping/screens/CanonicalCvaScreen.js'), 'utf8');
+assert.equal((canonical.match(/<AssessmentHeader[^>]*hideUnavailableTemperature/g) || []).length, 2, 'canonical loading and tasting headers opt in');
+
 const cva = readFileSync(path.join(root, 'src/features/cupping/screens/CuppingScreen.js'), 'utf8');
 const legacy = readFileSync(path.join(root, 'src/features/forms/legacy/LegacyCuppingScreen.js'), 'utf8');
 assert.match(cva, /<AssessmentHeader[\s\S]*?temperature=\{cupStatus\?\.temp\}/);
 assert.match(legacy, /<AssessmentHeader[^>]*temperature=\{cupStatus\?\.temp\}/);
 assert.doesNotMatch(cva, /debugTag="CuppingScreen"/);
 assert.doesNotMatch(legacy, /headerUnavailable|temperatureText \?/);
+assert.doesNotMatch(cva + legacy, /hideUnavailableTemperature/, 'other existing form callers retain default header behavior');
 console.log('Shared assessment header sample, measured/unavailable temperature, navigation and both-form wiring checks passed.');
