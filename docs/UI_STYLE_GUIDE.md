@@ -661,3 +661,9 @@ The current codebase still contains legacy styles. Align screens gradually:
 4. Standardise dialogs and bottom sheets.
 5. Align session setup and settings screens with the quieter Home/Cupping language.
 6. Replace remaining legacy symbols with the shared icon system and adopt a vector icon library when needed.
+
+### Approved clean Legacy tasting appearance
+
+Legacy tasting uses the trusted neutral identity panel and hides unavailable temperature through the existing opt-ins; actual finite readings remain. Keep the seven exact quarter-mark rulers, native selectors, four observation scales and cup checks. Notes use visible secondary-body titles, shared input styling with compact64-point minimum and native measured growth, and source-only flavour pills under Fragrance / Aroma and General tasting notes. No typography scaling.
+
+Its white Defects heading places the chevron next to the title and the canonical bean deduction at the far right. Default closed, with no summary box or instructional information controls; open for actionable defect validation. Expanded selectors preserve typed bean/roast observations, conditional Taint/Fault severity and Defect notes. The footer says Total score without duplicating the result breakdown; canonical qualifications remain in Session Details information/history/export contracts. This narrow owner-approved pattern supersedes the older grey-header drawer guidance only for the approved tasting forms.

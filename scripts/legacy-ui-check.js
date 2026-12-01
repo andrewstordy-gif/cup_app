@@ -89,9 +89,9 @@ const requestedOrder = [
   '{QUALITY.slice(0, 5).map(renderQualitySection)}', '<CupSet label="Uniformity"',
   '{QUALITY.slice(5, 6).map(renderQualitySection)}', '<CupSet label="Clean Cup"',
   '<CupSet label="Sweetness"', '{QUALITY.slice(6).map(renderQualitySection)}',
-  '<NotesField label="Flavour Notes"', '<View style={styles.defectsSection}>',
+  'label="General tasting notes"', '<View style={styles.defectsSection}>',
   '<DesignCDefectTypeItem title="Bean defects"', '<DesignCDefectTypeItem title="Roast defects"',
-  '<NotesField label="Describe the defect"', '{resultSummary}',
+  'label="Defect notes"',
 ];
 let previousPosition = -1;
 for (const item of requestedOrder) {
@@ -101,7 +101,7 @@ for (const item of requestedOrder) {
 }
 assert.doesNotMatch(screen, /Other observations|Roast shade \(paper-form position\)|Wet aroma|Roast level note|showOtherObservations/,
   'optional Other observations controls are absent from the Legacy tasting UI');
-assert.doesNotMatch(formBody, /<Text style=\{styles\.sectionTitle\}>Defects<\/Text>/, 'Legacy defect sections have no redundant parent title');
+assert.match(formBody, /accessibilityLabel="Defects" accessibilityState=\{\{ expanded: defectsOpen \}\}/, 'Defects exposes its disclosure state');
 assert.equal((formBody.match(/<View style=\{styles\.defectGroup\}>/g) || []).length, 3,
   'Bean, Roast and defect notes use matching section wrappers');
 assert.match(screen, /defectGroup: \{ gap: spacing\.sm, borderTopWidth: 1, borderTopColor: colors\.border, paddingVertical: spacing\.md \}/,
@@ -120,7 +120,7 @@ assert.doesNotMatch(formBody, /<Text style=\{styles\.rowLabel\}>Score deduction<
   'the separate bottom deduction line is removed');
 assert.match(sharedDefects, /export function DesignCDefectTypeItem\(\{[\s\S]*?scoreImpact = null,[\s\S]*?scoreImpact == null \? <Text style=\{\[styles\.designDefectLabel, titleLineHeight && \{ lineHeight: titleLineHeight \}\]\}>\{title\}<\/Text> : <View/,
   'shared defect rows keep their default heading layout when no CVA-only line height is passed');
-assert.doesNotMatch(screen, /defectsOpen|defectsOverlay|defectsPanel|drawerHeader|Open defects drawer|Close defects drawer/, 'Legacy no longer has a defects drawer');
+assert.match(screen, /\{defectsOpen && <View>/, 'Defects controls render only when open');
 assert.ok(screen.indexOf('<DefectTypeDialog visible={Boolean(pendingDefectChoice)}') > screen.indexOf('</ScrollView>'),
   'defect-type dialog remains outside the scroll content');
 assert.match(screen, /<CupSet label="Uniformity"[^>]*scoreAction=\{n > 1\}/, 'multi-cup Uniformity uses its score to record zero or clear');
@@ -137,37 +137,14 @@ assert.match(screen, /cupSelectorRow: \{ width: '100%', flexDirection: 'row', ju
 assert.match(screen, /onPress=\{\(\) => onChange\(value == null \? \[\] : null\)\}/, 'inline score preserves assessed-zero versus unassessed');
 assert.match(screen, /!fixed && !affected && !scoreAction && <View style=\{styles\.wrap\}>/, 'no extra buttons render for fixed or inline-score sections');
 assert.match(screen, /inlineScoreAction: \{ minWidth: 44, minHeight: 44,/, 'inline score remains an accessible touch target');
-assert.match(screen, /<NotesField label="Flavour Notes"[^>]*response\.notes/, 'flavour notes use the immutable notes field');
-assert.match(formBody, /<NotesField label="Flavour Notes"[\s\S]*?<View style=\{styles\.defectsSection\}>[\s\S]*?<NotesField label="Describe the defect"[\s\S]*?<\/View>\s*\{errors\.length[\s\S]*?\{resultSummary\}/,
-  'Result follows all defect controls at the end of the scrolling form');
-assert.match(screen, /const resultSummary = result\?\.ok \? <AssessmentResultSection/,
-  'saved Legacy result uses the shared Result presentation');
-assert.match(screen, /provenance=\{result\.label\}/,
-  'both standard and adapted score provenance stay inside the shared Result section');
-assert.match(screen, /formLabel=\{`SCA Legacy · version \$\{result\.identity\.form_version\}`\}/,
-  'Legacy retains its saved form version');
-assert.match(screen, /label: 'Total score', value: result\.display_score, total: true/,
-  'Legacy expanded breakdown ends with the saved total');
-assert.doesNotMatch(screen, /Saved Legacy result/, 'old Result title is removed');
-assert.equal((formBody.match(/\{resultSummary\}/g) || []).length, 1, 'Result appears once in the form');
-assert.equal((screen.match(/<View style=\{styles\.overallRow\}/g) || []).length, 1, 'calculated Total score appears once');
-assert.doesNotMatch(formBody, /<View style=\{styles\.overallRow\}/, 'no duplicate Total score appears in the scrolling form');
-assert.match(screen.slice(screen.indexOf('</ScrollView>')), /<View style=\{styles\.footer\}>\s*<View style=\{styles\.overallRow\}[^>]*>[\s\S]*?<Text style=\{styles\.rowLabel\}>\{displayedResult\?\.ok && n !== 5 \? 'Total score · adapted' : 'Total score'\}<\/Text>[\s\S]*?<Pressable onPress=\{hasPendingChanges \? saveAssessment : scanNextCup\}/,
-  'calculated Total score is fixed above Save/Scan Cup');
-assert.match(screen, /<NotesField label="Qualities" showLabel=\{false\} placeholder="Add qualities\.\.\."/, 'Qualities uses its prompt without a redundant visible heading');
-assert.match(screen, /<NotesField label="Flavour Notes" showLabel=\{false\} placeholder="Add flavour notes\.\.\."/, 'Flavour Notes uses its prompt without a redundant visible heading');
-assert.match(screen, /<NotesField label="Describe the defect" showLabel=\{false\}[^>]*placeholder="Describe the defect\.\.\."/,
-  'defect notes retain an in-box prompt without a redundant visible heading');
-assert.match(screen, /showLabel = true[\s\S]*?showLabel && <Text style=\{styles\.rowLabel\}>\{label\}<\/Text>[\s\S]*?accessibilityLabel=\{label\}/, 'hiding a heading does not remove the input accessibility label');
-assert.match(screen, /import \{ NotesInput \} from '\.\.\/\.\.\/\.\.\/components\/ui\/NotesInput'/, 'Legacy uses the same shared notes input as CVA');
-assert.match(screen, /function NotesField\([\s\S]*?<NotesInput[\s\S]*?disabled=\{readOnly\}/, 'Legacy notes preserve their read-only state through the shared input');
-assert.match(screen, /minHeight: 114 \* scale, borderRadius: 13 \* scale, paddingHorizontal: 15 \* scale/, 'Legacy notes match CVA field dimensions');
-for (const label of ['Qualities', 'Flavour Notes', 'Describe the defect']) {
-  assert.match(screen, new RegExp(`<NotesField label="${label}"[^>]*scale=\\{scale\\}`), `${label} uses the shared CVA note styling`);
+for (const [label, field] of [['Fragrance / Aroma notes','aroma_qualities'], ['General tasting notes','notes'], ['Defect notes','defect_description']]) {
+  assert.match(screen, new RegExp(`<NotesField[^>]*label="${label}"[^>]*value=\\{response\\.${field}\\}`), `${label} preserves its stored source`);
 }
-assert.match(screen, /displayedResult\?\.ok && n !== 5 \? 'Total score · adapted' : 'Total score'/,
-  'only a saved non-five-cup total is labelled adapted');
-assert.doesNotMatch(screen, /<Text style=\{styles\.total\}>\{result\.display_score\}<\/Text>/, 'saved result does not duplicate the in-section total');
+assert.doesNotMatch(screen, /AssessmentFormIntro|AssessmentResultSection|resultSummary|Total score · adapted/, 'approved intro/result/footer clutter removed');
+assert.match(screen, /<Text style=\{styles\.rowLabel\}>Total score<\/Text>/, 'plain fixed total label');
+assert.match(screen, /displayedResult\.display_score : '—'/, 'canonical saved total or unknown state retained');
+assert.match(screen, /minHeight: 64, height/, 'notes use compact native measured growth');
+assert.match(screen, /disabled=\{readOnly\}/, 'read-only controls retained');
 assert.match(screen, /operation\.revision !== saveQueue\.current\.revision/, 'stale completion cannot overwrite a newer draft UI');
 assert.match(screen, /if \(saved\.ok\) \{[\s\S]*?setMessage\(''\)/, 'successful background draft save refreshes context and clears any prior failure message');
 assert.doesNotMatch(screen, /Draft saved locally\./, 'routine draft-saved copy does not occupy the top of the form');
@@ -194,4 +171,4 @@ assert.match(screen, /onPress=\{hasPendingChanges \? saveAssessment : scanNextCu
 assert.match(screen, /style=\{\[styles\.scanButton, hasPendingChanges && styles\.saveButton,/, 'Save keeps the existing footer geometry with charcoal treatment');
 assert.match(screen, /\{hasPendingChanges \? 'SAVE' : 'SCAN CUP'\}/, 'footer label matches the pending-change state');
 assert.match(readFileSync(join(__dirname, '../src/navigation/AppNavigator.js'), 'utf8'), /onScanPress=\{handleScanNextCupFromCupping\}/, 'Legacy scan footer uses existing navigator callback');
-console.log('Legacy selector, always-visible rows, notes, inline defects, overall score and scan wiring checks passed.');
+console.log('Legacy rulers/observations, labelled compact notes, disclosed defects, canonical total and Save/Scan wiring checks passed.');
