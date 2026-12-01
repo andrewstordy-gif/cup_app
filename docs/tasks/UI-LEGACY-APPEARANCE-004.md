@@ -53,3 +53,7 @@ Explicit candidate-App iOS JS bundle exit0,777 modules/four assets. Ignored entr
 ## Release preparation
 
 RM confirms durable different-agent PASS **3dc91ad** for exact source **e147a66**, author handoff **ede95b1**, and baseline main **d898b8c385e1d84aae17688775b9248cbc91f304**. PM authorizes proportionate four-gate prospective integration, explicit App bundle, head-matched protected PR and exact postmerge validation. Changelog consolidated by RM; no production edits.
+
+## Prospective integration — 1 December2026
+
+RM trial-merged release preparation **d6aadf2** against freshly fetched unchanged main **d898b8c385e1d84aae17688775b9248cbc91f304** in isolated `output/worktrees/ui-legacy-appearance-004-prospective`. Trial merge **34996c748c56435d9d914c028d09710e68faf858**, tree **22febceaba63065ec0b9fd13fb3853334c42c8f1**. All four exact author-listed gates independently PASS exit0, including actual appearance/manual-selector semantics and239 contract assertions; diff check PASS. Explicit candidate-relative App entry and the exact bundle command above PASS777 modules/four assets, SHA256 **22f1811c0bfc6cffa5beb26fd6f6a187cd33f87eccc21898a61f66deb57d62eb**. No source changes after independent review. Final prospective-evidence commit is metadata only; verify its integrated runtime/probes/guide/changelog remain identical before head-matched PR merge. Postmerge validation and physical owner acceptance remain distinct/pending. Existing unaffected checks N/A reasoning and inherited fixture NOTPASS disposition retained above.
