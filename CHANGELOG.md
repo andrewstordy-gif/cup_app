@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-01] — Codex PM/Release Manager
 
+- UI-CVA-APPEARANCE-003 removes the information button from the CVA tasting
+  footer, retaining its total, adapted label and Scan/Save actions. Full
+  scoring information remains on Session Details sample cards.
+
 - UI-CVA-APPEARANCE-002 simplifies the canonical CVA tasting form with a
   distinct coffee header, compact growing notes and a collapsible Defects
   section. Instructions move behind circled information controls; optional

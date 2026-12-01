@@ -389,8 +389,9 @@ Summary copy distinguishes unassessed/scored-none, scored bean cup union,
 observation-only Other/roast and retained notes; never combine Uniformity into
 its displayed deduction. Open disclosure preserves existing selectors/dialogs
 and validation, including opening before measured missing-field scroll.
-Footer keeps canonical total, visible non-five adapted label and exact canonical
-interpretation available through the existing neutral score-information dialog.
+Footer keeps the canonical total and visible non-five adapted label without a
+score-information button. Exact canonical interpretation remains available through
+the existing Final score information control on Session Details sample cards.
 No fixture score, new calculation or authority inferred from the prototype.
 Typography uses existing unscaled tokens; layout scaling never changes font size.
 

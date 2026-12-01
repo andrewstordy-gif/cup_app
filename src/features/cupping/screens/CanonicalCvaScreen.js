@@ -9,7 +9,6 @@ import { ScoreSelector } from '../../../components/ui/ScoreSelector';
 import { AssessmentHeader } from '../components/AssessmentHeader';
 import { AssessmentSampleIdentity } from '../components/AssessmentSampleIdentity';
 import { AssessmentFormIntro } from '../components/AssessmentFormIntro';
-import { ScoreInformation, useScoreInformation } from '../components/ScoreInformation';
 import { CvaInstructionHeading } from '../components/CanonicalCvaAppearance';
 import { canonicalCvaDefectSummary } from '../components/canonicalCvaDefectSummary';
 import { AppIcon } from '../../../components/ui/AppIcon';
@@ -98,7 +97,6 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   const defectsExpanded = defectDisclosure.context === contextKey && defectDisclosure.expanded;
   const finalResult = !dirty && saved?.complete && loadedContext === contextKey ? saved.result : null;
   const brewing = cupStateNumber === 2 && !startInFinalMode;
-  const scoreInformation = useScoreInformation([Boolean(finalResult) && !brewing, contextKey, saved?.loadEpoch, finalResult]);
   const autoScrolled = useRef(null);
   const layoutReady = useRef(false);
   const [displayElapsedSeconds, setDisplayElapsedSeconds] = useState(elapsedSeconds);
@@ -344,7 +342,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
       </ScrollView>
     </KeyboardAvoidingView>
     <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
-      <View style={[styles.titleRow, styles.footerScoreRow]}><View style={styles.footerHeading}><Text style={styles.footerLabel}>{finalResult && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text>{finalResult ? <View style={{ width: 44 }}><ScoreInformation heading="" paragraphs={[finalResult.label]} {...scoreInformation} /></View> : null}</View>
+      <View style={[styles.titleRow, styles.footerScoreRow]}><Text style={styles.footerLabel}>{finalResult && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text>
         <Text style={styles.total}>{finalResult?.display_score || '—'}</Text></View>
       <FullPageButton label={dirty ? 'SAVE' : 'SCAN CUP'} onPress={dirty ? save : onScanPress}
         loading={pending || isScanInProgress} disabled={pending || isScanInProgress || (dirty ? disabled : typeof onScanPress !== 'function')}
@@ -362,7 +360,6 @@ const styles = StyleSheet.create({
   expandedDefects: { borderBottomWidth: 1, borderColor: colors.quietBorder },
   defectsSummary: { minHeight: 64, paddingVertical: spacing.md },
   disclosureTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs, flex: 1, minWidth: 0 },
-  footerHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flex: 1, minWidth: 44 },
   footerScoreRow: { flexWrap: 'wrap' },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   ratingRow: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'nowrap' },
@@ -378,6 +375,6 @@ const styles = StyleSheet.create({
   evenChoice: { minHeight: 44, borderWidth: 1, borderColor: colors.quietBorder, borderRadius: 12, padding: spacing.sm, marginVertical: spacing.xs },
   footer: { backgroundColor: colors.surface, borderTopWidth: 1, borderColor: colors.quietBorder, paddingTop: spacing.sm, gap: spacing.md },
   total: { ...typography.text_secondary_metric, color: colors.ink, flexShrink: 0, marginLeft: 'auto' },
-  footerLabel: { ...typography.text_body, color: colors.ink, flexShrink: 1, minWidth: 0 },
+  footerLabel: { ...typography.text_body, color: colors.ink, flex: 1, flexShrink: 1, minWidth: 0 },
   error: { color: colors.danger },
 });
