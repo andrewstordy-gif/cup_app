@@ -7,9 +7,9 @@ const harnessFile=path.join(__dirname,'cva-response-ui-save-check.js');
 let harnessSource=fs.readFileSync(harnessFile,'utf8').split('\nasync function main()')[0];
 harnessSource=harnessSource.replace('mod._compile(code, filename);',"mod._compile(code+'\\nexports.CaptureNotes=CaptureNotes;', filename);");
 harnessSource+=`\nmodule.exports={render,tick,nodes,find,initial,react,mocks,captureNotes:mod.exports.CaptureNotes,
- reset(){hooks.length=0;cursor=0;effects=[];calls=[];scrolls=[];readFailure=false;Object.assign(initial,{response:null,complete:false,result:null,sessionComplete:false,n:5,revision:0,identity:{visible:false},access:{canWrite:true},tasting:{contextToken:'context'}});props={sessionId:'session',sampleId:'A',tagType:'ntag_cup',startInFinalMode:true,onScanPress(){}};},
+ reset(){hooks.forEach(hook=>hook?.cleanup?.());hooks.length=0;cursor=0;effects=[];calls=[];scrolls=[];readFailure=false;Object.assign(initial,{response:null,complete:false,result:null,sessionComplete:false,n:5,revision:0,identity:{visible:false},access:{canWrite:true},tasting:{contextToken:'context'}});props={sessionId:'session',sampleId:'A',tagType:'ntag_cup',startInFinalMode:true,onScanPress(){}};},
  state:()=>hooks, setProps(value){props={...props,...value};},calls:()=>calls,scrolls:()=>scrolls,ack:value=>pendingWrite.resolve(value),
- component(fn,props){cursor=0;effects=[];return fn(props);},clearHooks(){hooks.length=0;cursor=0;effects=[];}};`;
+ component(fn,props){cursor=0;effects=[];return fn(props);},clearHooks(){hooks.forEach(hook=>hook?.cleanup?.());hooks.length=0;cursor=0;effects=[];}};`;
 const hmod=new Module(harnessFile,module);hmod.filename=harnessFile;hmod.paths=Module._nodeModulePaths(__dirname);hmod._compile(harnessSource,harnessFile);const h=hmod.exports;
 function compile(relative,source){const filename=path.join(root,relative),m=new Module(filename,module);m.filename=filename;m.paths=Module._nodeModulePaths(path.dirname(filename));const native=m.require.bind(m);
  const themeLoad=require('./helpers/load-project-module')(root);
