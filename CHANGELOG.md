@@ -10,6 +10,11 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-01] — Codex PM/Release Manager
 
+- UI-CVA-APPEARANCE-004 removes introductory and instruction clutter from the
+  canonical CVA tasting screen, uses a plain Total score label and briefly
+  acknowledges successful saves. Unavailable temperature is hidden only there;
+  measured readings, required assessments, notes, scoring and provenance remain.
+
 - UI-CVA-APPEARANCE-003 removes the information button from the CVA tasting
   footer, retaining its total, adapted label and Scan/Save actions. Full
   scoring information remains on Session Details sample cards.

@@ -1,6 +1,6 @@
 # UI-CVA-APPEARANCE-004 — Owner-approved clean CVA tasting form
 
-- **Status:** Implementation and author validation complete; clean handoff to independent reviewer, 1 December 2026. Release/device acceptance pending.
+- **Status:** Independent software review PASS; protected release preparation, 1 December 2026. Owner device acceptance pending.
 - **Authority:** Owner one-question interview and approval of combined `cva-clean-review.html` (PM record UI-CVA-APPEARANCE-001 at447acb2); PRODUCT_SPEC §6.6/6.8; UI_STYLE_GUIDE; operating model. UI003 is completed history and not resumed.
 - **Objective:** Remove agreed tasting-screen clutter while preserving all assessments, notes/pills, canonical values, data/provenance and existing operational behavior.
 - **Base/branch/worktree:** clean live main/origin c43f3c579d5dcbe00b7e701d3ade94864838f8dd; codex/ui-cva-appearance-004; output/worktrees/ui-cva-appearance-004.
@@ -74,3 +74,7 @@ Different reviewer instance `cva_footer_info_review` independently reviewed exac
 - **Bundle/evidence PASS:** explicit ignored entry registers candidate `../App`; independently verified author bundle SHA256 **0a07e9d21c4821e2155e85fe1109acf908a3416f44b74996069e383ede68b983** and recorded successful765-module/four-asset export. Diff check and clean author yield pass; initial record predates source. N/A storage/schema/NDEF/calculation/native pipeline/broad DB gates because those sources/behaviors are untouched; the timer changes are explicitly covered by actual Save/context probes. Native/phone/NFC/keyboard/VoiceOver/owner acceptance remains unverified. Independent software approval does not waive prospective integrated-main validation, protected exact-head PR or separate exact postmerge checks, nor certify full product readiness.
 
 Reviewer yields the clean task to Release Manager after this review-only evidence commit.
+
+## Release preparation
+
+Release Manager verified clean independent approval **e9951ff7601e6209f5262242b916915417ad2b39** for exact source **bbe3d5c2c12810a20dfe998f3d19184d7bc40101** and author handoff **7e99421**. Live main remains clean baseline **c43f3c579d5dcbe00b7e701d3ade94864838f8dd**. Scoped changelog/task preparation only; reviewed production, probes, Product Specification exception and guide remain unchanged. PM authorizes normal protected integration after prospective current-main appearance/Save/header and explicit candidate-App bundle checks, with separate exact postmerge validation. Owner physical appearance remains pending; no native/phone/Metro action by Release Manager.
