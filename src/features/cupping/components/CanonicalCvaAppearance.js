@@ -18,7 +18,7 @@ export function CvaInstructionHeading({ title, instruction, trailing, context })
           accessibilityLabel={`About ${title}`} onPress={() => setOpened(expanded ? null : context)}
           accessibilityState={{ expanded }} />
       </View>
-      {trailing}
+      {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
     </View>
     {expanded ? <Text style={styles.instruction}>{instruction}</Text> : null}
   </>;
@@ -26,7 +26,8 @@ export function CvaInstructionHeading({ title, instruction, trailing, context })
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
-  label: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, gap: spacing.xs },
-  title: { ...typography.text_section_title, flexShrink: 1 },
+  label: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flex: 1, minWidth: 0, gap: spacing.xs },
+  title: { ...typography.text_section_title, flexShrink: 1, minWidth: 0, maxWidth: '100%' },
+  trailing: { flexShrink: 0, alignItems: 'flex-end' },
   instruction: { ...typography.text_secondary_body, color: colors.inkSoft, marginVertical: spacing.xs },
 });

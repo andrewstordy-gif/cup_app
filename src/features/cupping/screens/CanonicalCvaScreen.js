@@ -344,7 +344,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
       </ScrollView>
     </KeyboardAvoidingView>
     <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
-      <View style={styles.titleRow}><View style={styles.footerHeading}><Text style={styles.footerLabel}>{finalResult && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text>{finalResult ? <View style={{ width: 44 }}><ScoreInformation heading="" paragraphs={[finalResult.label]} {...scoreInformation} /></View> : null}</View>
+      <View style={[styles.titleRow, styles.footerScoreRow]}><View style={styles.footerHeading}><Text style={styles.footerLabel}>{finalResult && n !== 5 ? 'Total score · adapted' : 'Total score'}</Text>{finalResult ? <View style={{ width: 44 }}><ScoreInformation heading="" paragraphs={[finalResult.label]} {...scoreInformation} /></View> : null}</View>
         <Text style={styles.total}>{finalResult?.display_score || '—'}</Text></View>
       <FullPageButton label={dirty ? 'SAVE' : 'SCAN CUP'} onPress={dirty ? save : onScanPress}
         loading={pending || isScanInProgress} disabled={pending || isScanInProgress || (dirty ? disabled : typeof onScanPress !== 'function')}
@@ -361,22 +361,23 @@ const styles = StyleSheet.create({
   inputDivider: { borderTopWidth: 1, borderColor: colors.quietBorder },
   expandedDefects: { borderBottomWidth: 1, borderColor: colors.quietBorder },
   defectsSummary: { minHeight: 64, paddingVertical: spacing.md },
-  disclosureTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexShrink: 1 },
-  footerHeading: { flexDirection: 'row', alignItems: 'center', flex: 1, flexShrink: 1 },
+  disclosureTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs, flex: 1, minWidth: 0 },
+  footerHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flex: 1, minWidth: 44 },
+  footerScoreRow: { flexWrap: 'wrap' },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   ratingRow: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'nowrap' },
   rating: { borderWidth: 2.3, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
   ratingText: { ...typography.text_body, color: colors.ink, fontWeight: '600', lineHeight: 23 },
   selected: { backgroundColor: colors.ink }, selectedText: { color: colors.surface },
   hint: { ...typography.text_secondary_body, color: colors.inkSoft, marginVertical: spacing.xs },
-  impact: { ...typography.text_body, color: colors.action },
+  impact: { ...typography.text_body, color: colors.action, flexShrink: 0 },
   zeroAction: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' },
   notes: { marginVertical: spacing.sm },
   action: { minHeight: 44, justifyContent: 'center', paddingVertical: spacing.sm },
   actionText: { ...typography.text_secondary_body, color: colors.action },
   evenChoice: { minHeight: 44, borderWidth: 1, borderColor: colors.quietBorder, borderRadius: 12, padding: spacing.sm, marginVertical: spacing.xs },
   footer: { backgroundColor: colors.surface, borderTopWidth: 1, borderColor: colors.quietBorder, paddingTop: spacing.sm, gap: spacing.md },
-  total: { ...typography.text_secondary_metric, color: colors.ink },
-  footerLabel: { ...typography.text_body, color: colors.ink, flexShrink: 1 },
+  total: { ...typography.text_secondary_metric, color: colors.ink, flexShrink: 0, marginLeft: 'auto' },
+  footerLabel: { ...typography.text_body, color: colors.ink, flexShrink: 1, minWidth: 0 },
   error: { color: colors.danger },
 });
