@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-003 — Legacy clean-design fidelity correction
 
-- Status: Independent software review PASS; protected release preparation, 1 December2026. Initial record preceded source.
+- Status: Software integrated through protected PR52; exact postmerge checks PASS, 1 December2026. Owner native acceptance pending; initial record preceded source.
 - Authority: Owner video feedback and previously approved legacy-defects-open.html; PRODUCT_SPEC6.6/6.8; UI_STYLE_GUIDE. Contact sheet evidence: PM output/legacy-video-review-2026-12-01/contact-sheet.jpg.
 - Objective: Remove remaining routine hint paragraphs/boxed select-all controls so actual Legacy display matches approved clean proposal.
 - Base: verified clean main/origin ce2b1f41d11a8b47f27e4e880ad3d30ff9aa0e9e. Branch codex/ui-legacy-appearance-003; isolated output/worktrees/ui-legacy-appearance-003.
@@ -83,3 +83,17 @@ Before main changed, isolated prospective **4f020fdec410881d7f828cb1cb5c9a3c9baa
 **PASS** all eight recorded targeted commands on this exact prospective source with verified Node22: actual Legacy appearance/UI, select-all, Save queue, notes keyboard, typed dialog, pure form contract239 checks and shared header, each exit0. **PASS** explicit candidate `../App` iOS export/external TMPDIR,778modules/fourassets/exit0. SHA256 **6c2c1926644bbe3739a03d2c105c27ade23532a1477d36fa396b0d3245b0fa1d**, matching stable author evidence. Clean checkout/diff-check PASS. Inherited obsolete vertical DB fixture remains NOT PASS; no additional database/physical claims.
 
 Scoped software release DoD PASS: approved correction, meaningful relevant checks, independent QA/UX/privacy review and source layout, bundle, narrow guide/changelog/handoff, clean source and no unrelated changes. Unchanged-domain N/A reasons above remain. Owner native acceptance remains pending. Only task evidence is committed after this single prospective validation cycle; final metadata-only tree/source comparison does not require rerunning unchanged software checks. Protected exact-head/base merge and separate exact postmerge validation remain mandatory.
+
+## Protected integration and exact postmerge evidence
+
+Final task-evidence-only PR head **64ac7cade2c91a8f2dd64fdcd6725bae3121ff52** was trial-merged to isolated **e1519518a5dafcc2cddf73d3000d669d648e1fd1**; tree **03f376c68c5ac5468fcdc358c06a19da0da24149** exactly matched the candidate. Runtime/probes/guide/changelog were unchanged from tested prospective4f020fde; no extra software validation cycle was run for metadata-only evidence. Live main/base remained ce2b1f4 immediately before integration. PR52 reported CLEAN/MERGEABLE and was merged with `gh pr merge 52 --merge --match-head-commit 64ac7cade2c91a8f2dd64fdcd6725bae3121ff52`, without admin bypass or direct main push.
+
+Protected [PR52](https://github.com/andrewstordy-gif/cup_app/pull/52) merged to actual main **d898b8c385e1d84aae17688775b9248cbc91f304**, tree **03f376c68c5ac5468fcdc358c06a19da0da24149** matching final prospective. After fetching the actual merge object, separate exact-postmerge validation in the clean detached isolated checkout **PASS** all eight recorded targeted commands, each exit0: actual Legacy appearance/UI, select-all, Save queue, notes keyboard, typed defect dialog, form contract239 checks and shared header. Same explicit candidate `../App` iOS export/external TMPDIR **PASS**,778modules/fourassets/exit0. SHA256 **6c2c1926644bbe3739a03d2c105c27ade23532a1477d36fa396b0d3245b0fa1d**, matching stable author/prospective evidence. Clean checkout/diff-check PASS.
+
+Scoped software release DoD PASS; inherited obsolete vertical database fixture remains explicitly NOT PASS, and unchanged-domain broad DB/NFC/native limits remain documented. No new native build, physical acceptance or pilot-ready claim. PM may synchronize normal main and reload the owner development app. Release Manager changed no normal-main source, Metro, phone or native state. This final evidence-only commit is preserved on the task branch.
+
+- **Reviewed source/tests:** 714af5e111fe583aab240b2cc5e39357767de563
+- **Independent approval:** 8c0b72252513e2fc9cb2131b7748cbceb48a08cc
+- **Final PR head:** 64ac7cade2c91a8f2dd64fdcd6725bae3121ff52
+- **Merged main:** d898b8c385e1d84aae17688775b9248cbc91f304
+- **Merge reference:** https://github.com/andrewstordy-gif/cup_app/pull/52
