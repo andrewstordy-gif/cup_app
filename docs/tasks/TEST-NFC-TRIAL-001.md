@@ -1,0 +1,96 @@
+# TEST-NFC-TRIAL-001 — Ordinary NFC cupping rehearsal
+
+- **Status:** Prepared only, 1 December 2026, for Wednesday 2 December. All results below are NOT TESTED. No physical tests, app installation/publication, firmware change or battery-run operation authorized/performed by preparation.
+- **Objective:** Establish whether users can scan an ordinary NFC cup, reach its correct session/sample/form, save and recover their own tasting, and use two phones independently.
+- **Authority:** PRODUCT_SPEC §6.6/6.7/6.8, FR-013/014/020/022/028A/028B/031/035; NDEF_PROTOCOL; SPRINT-001. Preserve separate write/read-back verification and existing permissions. This is a bounded test plan, not full pilot certification or new product scope.
+- **Candidate:** Accepted CVA and Legacy appearance, named main `485790e224956a5da9325ba61ee619049a2552ed` (PR53). Development checkout `/Volumes/external/code/cup_app`; owner iPhone 13 mini uses the existing Cup development client. Latest recorded native client0.1.0(5) is historical context: verify actual installed version/build on each phone below. JavaScript commit and native build are separate identities.
+- **PM/test lead:** Cup App PM with Andrew. No production implementation assigned. Any confirmed fix gets its own scoped task and review/release gates.
+- **Non-scope:** Cloud sharing/synchronisation, accounts, additional forms, Legacy Blind support, new timers/transcription, firmware/battery testing, destructive data reset, automated tag repair or release publication.
+
+## 1. Setup and run identity — 15–20 minutes
+
+Fill this in together before starting. Use disposable test sessions/tags; preserve existing cupping records. Use only NFC stickers/cups explicitly available for this rehearsal. If a tag contains another assignment, follow normal inspection/consent/write/separate verification; never erase it just to bypass a failure.
+
+| Field | Phone A — creator | Phone B — participant |
+|---|---|---|
+| Tester / run date and time | — | — |
+| Phone model / iOS version | — | — |
+| Cup app version / build / distribution (development or TestFlight) | — | — |
+| Confirmed served JS commit or standalone release commit | — | — |
+| Online network / offline method | — | — |
+| Result: PASS / FAIL / NOT TESTED | NOT TESTED | NOT TESTED |
+
+- Both phones charged/unlocked, NFC permission available; local evidence folder chosen. Confirm the native client is compatible and both phones run the intended candidate. An older TestFlight build is not evidence for today's candidate. If Phone B lacks a suitable build, record the two-phone section BLOCKED/NOT TESTED and prepare its distribution separately; do not silently install or publish here.
+- Prepare two clearly named **test** sessions: one current CVA, one current Legacy **Open**. Prefer two samples in each session and one or more actual tags per sample (four tags minimum for that arrangement). Record actual physical cup counts; do not invent extra cups to match a fixture.
+- If using one-cup samples, Uniformity's fixed one-cup rule is expected. A multi-cup Uniformity check is NOT TESTED unless a real multi-cup sample is available; add that coverage explicitly if needed before wider trial.
+- Assign through the normal creator workflow. A sample counts as ready only after successful separate read-back verification and the required Save/Lock steps. Do not rewrite tags during subsequent read-only routing checks.
+- Do not delete/reinstall the app, clear storage, change firmware or interrupt a separate battery run. Obtain any needed backup/change authorization separately.
+
+| Physical label on cup/tag | Test session alias | Sample code shown by app | Form | Physical cup position/count | Assignment verified? |
+|---|---|---|---|---|---|
+| A | CVA test | — | CVA | — | NOT TESTED |
+| B | CVA test | — | CVA | — | NOT TESTED |
+| C | Legacy test | — | Legacy Open | — | NOT TESTED |
+| D | Legacy test | — | Legacy Open | — | NOT TESTED |
+
+Use neutral labels in repository evidence; keep raw tag identifiers, payloads, real coffee names and private notes out of shared logs. Store screenshots locally and link them by filename.
+
+## 2. Physical routing — 20–30 minutes
+
+For every row enter PASS, FAIL or NOT TESTED and an evidence/bug reference. A beep alone is not a successful route.
+
+| # | Action | Expected result | Result | Evidence/bug |
+|---|---|---|---|---|
+| 1 | On A, scan each labelled tag from Home using the app's scan action. | Correct saved test session, assigned sample code and CVA/Legacy form. Legacy stays Open. Cup position/count agrees with the assignment. | NOT TESTED | — |
+| 2 | Alternate CVA and Legacy tags, then alternate two samples within a form/session. | No previous sample's values or wrong form; no guessed/fallback form. Open identity agrees with the test map. If a CVA sample is Blind, protected identity stays hidden until permitted local completion. | NOT TESTED | — |
+| 3 | Scan the same assigned tag three times, returning to Home/Details between scans. | Same target each time; no duplicate session/sample, unintended edit, rewrite or loss of prior results. Record successes/attempts and elapsed scan-to-form time. | NOT TESTED | — |
+| 4 | Repeat one scan from Session Details and one using the tasting form's Scan Cup action. | Chosen physical cup opens its own assigned sample/form through each entry point. | NOT TESTED | — |
+
+If a scan fails, record the visible native/app state and elapsed time. Try one deliberate normal retry if safe; stop a repeated blind scan loop and triage rather than clearing/reassigning the tag.
+
+## 3. Explicit Save and recovery — 30–45 minutes
+
+Run steps5–10 **once for CVA and once for Legacy**. Mark each result `CVA: … / Legacy: …`. Before closing, wait for actual successful explicit Save; do not equate typing, a beep, a timer or an optimistic UI change with a saved result.
+
+| # | Action | Expected result | Result (each form) | Evidence/bug |
+|---|---|---|---|---|
+| 5 | Enter all required quality ratings/cup assessments, distinct aroma/general notes, one bean defect and one roast observation, plus shared Defect notes. | Required controls remain usable. Legacy bean severity is selected when required; a bean-defective cup is not simultaneously Clean Cup. Record exact scores, selected cup/type/severity, notes and displayed total before Save. | NOT TESTED / NOT TESTED | — |
+| 6 | Press Save and wait for success. Record elapsed time and whether any error appears. | Success only after accepted local save; failed validation/write stays actionable. No unintended scan or upload. Captured values become the comparison baseline. | NOT TESTED / NOT TESTED | — |
+| 7 | Return to Details and expand the sample card. | Correct sample, same saved scores/total, notes and defect selections in their supported sections; nothing copied from another sample. | NOT TESTED / NOT TESTED | — |
+| 8 | After acknowledged Save, close Cup from the app switcher, reopen, find session and rescan its tag. | Same saved baseline, correct form/sample, no duplicate. Assessments must not reset or silently change. | NOT TESTED / NOT TESTED | — |
+| 9 | While candidate is loaded, disable Wi-Fi/mobile data (and confirm NFC remains usable). Edit one note/score, explicitly Save offline, then revisit/rescan. | Local scan/save works without cloud. Acknowledged changes survive navigation and rescan; no upload/synchronisation assumed. Record a new baseline. | NOT TESTED / NOT TESTED | — |
+| 10 | Close/reopen offline, inspect saved baseline, then reconnect and inspect again. | Standalone candidate reopens offline and retains the saved revision after reconnection. A development client that cannot bootstrap without Metro is an **offline launch NOT TESTED/BLOCKED**, not proof of data loss: reconnect, inspect data, and repeat later on the standalone build. | NOT TESTED / NOT TESTED | — |
+
+Record persistence by comparing exact entered values; matching a displayed total after reopening is not independent verification of the scoring formula. **Known CVA limit:** unsaved crash-draft recovery is not established. This checklist closes only after acknowledged Save and makes no promise about edits killed before Save. If someone deliberately tests unsaved termination, record it separately as known-gap coverage; do not conflate it with losing acknowledged saved data. Legacy remains Open-only; do not attempt a hidden Legacy session.
+
+## 4. Two-phone rehearsal — 30–45 minutes
+
+| # | Action | Expected result | Result | Evidence/bug |
+|---|---|---|---|---|
+| 11 | On B scan one CVA tag, then one Legacy tag assigned by A. Confirm actual session/sample/form. | Joined local copies contain physically scanned samples only; B has no creator setup permission. No entire unscanned roster or form substitution. | NOT TESTED | — |
+| 12 | On each phone enter deliberately different valid scores/notes for the **same** physical sample; Save on each. Repeat for the other form. | Each phone retains its own result. B's Save never overwrites A's and vice versa; no cloud synchronisation expected. Log separate baselines per phone/form. | NOT TESTED | — |
+| 13 | Close/reopen/rescan on both phones; include at least one offline Save/reopen check on B with the development-client caveat above. | Each phone recovers its own baseline and correct target. No cross-phone or cross-sample note/score leakage. | NOT TESTED | — |
+| 14 | Finish required saved assessments for each phone's locally active samples, then use Complete Session locally. | Only that phone's saved local coverage governs completion. Missing required scores block completion; B's completion does not complete A. Supported CVA Blind reveal is local/revision-specific; Legacy stays Open. | NOT TESTED | — |
+| 15 | Save one deliberate changed rating/note after completion on A, leaving B untouched; reopen/rescan both. | A retains the changed revision and reopens locally; B's saved values/state remain unchanged. No tag rewrite/upload. Any protected CVA identity re-hides according to its saved revision. | NOT TESTED | — |
+
+## 5. Evidence and bug log
+
+Keep one line per observation. Use exact source/build and anonymous tag label, not raw NFC payloads. Capture screenshots/video around a failure if safe; do not repeat a destructive action for a recording.
+
+| ID | Step/form/phone/tag | Expected → actual | Attempts / elapsed time | Screenshot/log path | Severity / task / disposition |
+|---|---|---|---|---|---|
+| OBS-01 | — | — | — | — | — |
+| OBS-02 | — | — | — | — | — |
+| OBS-03 | — | — | — | — | — |
+
+## 6. Stop, triage and readiness decision — 15 minutes
+
+**Stop the affected path immediately** for lost/changed acknowledged saved data, wrong cup/session/sample/form, another taster's results, protected identity exposure or false assignment-verification success. Preserve the tag and local data; do not clear/reassign/delete/reinstall or continue on contaminated results. Record last successful step, exact candidate and evidence; PM scopes reproduction/fix independently. A fix requires review and repeat of affected checks on its exact integrated candidate. Repeated scan failure or inability to obtain an honest Save acknowledgement also blocks that path pending triage.
+
+- [ ] **GO — limited supervised NFC user trial:** both forms route correctly; repeat scans, acknowledged saved-data recovery and independent two-phone results pass; no unresolved critical routing/data/privacy failure. A named standalone install/distribution route is verified. Any noncritical limitation is explicitly communicated. This is not full V1/pilot signoff.
+- [ ] **HOLD — software path passes, distribution/offline proof missing:** e.g. Phone B unavailable, mismatched build, development-only offline bootstrap, or no installed standalone candidate. Finish missing evidence; do not call it shareable/ready yet.
+- [ ] **NO-GO — confirmed blocker:** wrong target/form, lost saved data, privacy/verification failure or reproducible blocking scan/save fault. Fix and retest before inviting users.
+
+Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested rows: —. Test lead/date: —. Next action/owner: —.
+
+Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
