@@ -380,18 +380,24 @@ surfaces growing to native content height without a cap. Preserve native Done
 accessory/keyboard behavior and original text/pill sources. The Aroma score and
 roast selectors have a divider immediately before their notes. Omit Category
 notes controls and the full Result section without deleting retained fields.
-Uniformity stays outside the default-collapsed Defects disclosure. Each
-Uniformity/Bean/Roast heading uses a neutral circled info control with44-point
-target and accessible expanded state; required unassessed guidance remains
-visible. Defects uses a white heading, adjacent chevron and right-aligned scored
-bean deduction, matching Uniformity. No gray box or bottom border when closed.
-Summary copy distinguishes unassessed/scored-none, scored bean cup union,
-observation-only Other/roast and retained notes; never combine Uniformity into
-its displayed deduction. Open disclosure preserves existing selectors/dialogs
+Omit the introductory form/mode/cup-count line. Hide the unavailable temperature
+indicator only on this canonical CVA view; retain genuine readings, including
+zero and negative values, and the shared header default for other callers.
+Uniformity stays outside the default-collapsed Defects disclosure. Uniformity,
+Bean and Roast headings have no instruction information buttons or replacement
+instruction paragraphs; required unassessed/validation guidance remains visible.
+Defects uses a white heading, adjacent chevron and right-aligned scored bean
+deduction, matching Uniformity. No gray box or bottom border when closed. Omit
+its visible summary lines; retain truthful accessible status and never combine
+Uniformity into the deduction. Open disclosure preserves selectors/dialogs, notes
 and validation, including opening before measured missing-field scroll.
-Footer keeps the canonical total and visible non-five adapted label without a
-score-information button. Exact canonical interpretation remains available through
-the existing Final score information control on Session Details sample cards.
+Footer uses plain Total score with the unchanged canonical total and no
+score-information button. Exact canonical adaptation/independent-input qualification
+remains available through existing Session Details Final score information and
+the existing export/history contracts. Show Assessment saved. briefly after a
+current successful Save, then dismiss only that success acknowledgement after
+three seconds. Draft, validation, failure and newer-edit messages remain; stale
+timers must not clear new messages or another sample/context.
 No fixture score, new calculation or authority inferred from the prototype.
 Typography uses existing unscaled tokens; layout scaling never changes font size.
 

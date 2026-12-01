@@ -22,14 +22,14 @@ export function measuredTemperatureLabel(value) {
   return Number.isFinite(temperature) ? `${Math.round(temperature)} °C` : null;
 }
 
-export function AssessmentHeader({ sampleNumber, sampleCode, cupIndex, temperature, onBackPress, hideBack = false, scale = 1 }) {
+export function AssessmentHeader({ sampleNumber, sampleCode, cupIndex, temperature, onBackPress, hideBack = false, hideUnavailableTemperature = false, scale = 1 }) {
   const temperatureLabel = measuredTemperatureLabel(temperature);
   return <Header variant="back" onBackPress={onBackPress} backAccessibilityLabel="Back to session"
     hideBack={hideBack} sideWidth={112}
     titleContent={<Text style={styles.sampleNumber} accessibilityLabel={`Sample ${sampleCode || assessmentSampleNumber(sampleNumber, cupIndex)}`}>
       {sampleCode || assessmentSampleNumber(sampleNumber, cupIndex)}
     </Text>}
-    rightContent={<View accessible style={[styles.temperatureRow, { gap: spacing.xs * scale }]}
+    rightContent={hideUnavailableTemperature && !temperatureLabel ? null : <View accessible style={[styles.temperatureRow, { gap: spacing.xs * scale }]}
       accessibilityLabel={temperatureLabel ? `Measured temperature ${temperatureLabel}` : 'Temperature unavailable'}>
       <View accessible={false} style={[styles.thermometer, { width: 14 * scale, height: 32 * scale }]}>
         <View style={[styles.stem, { width: 6 * scale, height: 23 * scale, borderRadius: 3 * scale, borderWidth: 2 * scale }, !temperatureLabel && styles.unavailableStroke]} />
