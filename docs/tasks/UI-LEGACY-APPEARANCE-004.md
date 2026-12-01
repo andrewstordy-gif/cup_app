@@ -18,3 +18,24 @@
 ## Handoff / review / release
 
 Pending. Changelog intent: Legacy cup checks retain individual cup controls with the two unwanted bulk actions removed.
+
+## Author handoff — 1 December2026
+
+Initial canonical scope **665fd86** preceded source. Exact source/tests **e147a66bb88c5d224f358054b6db82a97cd117a0**, based on clean synchronized main **d898b8c**. Only Legacy tasting bulk UI/unused private wiring/styles/import/calculations removed, with directly affected probe expectations and guide correction. Reusable legacyCupSelection.js, individual selectors/onChange/null-zero/read-only, clean-bean validation, source notes/pills/queue/scoring/storage untouched. No shared/CVA/native source changed.
+
+Four proportionate gates and diff check exit0 against exact source:
+
+```sh
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-appearance-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-ui-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-select-all-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/form-contract-check.js
+git diff d898b8c --check
+TMPDIR="$PWD/output/validation-tmp" ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/legacy-clean-entry.js --platform ios --bundle-output output/ios/main.jsbundle --assets-dest output/ios --dev false
+```
+
+Actual appearance probe verifies absent bulk visible/accessibility actions, manual selectors retaining values/handler/read-only, unknown/zero/fixed-onecup behavior, clean cups unavailable in typed bean selection and specific real-contract `scored_defect.affected_cups:marked_clean` rejection. Existing source-note/disclosure/error/ABA behavior stays covered. Reusable pure selection-helper checks retained; source assertion now rejects bulk UI/private wires. Pure form contract239 checks PASS. No unaffected broad/native/database matrices rerun for this tiny removal.
+
+Definition of done: scoped implementation/targeted software checks/diff PASS; independent different-agent review, protected prospective integration/exact-head PR/postmerge checks and user device acceptance pending. Native/physical NFC/keyboard/VoiceOver not tested or claimed. No upload/device/Metro/main/changelog/push actions. Changelog intent for RM: remove Legacy Clean Cup/Sweetness bulk actions while retaining individual cup controls and all assessment semantics. Author yields clean canonical record to reviewer after evidence commit; no self-approval.
+
+Explicit candidate-App iOS JS bundle exit0,778 modules/four assets. Ignored entry imports candidate `../App`, registers through Expo; log `output/legacy-clean-bundle.log`. SHA256: **22f1811c0bfc6cffa5beb26fd6f6a187cd33f87eccc21898a61f66deb57d62eb**. This confirms JS bundling, not native rebuild or physical acceptance.
