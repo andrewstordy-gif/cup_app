@@ -65,7 +65,6 @@ function Choice({ label, selected, onPress, disabled = false, accessibilityLabel
 }
 
 function QualityRuler({ label, value, onPress, disabled, showDivider = true }) {
-  const isLow = value != null && value < 24;
   return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button"
     accessibilityState={{ disabled }} accessibilityLabel={`${label}, ${value == null ? 'not assessed' : `${scoreText(value)}${isExtendedMark(value) ? ', Cup App extended range' : ''}`}, choose exact quarter-point mark`}
     style={[styles.qualityRow, !showDivider && styles.qualityRowWithoutDivider]}>
@@ -74,25 +73,21 @@ function QualityRuler({ label, value, onPress, disabled, showDivider = true }) {
     <View style={styles.rulerTicks}>{ORDINARY_MARKS.map(mark => <View key={mark} style={[styles.rulerTick,
       mark % 4 === 0 && styles.rulerMajorTick, value === mark && styles.rulerSelectedTick]} />)}</View>
     <View style={styles.rulerLabels}>{[6, 7, 8, 9, 10].map(mark => <Text key={mark} style={styles.rulerLabel}>{mark}</Text>)}</View>
-    {isLow ? <Text style={styles.hint}>Selected below ruler range: {scoreText(value)} · Cup App extended range</Text> : null}
-    {value === 40 ? <Text style={styles.hint}>10.00 · Cup App extended range</Text> : null}
   </Pressable>;
 }
 
-function CupSet({ label, value, count, onChange, fixed = false, readOnly = false, score = null, disabledHint = null, scoreAction = false, selectAllCups = null, selectAllHint = null, scale = 1 }) {
+function CupSet({ label, value, count, onChange, fixed = false, readOnly = false, score = null, scoreAction = false, selectAllCups = null, scale = 1 }) {
   const selected = Array.isArray(value) ? value : [];
   const affected = label === 'Defective cups';
   const zeroAction = label === 'Uniformity' ? 'mark no cups consistent' : 'mark no cups qualifying';
   const zeroHint = label === 'Uniformity' ? 'Assessed: no cups consistent' : 'Assessed: none qualify';
+  const assessmentDescription = fixed ? 'One cup: Uniformity is always 10.' : value == null ? 'Not assessed' : selected.length ? `${selected.length} of ${count} cups` : zeroHint;
   return <View style={styles.checkSection}>
     <View style={styles.qualityTitleRow}><Text style={styles.sectionTitle}>{label}</Text>{score != null && (scoreAction ?
       <Pressable onPress={() => onChange(value == null ? [] : null)} disabled={readOnly} accessibilityRole="button"
-        accessibilityLabel={`${label}, ${value == null ? `not assessed; ${zeroAction}` : `${score} points; clear assessment`}`}
+        accessibilityLabel={`${label}, ${assessmentDescription}; ${value == null ? zeroAction : `${score} points; clear assessment`}`}
         accessibilityState={{ disabled: readOnly }} style={styles.inlineScoreAction}>
-        <Text style={styles.rowValue}>{score}</Text></Pressable> : <Text style={styles.rowValue}>{score}</Text>)}</View>
-    <Text style={styles.hint}>{disabledHint || (fixed ? 'One cup: Uniformity is always 10.' : value == null ?
-      scoreAction && !readOnly ? 'Not assessed · Tap score to record zero' : 'Not assessed yet' : selected.length ?
-      `${selected.length} of ${count} cups` : affected ? 'Choose at least one defective cup' : zeroHint)}</Text>
+        <Text style={styles.rowValue}>{score}</Text></Pressable> : <Text style={styles.rowValue} accessibilityLabel={`${label}, ${assessmentDescription}; ${score} points`}>{score}</Text>)}</View>
     <View style={styles.cupSelectorRow}>
       <AssessmentCupSelector label={label} selectedSlots={selected} maxCount={count} onChange={onChange} disabled={fixed || readOnly} scale={scale} />
     </View>
@@ -100,10 +95,9 @@ function CupSet({ label, value, count, onChange, fixed = false, readOnly = false
       <Pressable onPress={() => onChange(selectAllCups)} disabled={readOnly} accessibilityRole="button"
         accessibilityLabel={`${label}: ${label === 'Clean Cup' ? 'select all eligible cups; cups with bean defects are excluded' : 'select all cups'}`}
         accessibilityState={{ disabled: readOnly, selected: sameCupSelection(value, selectAllCups) }}
-        style={[styles.selectAllAction, { paddingHorizontal: spacing.md * scale, borderRadius: 8 * scale }, readOnly && styles.choiceDisabled]}>
+        style={[styles.selectAllAction, { paddingHorizontal: spacing.md * scale }, readOnly && styles.choiceDisabled]}>
         <Text style={styles.selectAllText}>{label === 'Clean Cup' ? 'Select all eligible cups' : 'Select all cups'}</Text>
       </Pressable>
-      {selectAllHint ? <Text style={styles.hint}>{selectAllHint}</Text> : null}
     </View>}
     {!fixed && !affected && !scoreAction && <View style={styles.wrap}>
       <Choice label="None qualify" selected={Array.isArray(value) && value.length === 0} disabled={readOnly} onPress={() => onChange([])} />
@@ -437,7 +431,7 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
       <CupSet label="Uniformity" score={componentScore(response.consistent_cups, n, true)} scoreAction={n > 1} value={n === 1 ? [1] : response.consistent_cups} count={n} fixed={n === 1} readOnly={readOnly} scale={scale} onChange={value => edit(r => ({ ...r, consistent_cups: value }))} />
       {QUALITY.slice(5, 6).map(renderQualitySection)}
       <CupSet label="Clean Cup" score={componentScore(response.clean_cups, n)} scoreAction value={response.clean_cups} count={n} readOnly={readOnly} scale={scale}
-        selectAllCups={eligibleCleanCups} selectAllHint="Cups with bean defects are excluded."
+        selectAllCups={eligibleCleanCups}
         onChange={value => edit(r => ({ ...r, clean_cups: value }))} />
       <CupSet label="Sweetness" score={componentScore(response.sweet_cups, n)} scoreAction value={response.sweet_cups} count={n} readOnly={readOnly} scale={scale}
         selectAllCups={allSweetCups} onChange={value => edit(r => ({ ...r, sweet_cups: value }))} />
@@ -503,9 +497,9 @@ export function LegacyCuppingScreen({ sessionId, sampleId, cupCount, coffeeNameO
         <View style={styles.sectionHeader}><Text style={[styles.sectionTitle, styles.modalTitle]}>{QUALITY.find(([key]) => key === qualityField)?.[1] || 'Quality mark'}</Text>
           <Pressable onPress={() => setQualityField(null)} accessibilityRole="button" accessibilityLabel="Close quality marks" style={styles.modalClose}><Text style={styles.rowLabel}>Close</Text></Pressable></View>
         <Text style={styles.hint}>Choose an exact quarter-point mark. 6.00–9.75 is the protocol's printed table; other values are a Cup App extension.</Text>
-        {revealLowerForSelected(response.quality_ratings?.[qualityField]) ?
+        {isExtendedMark(response.quality_ratings?.[qualityField]) ?
           <View style={styles.selectedLow}><Text style={styles.rowLabel}>Current selection: {scoreText(response.quality_ratings[qualityField])}</Text>
-            <Text style={styles.hint}>Cup App extended range · lower scores shown in the grid</Text></View> : null}
+            <Text style={styles.hint}>{revealLowerForSelected(response.quality_ratings?.[qualityField]) ? 'Cup App extended range · lower scores shown in the grid' : 'Cup App extended range · outside the protocol printed table'}</Text></View> : null}
         <ScrollView ref={selectorScroll} keyboardShouldPersistTaps="always" contentContainerStyle={styles.selectorScroll}>
         <Pressable onPress={() => { setShowLowerScores(!showLowerScores); selectorScroll.current?.scrollTo({ y: 0, animated: false }); }} accessibilityRole="button" accessibilityState={{ expanded: showLowerScores }} style={styles.lowerToggle}>
           <Text style={styles.rowValue}>{showLowerScores ? 'Hide lower scores' : 'Show lower scores (0.00–5.75)'}</Text></Pressable>
@@ -562,9 +556,9 @@ const styles = StyleSheet.create({
   checkSection: { gap: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border, paddingVertical: spacing.md },
   cupSelectorRow: { width: '100%', flexDirection: 'row', justifyContent: 'center' },
   selectAllGroup: { alignItems: 'center', gap: spacing.xs },
-  selectAllAction: { minHeight: 44, borderWidth: 1, borderColor: colors.border,
+  selectAllAction: { minHeight: 44,
     alignItems: 'center', justifyContent: 'center' },
-  selectAllText: { ...typography.text_secondary_body, color: colors.ink },
+  selectAllText: { ...typography.text_secondary_body, color: colors.inkSoft },
   verticalObservationSection: { gap: spacing.sm, paddingVertical: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border },
   intensityHeading: { alignSelf: 'center' },
   verticalRulerGroup: { alignSelf: 'center', flexDirection: 'row', gap: spacing.lg },

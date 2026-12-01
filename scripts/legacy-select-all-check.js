@@ -44,10 +44,12 @@ assert.doesNotMatch(screen, /<CupSet label="Uniformity"[^>]*selectAllCups=/s, 'U
 assert.match(screen, /<Pressable onPress=\{\(\) => onChange\(selectAllCups\)\} disabled=\{readOnly\}/,
   'bulk action respects read-only state');
 assert.match(screen, /selectAllAction: \{ minHeight: 44,/, 'bulk action has a 44-point touch target');
-assert.match(screen, /style=\{\[styles\.selectAllAction, \{ paddingHorizontal: spacing\.md \* scale, borderRadius: 8 \* scale \}, readOnly && styles\.choiceDisabled\]\}/,
-  'bulk action scales layout padding and radius without scaling typography or the touch-target minimum');
+assert.match(screen, /style=\{\[styles\.selectAllAction, \{ paddingHorizontal: spacing\.md \* scale \}, readOnly && styles\.choiceDisabled\]\}/,
+  'quiet bulk action scales padding without scaling typography or the touch-target minimum');
 assert.match(screen, /accessibilityLabel=\{`\$\{label\}: \$\{label === 'Clean Cup' \? 'select all eligible cups; cups with bean defects are excluded'/,
   'Clean Cup accessibility name explains the exclusion');
 assert.match(screen, /accessibilityState=\{\{ disabled: readOnly, selected: sameCupSelection\(value, selectAllCups\) \}\}/,
   'bulk action exposes read-only and selected states');
 console.log('Legacy select-all checks passed.');
+
+assert.doesNotMatch(screen.match(/selectAllAction: \{[^}]*\}/)[0], /border|background/, 'quiet select-all has no box or fill');
