@@ -55,3 +55,22 @@ Owner requested open-drawer view. Created separate `cva-defects-open-view.html` 
 ## Implementation and restart recovery — 1 December 2026
 
 Approved design implemented in UI-CVA-APPEARANCE-002, final tested source6fe95a6/runtimee3a9cca. Independent recovery reviewer PASS a5046aa completed missing normal320closed/390open actual-source views after restart; five scoped software gates and bundle PASS, protected prospective and distinct exact-post gates PASS. PR48 merged to main b58b8e13d640df938687d69683468934a1b477d3. Final release evidence424f047 pushed on implementation branch. Canonical implementation record in normalmain documents source semantics, inherited DB-fixture limitations, shared defaults, native/owner limits. PM synchronized clean normalmain to exactmerge; Metro restarted8081 (no native reinstallation). A single devicectl launch timed out establishing phone connectivity; no fresh phone bundle or owner appearance acceptance inferred. Simulator screenshot preparation UI-SCREENSHOTS-001 remains separate/incomplete. Recovery inventory and reconciliation preserved ignored output/recovery-2026-12-01-restart; no resets/fetch/cleanup of preserved project state during audit.
+
+## Owner simplification interview — 1 December 2026
+
+Andrew requests a simple, clean CVA form and says agents have added too much extra information. Agree visible content with him one question at a time before further implementation; do not introduce extra explanatory copy/control or infer approval for redesign.
+
+Approved interview decisions so far (not yet implemented by this interview):
+- Remove the introductory line “SCA CVA — Affective Assessment · Open Cupping · 3 cups”. Preserve form pin/mode/physical count internally and existing privacy rules.
+- Keep “Total score” beside the footer number. Earlier request is for this plain label; any specification presentation wording alignment is separate from unchanged calculation/history.
+- Remove the collapsed Defects summary lines, including “Bean · 1 cup · Roast · None recorded” and “Notes recorded”. Keep Defects heading, disclosure arrow and numeric deduction. This is not permission to remove required validation or imply an unassessed field is assessed.
+
+Footer-information removal UI-CVA-APPEARANCE-003 is a separately authorised implementation/release; interview decisions above must not be folded into it. Remaining questions/approved final scope pending.
+
+Further confirmed interview decisions:
+- Remove circled instruction information buttons inside Defects (Bean and Roast) and beside Uniformity outside the drawer. Do not replace them with unrequested persistent explanatory copy. Existing total-footer information removal is separate UI003; these interview changes are still pending implementation.
+- “Assessment saved.” should appear briefly after successful Save and then disappear. Do not hide failure/validation messages or weaken truthful durable-save acknowledgement. Exact timeout is an ordinary PM implementation detail; no timing has been promised.
+
+Outstanding question about source-less temperature presentation follows; no further production changes initiated by this interview.
+
+Interview now also confirms: hide absent temperature indicator (ordinary NFC/no reading) while retaining genuine available Smart Cup temperature; keep coloured flavour pills beneath notes. Do not drop valid numeric zero readings by truthiness or change tag/scoring behavior. New mockup `cva-clean-review.html` reflects approved intro/summary/instruction-i/plain-total/absent-temperature removal while retaining notes, pills, rating controls, disclosure and deductions; normally absent save success text represents its agreed eventual brief confirmation. Original partial screenshot fixture/78.25 limitations remain. Node syntax/targeted content checks PASS; no app interview changes implemented yet. Owner review of combined cleanup pending; no native/simulator acceptance inferred. Any change to currently normative adapted-label presentation must update the narrowly affected CVA specification wording with the approved owner decision, preserving calculation, canonical metadata and result-card/export qualification; Legacy is outside this scope.
