@@ -20,6 +20,7 @@ export function NotesInput({
   onChangeText,
   onFocus,
   onBlur,
+  onContentSizeChange,
   placeholder = "Notes...",
   accessibilityLabel = "Notes",
   style,
@@ -51,6 +52,7 @@ export function NotesInput({
         onChangeText={onChangeText}
         onFocus={onFocus}
         onBlur={onBlur}
+        {...(onContentSizeChange ? { onContentSizeChange } : {})}
         placeholder={placeholder}
         placeholderTextColor={colors.inkSoft}
         multiline

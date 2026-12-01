@@ -368,6 +368,32 @@ Use a custom circular defect selector when an input represents one negative defe
 
 Use a cross rather than a tick because the selected state records a negative occurrence.
 
+### Canonical CVA tasting — approved compact appearance
+
+The canonical CVA tasting screen uses a trusted-identity-only panel with panel
+background, text_screen_title name (800 weight) and quiet secondary process;
+the shared identity default for other forms stays unchanged. Hide the panel
+entirely when the existing saved identity guard denies disclosure.
+Normally visible note inputs are Fragrance / Aroma notes, General tasting notes
+and Defect notes, with matching secondary-body labels, compact64-point initial
+surfaces growing to native content height without a cap. Preserve native Done
+accessory/keyboard behavior and original text/pill sources. The Aroma score and
+roast selectors have a divider immediately before their notes. Omit Category
+notes controls and the full Result section without deleting retained fields.
+Uniformity stays outside the default-collapsed Defects disclosure. Each
+Uniformity/Bean/Roast heading uses a neutral circled info control with44-point
+target and accessible expanded state; required unassessed guidance remains
+visible. Defects uses a white heading, adjacent chevron and right-aligned scored
+bean deduction, matching Uniformity. No gray box or bottom border when closed.
+Summary copy distinguishes unassessed/scored-none, scored bean cup union,
+observation-only Other/roast and retained notes; never combine Uniformity into
+its displayed deduction. Open disclosure preserves existing selectors/dialogs
+and validation, including opening before measured missing-field scroll.
+Footer keeps canonical total, visible non-five adapted label and exact canonical
+interpretation available through the existing neutral score-information dialog.
+No fixture score, new calculation or authority inferred from the prototype.
+Typography uses existing unscaled tokens; layout scaling never changes font size.
+
 ### Defects Drawer
 
 The defects drawer is collapsed by default and sits above the bottom action.

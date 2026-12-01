@@ -313,6 +313,7 @@ export function DesignCDefectTypeItem({
   titleRowGap,
   disabledSlots = [],
   disabledReason = '',
+  heading,
 }) {
   return (
     <View
@@ -322,14 +323,14 @@ export function DesignCDefectTypeItem({
         isLastInGroup && styles.designDefectItemLast,
       ]}
     >
-      {scoreImpact == null ? <Text style={[styles.designDefectLabel, titleLineHeight && { lineHeight: titleLineHeight }]}>{title}</Text> : <View style={[styles.designDefectTitleRow, titleRowGap != null && { gap: titleRowGap }]}>
+      {heading || (scoreImpact == null ? <Text style={[styles.designDefectLabel, titleLineHeight && { lineHeight: titleLineHeight }]}>{title}</Text> : <View style={[styles.designDefectTitleRow, titleRowGap != null && { gap: titleRowGap }]}>
         <Text style={[styles.designDefectLabel, styles.designDefectTitle, titleLineHeight && { lineHeight: titleLineHeight }]}>{title}</Text>
         {scoreImpactControl || <Text style={styles.designDefectImpact} accessibilityLiveRegion="polite"
           accessibilityLabel={`${title} score impact ${scoreImpact === '—' ? 'not yet available' : `${scoreImpact} points`}`}>
           {scoreImpact}
         </Text>}
-      </View>}
-      {description ? (
+      </View>)}
+      {!heading && description ? (
         <Text
           style={[
             styles.designDefectDescription,
@@ -433,6 +434,7 @@ export function DefectsSection({
   onFocusDefectDescription,
   onBlurDefectDescription,
   beanAssessment = null,
+  inlineHeadings = null,
 }) {
   const [pendingDefectChoice, setPendingDefectChoice] = useState(null);
 
@@ -486,6 +488,7 @@ export function DefectsSection({
       <View style={styles.designSection}>
         <View style={inline ? [styles.inlineDefectGroup, { paddingVertical: spacing.md * scale }] : styles.designGroupFirst}>
           <DesignCDefectTypeItem
+            heading={inline ? inlineHeadings?.bean : undefined}
             title={inline ? "Bean defects" : "Defective cups"}
             description={beanAssessment?.hint || 'Tap a cup to choose its defect type. Other is an observation only.'}
             selectedSlots={beanDefectCupSlots}
@@ -507,6 +510,7 @@ export function DefectsSection({
 
         <View style={inline ? [styles.inlineDefectGroup, { paddingVertical: spacing.md * scale }] : [styles.designGroup, { marginTop: spacing.lg * scale, paddingTop: 0 }]}>
           <DesignCDefectTypeItem
+            heading={inline ? inlineHeadings?.roast : undefined}
             title="Roast defects"
             description="Identify cups with a roast defect. No impact on score."
             selectedSlots={roastDefectCupSlots}

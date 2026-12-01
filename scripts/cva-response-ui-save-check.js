@@ -48,6 +48,10 @@ const mocks = {
   '../../../theme/colors': { colors: {} }, '../../../theme/spacing': { spacing: { xs: 6, sm: 10, md: 16, lg: 24 } },
   '../../../theme/typography': { typography: {} },
 };
+mocks['../components/ScoreInformation'] = { ScoreInformation: 'ScoreInformation', useScoreInformation: () => ({}) };
+mocks['../components/CanonicalCvaAppearance'] = { CvaInstructionHeading: 'CvaInstructionHeading' };
+mocks['../components/canonicalCvaDefectSummary'] = require('../src/features/cupping/components/canonicalCvaDefectSummary');
+mocks['../../../components/ui/AppIcon'] = { AppIcon: 'AppIcon' };
 for (const name of ['AssessmentHeader', 'AssessmentSampleIdentity', 'AssessmentFormIntro', 'AssessmentResultSection', 'AssessmentCupSelector', 'DefectsSection', 'KeywordPillRow']) {
   mocks[`../components/${name}`] = { [name]: name };
 }
@@ -64,7 +68,7 @@ function render() { cursor = 0; effects = []; const tree = mod.exports.Canonical
 function nodes(node, predicate) {
   if (!node || typeof node !== 'object') return [];
   if (Array.isArray(node)) return node.flatMap(item => nodes(item, predicate));
-  return [...(predicate(node) ? [node] : []), ...nodes(node.props?.children, predicate)];
+  return [...(predicate(node) ? [node] : []), ...nodes(node.props?.children, predicate), ...nodes(node.props?.trailing, predicate)];
 }
 function find(tree, predicate) { const node = nodes(tree, predicate)[0]; assert.ok(node); return node; }
 const tick = () => new Promise(resolve => setImmediate(resolve));
@@ -77,6 +81,7 @@ async function main() {
   }
   assert.deepEqual(find(tree, node => node.type?.name === 'ZeroAssessment' && node.props.label === 'Uniformity').props.cups, [],
     'fresh Uniformity already records no non-uniform cups without an extra tap');
+  find(tree, node => node.props?.accessibilityLabel?.startsWith('Defects,')).props.onPress(); tree = render();
   const bean = find(tree, node => node.type === 'DefectsSection').props.beanAssessment;
   assert.equal(bean.value, '0.00');
   assert.equal(bean.control, undefined, 'new zero uses the shared static/live score value, not a hidden confirmation');
