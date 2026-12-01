@@ -7,7 +7,7 @@
 - Branch/worktree: codex/ui-legacy-appearance-002; output/worktrees/ui-legacy-appearance-002.
 - Author: legacy_form_clean_author. Independent different-agent QA/UX/privacy/light boundary review and protected Release Manager integration required.
 - Risk: Moderate presentation/disclosure/notes context risk; no persistence/scoring contract changes.
-- Allocated files: LegacyCuppingScreen.js; new private Legacy appearance/notes helper if required; directly affected actual Legacy UI/vertical/select-all/keyboard/dialog tests and focused actual appearance probe; narrow PRODUCT_SPEC §6.6 presentation wording and UI_STYLE_GUIDE; this record. Existing shared optional APIs only; shared source changes require PM allocation.
+- Allocated files: LegacyCuppingScreen.js; new private Legacy appearance/notes helper if required; directly affected actual Legacy UI/vertical/select-all/keyboard/dialog tests; PM additionally allocated assessment-header-check.js caller expectation only and focused actual appearance probe; narrow PRODUCT_SPEC §6.6 presentation wording and UI_STYLE_GUIDE; this record. Existing shared optional APIs only; shared source changes require PM allocation.
 - Non-scope: CVA/sample-card/scoring/pins/store/schema/NDEF/permissions/animation/native/config/dependencies, exports/history, Drive/PDF, changelog/main/push/Metro/phone actions.
 
 ## Acceptance and decisions
