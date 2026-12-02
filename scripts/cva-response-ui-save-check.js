@@ -159,7 +159,7 @@ main().then(successMessageTimingChecks).catch(error => { console.error(error); p
 
 async function successMessageTimingChecks() {
   const originalSetTimeout = global.setTimeout, originalClearTimeout = global.clearTimeout;
-  let now = 0, nextTimer = 0;
+  let now = 0, nextTimer = 0, successComplete = true;
   const timers = new Map();
   global.setTimeout = (callback, delay) => { const id = ++nextTimer; timers.set(id, { callback, due: now + delay }); return id; };
   global.clearTimeout = id => timers.delete(id);
@@ -183,7 +183,7 @@ async function successMessageTimingChecks() {
     find(tree, node => node.props?.accessibilityLabel === `Fragrance ${eight.props.accessibilityState.selected ? 7 : 8} of 9`).props.onPress();
     tree = render(); return find(tree, node => node.type === 'FooterButton').props.onPress();
   };
-  const acknowledge = async (pending, complete = true) => {
+  const acknowledge = async (pending, complete = successComplete) => {
     const response = calls.at(-1).response;
     pendingWrite.resolve({ saved: true, revision: calls.length + 1, response, complete,
       result: complete ? responseTools.inspectCvaResponse(response, trusted, 3).result : null, errors: complete ? [] : ['ratings'] });
@@ -191,14 +191,17 @@ async function successMessageTimingChecks() {
   };
   const currentCallback = () => { assert.equal(timers.size, 1); return [...timers.values()][0].callback; };
   try {
-    await reset(); await acknowledge(startSave());
-    assert(hasText('Assessment saved.')); advance(2999); assert(hasText('Assessment saved.'));
-    advance(1); assert(!hasText('Assessment saved.'), 'successful current acknowledgement hides after three seconds');
+   for (successComplete of [true, false]) {
+    const successText = successComplete ? 'Assessment saved.' : 'Draft saved.';
+    await reset(); const submission = startSave(); assert(!hasText(successText), 'no success acknowledgement before durable Save reply'); await acknowledge(submission);
+    assert(!hasText(successComplete ? 'Draft saved.' : 'Assessment saved.'), 'acknowledgement distinguishes draft and complete');
+    assert(hasText(successText)); advance(2999); assert(hasText(successText));
+    advance(1); assert(!hasText(successText), 'successful current acknowledgement hides after three seconds');
 
     await reset(); await acknowledge(startSave()); const first = currentCallback(); advance(2000);
     await acknowledge(startSave()); const second = currentCallback();
-    first(); assert(hasText('Assessment saved.'), 'older same-text acknowledgement cannot clear newer success');
-    advance(2999); assert(hasText('Assessment saved.')); advance(1); assert(!hasText('Assessment saved.'));
+    first(); assert(hasText(successText), 'older same-text acknowledgement cannot clear newer success');
+    advance(2999); assert(hasText(successText)); advance(1); assert(!hasText(successText));
 
     await reset(); await acknowledge(startSave()); const beforeNewSave = currentCallback();
     const pending = startSave(); let tree = render(); find(tree, node => node.type === 'AssessmentHeader').props.onBackPress();
@@ -206,12 +209,9 @@ async function successMessageTimingChecks() {
     pendingWrite.reject(new Error('SECRET timer test failure')); await pending;
     beforeNewSave(); advance(10000); assert(hasText('Could not save the assessment.'), 'errors are not transient success');
 
-    await reset(); const draft = startSave(); await acknowledge(draft, false);
-    assert(hasText('Draft saved. Still needed:')); assert.equal(timers.size, 0); advance(10000); assert(hasText('Draft saved. Still needed:'));
-
     await reset(); const newerEdits = startSave(); tree = render();
     find(tree, node => node.props?.accessibilityLabel === 'Aroma 8 of 9').props.onPress();
-    await acknowledge(newerEdits); assert(hasText('Your newer edits still need saving.')); assert.equal(timers.size, 0);
+    await acknowledge(newerEdits); assert(hasText('Your newer edits still need saving.')); assert.equal(timers.size, 0); advance(10000); assert(hasText('Your newer edits still need saving.'));
 
     await reset(); await acknowledge(startSave()); const oldContext = currentCallback();
     props = { ...props, sampleId: 'B' }; render(); await tick(); render();
@@ -227,7 +227,8 @@ async function successMessageTimingChecks() {
     await reset(); await acknowledge(startSave()); const unmounted = currentCallback();
     hooks.forEach(hook => hook?.cleanup?.()); const afterCleanup = JSON.stringify(hooks);
     unmounted(); assert.equal(JSON.stringify(hooks), afterCleanup, 'unmounted acknowledgement timer is inert'); assert.equal(timers.size, 0);
-    console.log('CVA success acknowledgement timing passed: expiry, repeated success, pending/error/draft/newer edits, A-B-A context, deferred updater and unmount.');
+   }
+    console.log('CVA success acknowledgement timing passed: draft/full expiry, repeated success, pending/error/newer edits, A-B-A context, deferred updater and unmount.');
   } finally {
     hooks.forEach(hook => hook?.cleanup?.());
     global.setTimeout = originalSetTimeout; global.clearTimeout = originalClearTimeout; deferState = false; deferred.length = 0;
