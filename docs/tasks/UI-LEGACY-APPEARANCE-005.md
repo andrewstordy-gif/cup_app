@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-005 — Remove empty Legacy ruler prompt words
 
-- Status: PM-authorized implementation, initial record before source, 2 December2026.
+- Status: Independent PASS; PM-authorized separate release preparation, 2 December2026.
 - Authority: Owner explicitly requests removing visible Choose mark / Choose from Legacy unassessed ruler values, screenshot Screenshot 2026-12-02 at13.41.47.png. PRODUCT_SPEC6.6/6.8 and existing UI guidance apply; no scoring/default policy change.
 - Base: verified clean main/origin b7768ac6fa3fc4a8373f4d406fd0ccf3ceab1ea8. Branch codex/ui-legacy-appearance-005; isolated output/worktrees/ui-legacy-appearance-005.
 - Author: legacy_form_clean_author. Independent different-agent QA/UX/light boundary review and protected Release Manager integration required.
@@ -46,3 +46,7 @@ Explicit candidate-App JS bundle exit0 at ac965b2,777modules/four assets; ignore
 - Null and undefined slots are blank; true numeric0 and selected exact quarter values remain formatted, selected vertical1–5 values retain N/5. Parent rulers remain pressable with unchanged native selectors, not-assessed/choose accessibility, read-only states, exact modal/provenance and validation. Actual probe exercises all four vertical labels, empty quality actions and selected/read-only values. No data default or score/completion meaning changed.
 - No Guide/NFC/shared/store/schema/native/source-policy changes; pending NFC feature is absent from this branch. Privacy/data exposure boundary unchanged. Author candidate-App JS bundle evidence is above; no native screenshot, VoiceOver, phone/NFC acceptance or trial-ready claim. Unaffected broad suites were not rerun for two display-string removals. Protected current-main integration/postmerge and owner visual acceptance remain PM/RM gates.
 - Reviewer changed only this record; clean ownership yielded to PM/Release Manager after review commit.
+
+## Release preparation
+
+RM confirms independent PASS **24261a4**, author handoff **d3afaa1**, exact source **ac965b2ee80850df5e2ad9d7ed5b01bae46af48c**. Only scoped Legacy source/probe/task plus RM changelog enter this release; no held NFC candidate or guide changes. PM authorizes prospective three-gate/App-bundle validation and protected exact-head PR followed by distinct postmerge checks. RM must not change normal checkout, Metro, phone or data.
