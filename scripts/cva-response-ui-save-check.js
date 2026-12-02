@@ -170,8 +170,8 @@ async function successMessageTimingChecks() {
   const reset = async () => {
     hooks.forEach(hook => hook?.cleanup?.()); hooks.length = 0; cursor = 0; effects = []; calls = []; timers.clear(); deferred.length = 0;
     readFailure = false;
-    const response = { ...responseTools.createCvaDraft(3), ratings: Object.fromEntries(Object.values(responseTools.RATINGS).map(key => [key, 7])) };
-    Object.assign(initial, { n: 3, response, complete: true, result: responseTools.inspectCvaResponse(response, trusted, 3).result,
+    const response = { ...responseTools.createCvaDraft(3), ratings: successComplete ? Object.fromEntries(Object.values(responseTools.RATINGS).map(key => [key, 7])) : { fragrance: 7 } };
+    Object.assign(initial, { n: 3, response, complete: successComplete, result: successComplete ? responseTools.inspectCvaResponse(response, trusted, 3).result : null,
       revision: 1, sessionComplete: false, access: { canWrite: true }, identity: { visible: false }, tasting: { contextToken: 'timer-context' } });
     props = { sessionId: 'timer-session', sampleId: 'A', tagType: 'ntag_cup', startInFinalMode: true, onScanPress() {} };
     render(); await tick(); return render();
@@ -186,7 +186,7 @@ async function successMessageTimingChecks() {
   const acknowledge = async (pending, complete = successComplete) => {
     const response = calls.at(-1).response;
     pendingWrite.resolve({ saved: true, revision: calls.length + 1, response, complete,
-      result: complete ? responseTools.inspectCvaResponse(response, trusted, 3).result : null, errors: complete ? [] : ['ratings'] });
+      result: complete ? responseTools.inspectCvaResponse(response, trusted, 3).result : null, errors: complete ? [] : responseTools.inspectCvaResponse(response, trusted, 3).final.errors });
     await pending; render();
   };
   const currentCallback = () => { assert.equal(timers.size, 1); return [...timers.values()][0].callback; };
