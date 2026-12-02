@@ -26,3 +26,50 @@ Pending. Author supplies changelog intent; only PM/Release owns CHANGELOG. No so
 ## Author entry
 
 Initial PM scope copied from a9726a2 before source. Author legacy_form_clean_author; isolated codex/perf-form-cache-001 at verified clean main8cdac266be221006e48f5b4095bee1170fded508. Only private immutable bundled-manifest digest reuse plus focused probes/task allocated. Independent architecture/privacy/QA reviewer assigned; no production/data/runtime/phone change outside allocation.
+
+## Author handoff — Stage1, 2 December2026
+
+Initial task **9e8410a** preceded source. Stable source/probe **1cc58dce69e95b8da158a0e12b542569b6bbf55e**, from clean main8cdac26. One production file changed: private WeakMap stores derived digest for the five already deep-frozen module-owned manifests. First successful digest computation is retained; throwing computation leaves no cache entry. Every existing profile/form/registry cardinality/key/version/hash/pinned-identity expression remains live. No public cache API, result/identity/registry/session/response cache, manifest/pin/version/hash change or broadened historical support.
+
+### Targeted conformance evidence
+
+Commands exit0 against exact source content1cc58dc (first three before commit, subsequent actual UI/read-save workload after commit; source unchanged throughout):
+
+```sh
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/form-manifest-cache-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/form-contract-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/session-form-routing-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/cva-response-ui-save-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-appearance-check.js
+git diff 8cdac26 --check
+```
+
+Focused new actual-source test proves exactly five hashes/canonicalizations across repeated active+historical resolutions, live warm-cache rejection of mutated caller profile/form/key/version/hash, duplicate/removed rows, malformed/mutated pinned identity and returned-identity mutation isolation. Cold wrong registry hash rejects, later valid row succeeds without a cached success. Canonical/digest exceptions do not seed cache; tampered bundled JSON injected before isolated module initialization still rejects cold/warm. All nested manifest content is frozen; public exports unchanged. Historical CVA versions preserved; historical Legacy support not invented. Existing239 contract assertions and routing cases pass. Actual CVA Save/timer and Legacy read/Save/source/disclosure/context probes pass.
+
+### Paired synthetic comparison — unchanged data/request semantics
+
+Ignored comparison copies the frozen PERF-DATA-001 harness into this task; original baseline artifacts unchanged. Only diagnostic additions are explicit source/output labels and a SHA256 of final `{form,complete,response,result}` per sample to compare saved meanings without printing note text. Baseline uses actual clean main8cdac26 source; candidate uses1cc58dc. Both run sequentially on Mac Node22 with4synthetic sessions/1active3-cup sample each, valid actual repository setup/read/Save calls, same actual Sessions AST loader and real SQLite adapter. No phone/private data.
+
+```sh
+PROFILE_SOURCE_ROOT=/Volumes/external/code/cup_app PROFILE_SOURCE_COMMIT=8cdac266be221006e48f5b4095bee1170fded508 PROFILE_LABEL=baseline ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node output/profile-cache-comparison.cjs 1 > output/baseline.jsonl 2> output/baseline.err
+PROFILE_SOURCE_ROOT="$PWD" PROFILE_SOURCE_COMMIT=1cc58dce69e95b8da158a0e12b542569b6bbf55e PROFILE_LABEL=candidate ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node output/profile-cache-comparison.cjs 1 > output/candidate.jsonl 2> output/candidate.err
+```
+
+Harness SHA256 **062feb8d67fac43f82020931f8d0e3ad656665135e7c96ae832efebe71e0e950**. Baseline `output/metrics-baseline-1.json` SHA256 **ef462615b41bc8a5f23b170765b195d7119d057f86a23b54eb1afc6461e02cc2**; candidate `output/metrics-candidate-1.json` SHA256 **ddd0bb9271a4bb74e69df11f67a41335c5d183c315c849fee1d8b9c153b5e37d**. Final saved-output semantic hash identical: **04c5b7b0a08965e6c144d159e686b802a28a489a6c9305fba72d7d4813f78660**. A direct comparison asserts SQL calls, AsyncStorage gets and exclusive-transaction count unchanged for every measured workload, not just rows shown below.
+
+| Warm operation (repeat1) | SQL/storage/transactions, unchanged | SHA calls baseline→candidate | Manifest SHA baseline→candidate | Mac wall ms baseline→candidate |
+| --- | --- | --- | --- | --- |
+| Actual4-row Sessions loader |649/64/8|312→80|232→0|56.03→15.50|
+| CVA response read |90/5/1|40→10|30→0|6.79→2.07|
+| Legacy response read |114/10/1|44→11|33→0|8.90→2.24|
+| CVA explicit acknowledged Save |299/22/2|142→34|108→0|27.24→10.86|
+| Legacy explicit acknowledged Save |363/31/2|137→37|100→0|28.53→7.32|
+|20Legacy queued recoveries+Save |5523/491/42|2277→557|1720→0|474.11→118.07|
+
+Bundled digest work disappears after warm resolution; response/context/history/schema hashes remain and are not cached. Queue/query/native request counts do not improve in Stage1. Timings are illustrative Mac measurements under Node instrumentation, not production percentages or phone speedup acceptance. PERF-DATA-001 native/single-connection/JIT/overlapping-inclusive-time limitations still apply: no native open/close/bridge/Hermes/React/device development-versus-release measurement. Original baseline diagnostic artifacts and held NFC work remain preserved. Stage1 does not claim to solve all loading/Save latency.
+
+### Definition of done / release boundary
+
+Scoped implementation, focused contract/routing/read-save probes, semantic-output/request-count comparison and source diff author PASS within software limits. Independent different-agent architecture/QA/security/privacy review pending; no self-approval. Candidate-App bundle evidence follows below; native/phone timing and saved-total/one-bounded-Save acceptance remain owner gate after protected current-main prospective/head-matched PR/exact-post integration. No data/store/query/actor/ack/recovery queue/NFC/UI/guide/dependency/native change; no live runtime/phone/push/main/changelog action. Changelog intent for RM: reuse immutable bundled-manifest digests while retaining fresh per-call mapping and identity validation. Author yields canonical record after final evidence commit.
+
+`node output/compare-results.cjs` exits0, reproducing semantic equality and every-operation SQL/storage/transaction equality, plus warm SHA reductions equalling removed manifest checks. Original PERF-DATA-001 frozen harness/metrics hashes rechecked unchanged. Explicit candidate-App iOS JS bundle exit0 at1cc58dc,777modules/four assets; ignored `output/form-cache-entry.js` imports candidate `../App` and registers through Expo. Bundle log `output/form-cache-bundle.log`; SHA256 **dbc567775f5e0bf42406b5d203e0103b7e519e01b69092d0921bfdf66a61a985**. Source/probe unchanged after validation. Final handoff changes record only; independent review ownership yielded now.
