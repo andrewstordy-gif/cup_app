@@ -97,6 +97,8 @@ Preparation validation: specifications/current commit and existing documentation
 
 ## Run log — 2 December 2026
 
+Physical inventory owner-reported: four sets, each three cups including one NFC cup (twelve physical cups/four NFC cups total). Plan two CVA samples and two Legacy Open samples, each physical cup count3; one NFC cup identifies each set for this rehearsal. Assignment/tag capabilities and any existing records are not yet physically tested. No session/sample code or successful write/verification inferred from inventory.
+
 Andrew confirms QR launch on iPhone8 and empty Sessions list. Fresh-store visible setup checkpoint PASS (owner-reported); physical routing/save/reopen/offline/two-phone rows remain NOT TESTED. iPhone8 is the intended participant, primary iPhone13mini the creator; next identify available ordinary NFC stickers/cups before creating test assignments. Existing assigned cups must not be overwritten without normal inspection/consent/separate verification.
 
 Owner later directs fresh databases rather than retention of old ones. REL-DEV-003 completed verified ordinary backup and installed Debug5; old all-file retention check never passed and is not trial evidence. REL-DEV-004 then reversibly archived only iPhone8 active Cup session DB; canonical database family absent, one archive hash matches,40unrelatedfiles/profile/history and off-phone backup unchanged. Primary iPhone13mini remains untouched. Owner QR launch/current-source Home/empty Sessions pending. Use NEW sessions/observations for subsequent save/reopen tests; never treat deliberate reset as an acknowledged-save loss or proof of old-record recovery. The profile is retained, so this is a fresh session store, not fresh identity or full reinstall.
