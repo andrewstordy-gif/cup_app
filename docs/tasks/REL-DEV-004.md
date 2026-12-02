@@ -1,6 +1,6 @@
 # REL-DEV-004 — Fresh iPhone8 Cup session database
 
-- Status: Owner-directed operational fresh-store preparation, 2 December2026; no reset yet.
+- Status: Owner-directed active database archived successfully, 2 December2026; owner launch/fresh-empty Sessions check pending.
 - Owner direction: “we don't need to retain old databases. It might be better to start with clean ones.” PM narrows this to the second iPhone8 currently being prepared; primary iPhone13mini remains unchanged. Owner informed of narrow archive/create-new operation. This supersedes old database-retention acceptance for this device, not the historical evidence in REL-DEV-003.
 - Objective: Open the accepted candidate with an empty session/tasting store for the second-phone rehearsal, preserving verified recovery evidence.
 - Authority: TEST-NFC-TRIAL-001; PRODUCT_SPEC6.8; operating-model/privacy/device boundaries. No production source/schema/protocol/scoring change. Branch codex/china-testflight, PM record ownership; operational RM and different-instance reviewer required before mutation.
@@ -18,5 +18,7 @@
 5. Record exact helper/hash, archive outcome, source/build, limitations and owner confirmation in this record and TEST-NFC-TRIAL-001. No production implementation/test/main integration/changelog/TestFlight gate needed because no production source or distribution change; actual device/archive/privacy gates remain real.
 
 ## Handoff / review / outcome
+
+Exact ignored archive helper `fa8f102c1d0067bd00447221c0b94c27a7129fd78853825ec5dbc0c21a25efc0` received independent different-instance pre-execution PASS; PM released one execution. RM reports exit0/PASS: one active database archived, canonical database/-wal/-shm absent, archived bytes match original SHA256 `c4a13063cb1990614ee9938ae7d97135d95a33acd70cc16ed66fff7fb40e873a`. Forty unrelated current-phone files (including profile/historical stores) unchanged; off-phone backup unchanged. No deletion/rollback/app launch. Private intent verified-complete, summary at ignored `output/rel-dev-004/archive-summary.json`, summary SHA256 `c66969f99e4756b57db1e827aa9d706fc4d1d5c515cf32b6241575b9bc6fbda3`. PM independently read sanitized outcome and confirmed clean normal main/current Metro still listening. Different-instance reviewer checking outcome; owner on-screen fresh-store creation remains unverified. Functional QR prepared for existing Metro URL; it contains no NFC operation.
 
 Pending. PM authorizes preparation only until exact helper independent PASS, then explicitly releases execution. No additional user permission needed for this narrow fresh-database operation within the expressed owner direction. Any broader reset/uninstall/profile/keychain or primary-phone change needs separate scope.
