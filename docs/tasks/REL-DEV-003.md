@@ -1,0 +1,24 @@
+# REL-DEV-003 — Back up and prepare second iPhone development client
+
+- Status: Owner explicitly approved local Cup backup then development-client installation, 2 December2026. Preflight pending; no backup/replacement yet.
+- Authority: TEST-NFC-TRIAL-001 setup; PRODUCT_SPEC6.6/6.8 and existing local records; operating-model named-main device/artifact/privacy gates. No product/protocol/source change.
+- Owner authorization: “Yes, back up the iPhone 8’s Cup data locally, then install the development client.” This responds to the precise question covering brief Cup closure, ordinary Documents/Library copy into `/Volumes/external/codex-worktrees/china-testflight/cup_app/output/phone-backup-2026-12-02-iphone8`, then same-ID in-place replacement/current Metro load; nothing uploaded/uninstalled/erased. Stop if backup or data-preserving replacement cannot complete. Do not infer permission to bypass protected metadata, erase, restore, change signing identity, firmware or battery runs.
+- Device: second iPhone8 iOS16.7.16, available over USB in Xcode. Installed Cup0.1.0(6), User/get-task-allowfalse. CoreDevice unavailable on this older OS; Expo's existing USB InstallationProxy read-only lookup works. Keep raw device/app data out of Git/logs.
+- Candidate: clean normal main485790e224956a5da9325ba61ee619049a2552ed; accepted CVA/Legacy UI. Existing Metro90934/8081 serves normal checkout. Never restart/change it or main. Retained independently reviewed REL-DEV-STAGE1 client0.1.0(5), min iOS15.1, com.andrewstordy.cup; retained profile covers this phone, expires22June2027. Reverify exact187-file manifest, signature/profile/entitlements/current native compatibility before reuse. Any new artifact requires separate independent review before installation.
+- Record/branch: PM coordination codex/china-testflight; documentation and ignored operational tools/evidence only. PM owns record serialization. Operational Release Manager and independent backup/privacy/artifact reviewer are separate instances; no production author/task merge needed for exact existing-artifact reuse.
+- Allocated scope: read-only app/device/artifact checks; private local backup ordinary Documents/Library only after app closure; ignored helper if necessary for supported older-iOS USB APIs, independently reviewed before export or installation; same-ID data-preserving install only after verified backup; app metadata/current Metro launch observation; durable handoff. No source/config/native/dependency/global-tool changes or download/credential/signing edits without coordination.
+- Risks: private data export, older-iOS backup/install compatibility, exact backup completeness and app-container retention. Do not promise a full-device/keychain backup or pre/post record equality from files alone. Stop on protected export denial, incomplete backup, changed/expired artifact, destructive installer requirement or signing mismatch. Do not work around protected-file restrictions or silently downgrade data/store semantics.
+
+## Acceptance / gates
+
+1. Verify available device, actual installed metadata, signed artifact and current-main native/dependency equivalence. Existing artifact approval abb02d4 may be reused only for exact matching bytes/capabilities.
+2. Ensure Cup is closed safely before backup. If supported tools cannot stop this older non-debuggable app, ask Andrew to swipe it closed; do not attempt attach/protection bypass.
+3. New ignored destination only; copy ordinary Documents/Library privately with bounded metadata manifest, file hashes/count and read-only SQLite integrity checks where applicable. Never print file contents, raw payloads or private paths. No backup means no install.
+4. Independent reviewer checks any new operational helper and backup/privacy safeguards before it touches private data or installs; implementation security cannot be self-approved. Export/restore/firmware/native app behavior not inferred from helper mocks.
+5. Standard same-bundle in-place install preserving existing container; verify retained ordinary data by safe metadata/hash comparison before launching any potentially migrating app if feasible. No uninstall, erase, app-ID change, restore or new profile. Hold if the tool cannot guarantee in-place preservation.
+6. Verify installed build5/debuggable client, launch existing current-main Metro URL and observe fresh client bundle; owner-visible Home/retained sessions remain separate checkpoints. No physical NFC or full two-phone acceptance inferred.
+7. Record exact tools/artifact/backup/check results and limitations. Production tests/main integration/TestFlight gates N/A to operational exact reuse, with written rationale; device/native/privacy gates remain real. Changelog N/A, no production change.
+
+## Handoff and evidence
+
+Pending. User approval covers only this phone and named local destination; existing primary-phone backups and files remain untouched.
