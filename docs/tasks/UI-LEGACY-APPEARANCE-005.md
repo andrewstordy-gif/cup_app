@@ -17,3 +17,23 @@
 ## Handoff / review / release
 
 Pending. Changelog intent for PM/RM: remove unassessed Legacy ruler prompt words while preserving real values and accessible/native selection.
+
+## Author handoff — 2 December2026
+
+Initial scope **4ab1dc4** preceded source. Stable exact source/tests **ac965b2ee80850df5e2ad9d7ed5b01bae46af48c** from clean main **b7768ac**. Screenshot inspected. Exactly two production fallback strings changed: Choose mark / Choose become nonprinting `\u00a0` in existing Text/style slots, retaining the value-line height without new styling, visible placeholder or default score. Strict null comparison preserves selected numerical0/quarters and intensityN/5. No picker/accessibility/read-only/validation/error/modal instruction change.
+
+Three proportionate gates and diff exit0 at exact source:
+
+```sh
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-appearance-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/legacy-ui-check.js
+../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/form-contract-check.js
+git diff b7768ac --check
+TMPDIR="$PWD/output/validation-tmp" ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/legacy-clean-entry.js --platform ios --bundle-output output/ios/main.jsbundle --assets-dest output/ios --dev false
+```
+
+Actual component probe verifies null/undefined quality slot and all four vertical labels visibly blank, unchanged accessible not-assessed/choose-exact/choose-intensity labels and whole-ruler onPress callbacks; current Text slot retained. Existing exact quarter0/5.75/6/9.75/10 checks retained; new intensity1–5 N/5 and read-only checks pass. Legacy actual source-note/disclosure/Save/error/context probes, UI/native-picker wiring and pure239 scoring contract checks pass. No new test file or broad unaffected matrix.
+
+DoD: scoped source/actual acceptance/regressions/diff author PASS within software limits. Independent different-agent QA/UX/light-boundary review, protected integration/postmerge and owner device acceptance pending. No guide/changelog/NFC/shared/data/helper/native source edits, no copy from NFC feature branch, no phone/runtime/source swap or owner record action. Physical/native rendering/VoiceOver not inferred from mocks/bundle. Changelog intent for PM/RM: clean unassessed Legacy ruler value slots without affecting real scores/accessibility. Clean task ownership yields after final evidence commit.
+
+Explicit candidate-App JS bundle exit0 at ac965b2,777modules/four assets; ignored entry imports candidate `../App` and registers via Expo, log `output/legacy-clean-bundle.log`. SHA256 **7c8ad56140f1502261314218ec326d16aba751db4eb11537524996b4e18b41d0**. Source unchanged after validation; this handoff changes record only.
