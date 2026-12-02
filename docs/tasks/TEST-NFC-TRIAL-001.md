@@ -29,7 +29,7 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 | Physical label on cup/tag | Test session alias | Sample code shown by app | Form | Physical cup position/count | Assignment verified? |
 |---|---|---|---|---|---|
 | A | CVA test | DG (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
-| B | CVA test | 8C (owner-reported) | CVA | planned count3; card count not visible | PASS — owner confirms separate verification |
+| B | CVA test | 8C (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
 | C | Legacy test | — | Legacy Open | — | NOT TESTED |
 | D | Legacy test | — | Legacy Open | — | NOT TESTED |
 
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+On b7768ac, after PM instructs Home scan second set on iPhone13mini and check code8C/CVA B/CVA form/three Uniformity circles, Andrew confirms “yes, all four match.” Record second CVA primary-phone routing/count checkpoint owner-reported PASS. Alongside earlier DG screenshot, both CVA targets match their expected primary-phone identities; no wrong-target report. Repeated-three scans, other entrypoints, participant routing, required saved values/reopen/offline and Legacy still untested. Next: iPhone8 Home scan physical DG set and compare same code/name/form/count without entering scores yet.
 
 After delivery of b7768ac and request to reopen DG/CVA A, Andrew confirms “Yes, that text has gone.” Record owner acceptance of missing-score checklist/review-link cleanup for this view. Do not infer physical save-timer, other incomplete states or full trial acceptance. Next planned action: from Home on iPhone13mini scan second set8C, verify CVA B/code8C and three Uniformity cup controls before entering scores. Alternate/repeat/participant/Legacy/save/offline rows still untested.
 
