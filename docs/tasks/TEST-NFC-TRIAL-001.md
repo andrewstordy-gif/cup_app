@@ -28,7 +28,7 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 
 | Physical label on cup/tag | Test session alias | Sample code shown by app | Form | Physical cup position/count | Assignment verified? |
 |---|---|---|---|---|---|
-| A | CVA test | DG (owner-reported) | CVA | planned count3; card count not visible | PASS — owner confirms separate verification |
+| A | CVA test | DG (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
 | B | CVA test | 8C (owner-reported) | CVA | planned count3; card count not visible | PASS — owner confirms separate verification |
 | C | Legacy test | — | Legacy Open | — | NOT TESTED |
 | D | Legacy test | — | Legacy Open | — | NOT TESTED |
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+First CVA routing evidence: Andrew reports scan opened CVA form and supplies `Screenshot 2026-12-02 at 11.09.28.png`; PM visually confirms codeDG, identityCVA A/Washed(Wet), Uniformity three circles and no final score. Record expected DG→CVA A/form/count UI match for this one owner-performed scan; do not infer repeated/alternate/second-phone/Legacy/offline/save passes. Screenshot additionally shows routine missing-eight-ratings checklist and Review first unfinished field link, which owner requests removed for clean design. UI-CVA-APPEARANCE-005 assigned separately; pause further test input during scoped visual change. Current physical-test baseline remains485790e until reviewed new-main delivery; no phone data or NFC changes requested by fix. Cup-count card omission stays separate UI-SAMPLE-CUP-COUNT-001.
 
 Andrew reports sample codesDG and8C in requested A/B order and notes count is not visible on these sample cards. Record code mapping A→DG/B→8C (owner-reported); Save/Lock/PENDING not separately explicitly stated. UI omission tracked in UI-SAMPLE-CUP-COUNT-001; current source confirms CVA count subtitle gated by final score. No count correction/source swap during physical routing test. Next scan DG after locking, verify correct form/name and three Uniformity cup controls as actual count evidence.
 
