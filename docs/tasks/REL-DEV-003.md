@@ -1,6 +1,6 @@
 # REL-DEV-003 — Back up and prepare second iPhone development client
 
-- Status: Owner explicitly approved local Cup backup then development-client installation, 2 December2026. Preflight pending; no backup/replacement yet.
+- Status: Verified local backup complete and development client installed, 2 December2026. All-file retention verification NOT PASS; owner now prefers fresh databases, continued in REL-DEV-004. Launch held until fresh-store operation is reviewed/completed.
 - Authority: TEST-NFC-TRIAL-001 setup; PRODUCT_SPEC6.6/6.8 and existing local records; operating-model named-main device/artifact/privacy gates. No product/protocol/source change.
 - Owner authorization: “Yes, back up the iPhone 8’s Cup data locally, then install the development client.” This responds to the precise question covering brief Cup closure, ordinary Documents/Library copy into `/Volumes/external/codex-worktrees/china-testflight/cup_app/output/phone-backup-2026-12-02-iphone8`, then same-ID in-place replacement/current Metro load; nothing uploaded/uninstalled/erased. Stop if backup or data-preserving replacement cannot complete. Do not infer permission to bypass protected metadata, erase, restore, change signing identity, firmware or battery runs.
 - Device: second iPhone8 iOS16.7.16, available over USB in Xcode. Installed Cup0.1.0(6), User/get-task-allowfalse. CoreDevice unavailable on this older OS; Expo's existing USB InstallationProxy read-only lookup works. Keep raw device/app data out of Git/logs.
