@@ -8,6 +8,12 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ---
 
+## [2026-12-02] — Codex PM/Release Manager
+
+- UI-CVA-APPEARANCE-005 removes the routine incomplete-rating checklist and
+  review shortcut. Successful CVA draft Saves now receive a brief acknowledgement;
+  required assessments, completion rules and genuine errors are unchanged.
+
 ## [2026-12-01] — Codex PM/Release Manager
 
 - UI-LEGACY-APPEARANCE-004 removes Legacy Clean Cup and Sweetness bulk

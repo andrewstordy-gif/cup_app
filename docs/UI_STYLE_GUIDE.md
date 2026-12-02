@@ -390,13 +390,13 @@ Defects uses a white heading, adjacent chevron and right-aligned scored bean
 deduction, matching Uniformity. No gray box or bottom border when closed. Omit
 its visible summary lines; retain truthful accessible status and never combine
 Uniformity into the deduction. Open disclosure preserves selectors/dialogs, notes
-and validation, including opening before measured missing-field scroll.
+and actionable validation. Manual disclosure remains context-safe; the routine missing-fields checklist and review-first shortcut are omitted.
 Footer uses plain Total score with the unchanged canonical total and no
 score-information button. Exact canonical adaptation/independent-input qualification
 remains available through existing Session Details Final score information and
-the existing export/history contracts. Show Assessment saved. briefly after a
+the existing export/history contracts. Show Assessment saved. or Draft saved. briefly after a
 current successful Save, then dismiss only that success acknowledgement after
-three seconds. Draft, validation, failure and newer-edit messages remain; stale
+three seconds. Reopening a draft shows no routine saved/checklist message. Validation, failure and newer-edit messages remain; stale
 timers must not clear new messages or another sample/context.
 No fixture score, new calculation or authority inferred from the prototype.
 Typography uses existing unscaled tokens; layout scaling never changes font size.

@@ -18,8 +18,7 @@ import { ScoreBalloons, useScoreBalloons } from '../components/ScoreBalloons';
 import { focusNotesAboveKeyboard } from '../components/focusNotesAboveKeyboard';
 import { KeywordPillRow } from '../components/KeywordPillRow';
 import { tokenizeFlavourKeywords } from '../data/flavourKeywords';
-import { RATINGS, NOTES, createCvaDraft, changeCvaMask, cvaUiMasks, sourceUnion,
-  inspectCvaResponse, cvaGuidance } from '../data/cvaResponse';
+import { RATINGS, NOTES, createCvaDraft, changeCvaMask, cvaUiMasks, sourceUnion } from '../data/cvaResponse';
 import { getCvaResponse, saveCvaResponse } from '../../../data/sessionRepository';
 import { getProcessLabel } from '../constants/sessionDetails';
 import { colors } from '../../../theme/colors';
@@ -102,10 +101,8 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   }, []);
   const [error, setError] = useState(false);
   const [defectDisclosure, setDefectDisclosure] = useState({ context: contextKey, expanded: false });
-  const pendingMissingDefects = useRef(null);
   if (defectDisclosure.context !== contextKey) {
     setDefectDisclosure({ context: contextKey, expanded: false });
-    pendingMissingDefects.current = null;
   }
   const defectsExpanded = defectDisclosure.context === contextKey && defectDisclosure.expanded;
   const finalResult = !dirty && saved?.complete && loadedContext === contextKey ? saved.result : null;
@@ -132,7 +129,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
       if (!active) return;
       setSaved({...value,loadEpoch:epoch}); setResponse(value.response || createCvaDraft(value.n)); setDirty(false);
       setLoadedContext(contextKey);
-      setMessage(value.revision && !value.complete ? `Draft saved. Still needed: ${cvaGuidance(value.errors).join('; ')}.` : '');
+      setMessage('');
       setError(false);
     }).catch(() => { if (active) { setError(true); setMessage('Could not load this assessment. Reopen the session to try again.'); } });
     return () => { active = false;loadEpoch.current+=1;exitPrompt.current=null; };
@@ -191,14 +188,14 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
       const stillCurrent = submittedVersion === editVersion.current;
       setDirty(!stillCurrent);
       const text = !stillCurrent ? 'Saved. Your newer edits still need saving.' : acknowledgement.complete ? 'Assessment saved.'
-        : `Draft saved. Still needed: ${cvaGuidance(acknowledgement.errors, acknowledgement.response, saved.n).join('; ')}.`;
+        : 'Draft saved.';
       const generation = setMessage(text); setError(false); AccessibilityInfo.announceForAccessibility(text);
-      if (text === 'Assessment saved.') {
+      if (text === 'Assessment saved.' || text === 'Draft saved.') {
         const acknowledgementEpoch = loadEpoch.current;
         successMessageTimer.current = setTimeout(() => {
           if (!mounted.current || messageGeneration.current !== generation || currentContext.current !== submittedContext || loadEpoch.current !== acknowledgementEpoch) return;
           successMessageTimer.current = null;
-          setMessageValue(previous => mounted.current && messageGeneration.current === generation && currentContext.current === submittedContext && loadEpoch.current === acknowledgementEpoch && previous === 'Assessment saved.' ? '' : previous);
+          setMessageValue(previous => mounted.current && messageGeneration.current === generation && currentContext.current === submittedContext && loadEpoch.current === acknowledgementEpoch && previous === text ? '' : previous);
         }, 3000);
       }
       if (acknowledgement.firstComplete && stillCurrent) triggerBalloons();
@@ -246,8 +243,6 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
       <View style={styles.footer}><FullPageButton label="Done" accessibilityLabel="Return to Home" onPress={goBack} /></View>
     </View>;
   }
-  const inspection = inspectCvaResponse(response, saved.trusted, n);
-  const guidance = cvaGuidance(inspection.final.errors, response, saved.n);
   const nonUniform = response.non_uniform_cups;
   const independentDeductions = saved.trusted.identity.form_version === '3.0.0';
   const sourceCups = sourceUnion(response.defect_type_masks);
@@ -259,17 +254,6 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
   const notes = (key, label) => <CaptureNotes label={`${label} notes`} showLabel context={`${contextKey}:${saved.loadEpoch}`} value={response.affective_notes?.[key]}
     disabled={disabled} scrollRef={scroll} onChange={text => update(previous => ({ ...previous,
       affective_notes: { ...previous.affective_notes, [key]: text } }))} />;
-  const jumpToMissing = () => {
-    const first = inspection.final.errors[0]?.split(':')[0];
-    const field = first?.startsWith('ratings.') ? first.slice(8) : first === 'ratings' ? 'fragrance'
-      : first === 'non_uniform_cups' ? 'uniformity' : 'defects';
-    if (field === 'defects' && !defectsExpanded) {
-      pendingMissingDefects.current = contextKey;
-      setDefectDisclosure({ context: contextKey, expanded: true });
-      return;
-    }
-    scroll.current?.scrollTo({ y: positions.current[field] || 0, animated: true });
-  };
   const beanValue = needsNoSourceAssessment ? '—' : sourceCups.length ? `−${(20 * sourceCups.length / n).toFixed(2)}` : '0.00';
   const defectSummary = canonicalCvaDefectSummary(response, n, sourceCups, needsNoSourceAssessment);
   return <View style={styles.screen} {...pager.panHandlers}>
@@ -299,7 +283,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
         </View>)}
         <CaptureNotes label="General tasting notes" context={`${contextKey}:${saved.loadEpoch}`} showLabel value={response.general_affective_notes} disabled={disabled} scrollRef={scroll}
           onChange={text => update({ general_affective_notes: text })} />
-        <View style={[styles.section, { paddingVertical: spacing.md * scale }]} onLayout={event => { positions.current.uniformity = event.nativeEvent.layout.y; }}>
+        <View style={[styles.section, { paddingVertical: spacing.md * scale }]}>
           <CvaInstructionHeading title="Uniformity"
             trailing={n === 1 ? <Text style={styles.impact}>0.00</Text> : <ZeroAssessment label="Uniformity" cups={nonUniform}
               amount={10 * (nonUniform?.length || 0) / n} onPress={() => update({ non_uniform_cups: nonUniform == null ? [] : null })} disabled={disabled} />} />
@@ -307,13 +291,7 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
           {n > 1 ? <AssessmentCupSelector label="Non-uniform" selectedSlots={nonUniform || []} maxCount={n}
             onChange={cups => update({ non_uniform_cups: cups })} disabled={disabled} scale={scale} /> : null}
         </View>
-        <View testID="cva-defects" style={defectsExpanded ? styles.expandedDefects : undefined} onLayout={event => {
-          positions.current.defects = event.nativeEvent.layout.y;
-          if (defectsExpanded && pendingMissingDefects.current === contextKey) {
-            pendingMissingDefects.current = null;
-            scroll.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: true });
-          }
-        }}>
+        <View testID="cva-defects" style={defectsExpanded ? styles.expandedDefects : undefined}>
           <Pressable style={styles.defectsSummary} accessibilityRole="button"
             accessibilityState={{ expanded: defectsExpanded }} accessibilityLabel={`Defects, ${beanValue === '—' ? 'not assessed' : `bean deduction ${beanValue} points`}, ${defectSummary.text}${defectSummary.notes ? ', Notes recorded' : ''}`}
             onPress={() => setDefectDisclosure({ context: contextKey, expanded: !defectsExpanded })}>
@@ -352,8 +330,6 @@ export function CanonicalCvaScreen({ sessionId, sampleId, sampleNumber, sampleCo
           </> : null}
         </View>
         {message ? <Text accessibilityLiveRegion="polite" style={[styles.hint, error && styles.error]}>{message}</Text> : null}
-        {guidance.length ? <View style={styles.section}><Text style={styles.hint}>Still needed: {guidance.join('; ')}.</Text>
-          <Pressable style={styles.action} accessibilityRole="button" onPress={jumpToMissing}><Text style={styles.actionText}>Review first unfinished field</Text></Pressable></View> : null}
 
       </ScrollView>
     </KeyboardAvoidingView>

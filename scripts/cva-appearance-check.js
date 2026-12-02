@@ -33,10 +33,16 @@ async function main(){
  const committed=h.calls()[0].response;h.ack({saved:true,response:committed,revision:1,complete:true,result:tools.inspectCvaResponse(committed,h.initial.trusted,3).result,errors:[]});await saving;
  // Trusted visibility only, including reveal; opt-in cannot change other forms.
  for(const visible of [true,false]){h.initial.identity={visible,name:'Trusted coffee',process:'Washed'};h.setProps({scanRevision:visible?1:2});tree=await loaded();const identities=h.nodes(tree,n=>n.type==='AssessmentSampleIdentity');assert.equal(identities.length,visible?1:0);if(visible){assert.equal(identities[0].props.name,'Trusted coffee');assert.equal(identities[0].props.appearance,'panel');}}
- // Missing defects open first, then scroll only after measured expanded layout.
- h.reset();h.initial.response={...full,defective_cups:null,defect_type_masks:null};tree=await loaded();h.find(tree,n=>n.props?.children?.some?.(n=>n?.props?.children?.includes?.('Review first unfinished field'))&&n.type==='Pressable').props.onPress();tree=h.render();assert(h.nodes(tree,n=>n.type==='DefectsSection').length);assert.equal(h.scrolls().length,0,'no speculative scroll before expanded layout');h.find(tree,n=>n.props?.testID==='cva-defects').props.onLayout({nativeEvent:{layout:{y:820}}});assert.deepEqual(h.scrolls().at(-1),{y:820,animated:true});
- // A-expanded -> B-pending -> A cannot revive disclosure or pending validation.
- h.setProps({sampleId:'B'});h.render();h.setProps({sampleId:'A'});h.render();await h.tick();tree=h.render();assert.equal(h.nodes(tree,n=>n.type==='DefectsSection').length,0);const count=h.scrolls().length;h.find(tree,n=>n.props?.testID==='cva-defects').props.onLayout({nativeEvent:{layout:{y:900}}});assert.equal(h.scrolls().length,count);
+ // Fresh incomplete and reopened durable drafts have no routine checklist or
+ // save acknowledgement. Manual Defects disclosure remains available/context-safe.
+ h.reset();h.initial.n=3;h.initial.response=tools.createCvaDraft(3);h.initial.errors=['ratings'];tree=await loaded();
+ for(const phrase of ['Still needed:','Review first unfinished field','Draft saved.']) assert(!snapshot(tree).includes(phrase));
+ assert.equal(h.nodes(tree,n=>n.props?.accessibilityLabel?.endsWith('of 9')).length,72,'all required score choices remain');
+ h.initial.revision=1;h.setProps({scanRevision:1});tree=await loaded();for(const phrase of ['Still needed:','Review first unfinished field','Draft saved.']) assert(!snapshot(tree).includes(phrase),'reopened draft stays clean');
+ h.find(tree,n=>n.props?.accessibilityLabel?.startsWith('Defects,')).props.onPress();tree=h.render();assert(h.nodes(tree,n=>n.type==='DefectsSection').length);
+ assert.equal(h.find(tree,n=>n.props?.testID==='cva-defects').props.onLayout,undefined,'removed shortcut has no pending layout scroll');
+ // A-expanded -> B-pending -> A cannot revive manual disclosure.
+ const count=h.scrolls().length;h.setProps({sampleId:'B'});h.render();h.setProps({sampleId:'A'});h.render();await h.tick();tree=h.render();assert.equal(h.nodes(tree,n=>n.type==='DefectsSection').length,0);assert.equal(h.scrolls().length,count);
  // Summary uses scored union once; Other/roast are observations, notes retained.
  for(const [r,unassessed,expected] of [[{...full,defect_type_masks:null,defective_cups:null},true,'Not assessed'],[full,false,'No scored defects'],[{...full,other_bean_cups:[1]},false,'Other · 1 cup · observation only'],[{...full,roast_defect_type_masks:{baked:[1],overdeveloped:[1]}},false,'Roast · 1 cup · observation only']]){const bytes=snapshot(r),summary=canonicalCvaDefectSummary(r,3,tools.sourceUnion(r.defect_type_masks),unassessed);assert(summary.text.includes(expected));assert(summary.notes);assert.equal(snapshot(r),bytes);}
  const multi={...full,defect_type_masks:{moldy:[1],potato:[1]}};assert(canonicalCvaDefectSummary(multi,3,tools.sourceUnion(multi.defect_type_masks),false).text.includes('Bean · 1 cup'));
