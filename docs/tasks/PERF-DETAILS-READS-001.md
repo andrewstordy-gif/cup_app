@@ -67,3 +67,7 @@ TMPDIR="$PWD/output/validation-tmp" ../ui-legacy-002/output/node22/node-v22.14.0
 Log `output/details-read-bundle.log`; bundle SHA256 **37b2e10619c71c0f2f4ae49ac173008bab5f23bbda35d87b26a1f4e6483b631b**. `git diff --check` PASS. This is JS bundling, not native/phone verification.
 
 Changelog intent for PM/RM: defer initial Details sample-status query until the current validated load and recovery finish, preserving later roster refreshes and completion/status privacy fencing. Author yields canonical record ownership clean after this evidence commit for independent final architecture/privacy/QA review. Protected prospective/exact-post release and owner phone acceptance remain pending; no main/push/Metro/phone/native actions performed.
+
+### Bounded independent-review coverage refinement
+
+Reviewer requested actual-effect cases for saved empty roster, rejection of same-ID refresh after prior ready, and pending restoration rejection. Added only these cases; focused lifecycle probe rerun PASS, retained current visible failure text and zero premature/stale status queries. Production source and bundle unchanged from8043568; no rebundle required for test-only refinement. Final source/probe identity is subsequent test commit; ready for reviewer takeover.
