@@ -1,6 +1,6 @@
 # TEST-NFC-TRIAL-001 — Ordinary NFC cupping rehearsal
 
-- **Status:** Setup started with Andrew, 2 December 2026; physical test results remain NOT TESTED. No app installation/publication, firmware change or battery-run operation performed.
+- **Status:** In progress with Andrew, 2 December2026: CVA routing on both phones and primary online saved-baseline close/reopen/rescan PASS by owner report. Independent scoring, defect recovery, offline and Legacy cases remain untested. Setup/build/reset operations are separately recorded in REL-DEV-003/004; no firmware or battery-run change.
 - **Objective:** Establish whether users can scan an ordinary NFC cup, reach its correct session/sample/form, save and recover their own tasting, and use two phones independently.
 - **Authority:** PRODUCT_SPEC §6.6/6.7/6.8, FR-013/014/020/022/028A/028B/031/035; NDEF_PROTOCOL; SPRINT-001. Preserve separate write/read-back verification and existing permissions. This is a bounded test plan, not full pilot certification or new product scope.
 - **Candidate:** Accepted CVA and Legacy appearance, named main `485790e224956a5da9325ba61ee619049a2552ed` (PR53). Development checkout `/Volumes/external/code/cup_app`; owner iPhone 13 mini uses the existing Cup development client. Latest recorded native client0.1.0(5) is historical context: verify actual installed version/build on each phone below. JavaScript commit and native build are separate identities.
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+Primary DG online cold-reopen baseline: instructed return Home, close from app switcher, reopen and rescan DG on iPhone13mini; Andrew confirms all eight ratings7, both synthetic Phone A notes and total89.50 remain. Record this precise acknowledged-save→close/reopen/rescan retention scenario owner-reported PASS. No defects yet; no offline termination or unsaved recovery/other form inference. Next inspect DG on iPhone8 for empty own ratings/notes/absent total, ensuring no Phone A results imported before entering a separate Phone B baseline.
 
 Primary DG/CVA A baseline: Andrew reports entering all eight ratings7 and prescribed synthetic notes `Phone A apple` (Fragrance/Aroma) / `Phone A orange` (General tasting), then explicitly Save earlier than PM's intended defect step. Accepted this as an initial baseline, not a failure. Asked expected total89.50 with zero uniformity/bean deductions; Andrew confirms89.50 displayed. Record owner-reported explicit Save + displayed baseline PASS. No defect selections/defect notes have been exercised yet, and no save timing/full acknowledgement inspection or cold-reopen persistence is inferred. Next return Home, close/reopen Cup on primary, rescan DG and compare all ratings/notes/total before modifying defects.
 
