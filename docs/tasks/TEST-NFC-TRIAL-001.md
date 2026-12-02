@@ -1,6 +1,6 @@
 # TEST-NFC-TRIAL-001 — Ordinary NFC cupping rehearsal
 
-- **Status:** Prepared only, 1 December 2026, for Wednesday 2 December. All results below are NOT TESTED. No physical tests, app installation/publication, firmware change or battery-run operation authorized/performed by preparation.
+- **Status:** Setup started with Andrew, 2 December 2026; physical test results remain NOT TESTED. No app installation/publication, firmware change or battery-run operation performed.
 - **Objective:** Establish whether users can scan an ordinary NFC cup, reach its correct session/sample/form, save and recover their own tasting, and use two phones independently.
 - **Authority:** PRODUCT_SPEC §6.6/6.7/6.8, FR-013/014/020/022/028A/028B/031/035; NDEF_PROTOCOL; SPRINT-001. Preserve separate write/read-back verification and existing permissions. This is a bounded test plan, not full pilot certification or new product scope.
 - **Candidate:** Accepted CVA and Legacy appearance, named main `485790e224956a5da9325ba61ee619049a2552ed` (PR53). Development checkout `/Volumes/external/code/cup_app`; owner iPhone 13 mini uses the existing Cup development client. Latest recorded native client0.1.0(5) is historical context: verify actual installed version/build on each phone below. JavaScript commit and native build are separate identities.
@@ -94,3 +94,7 @@ Keep one line per observation. Use exact source/build and anonymous tag label, n
 Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested rows: —. Test lead/date: —. Next action/owner: —.
 
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
+
+## Run log — 2 December 2026
+
+Andrew confirms primary phone connected/unlocked and a second iPhone available. Read-only CoreDevice inventory identifies the available primary device as iPhone13mini. Cup-only app inventory verifies installed developer app `com.andrewstordy.cup`, version0.1.0/build5. Clean normal main is still `485790e224956a5da9325ba61ee619049a2552ed`; no source changes. Metro was stopped and PM started the existing development server on8081 (session90934); CoreDevice launched the installed Cup with its existing development-client URL and Metro received an iOS bundle request. No reinstall/reset/tag operation. Primary on-screen Home, OS version, tag availability and second phone model/build remain to confirm. Asked Andrew whether second Cup install is TestFlight/development/absent; do not treat its existence as a matched candidate. All physical routing/save/reopen/offline/two-phone result rows remain NOT TESTED.
