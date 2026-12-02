@@ -21,4 +21,6 @@
 
 ## Handoff and evidence
 
+Owner separately confirms: “Cup is closed on the iPhone8. It's unlocked and still connected.” This satisfies the manual closure gate for backup; it is not backup/install evidence. PM relayed confirmation to RM and reviewer. Normal HouseArrest authorization may deny exporting the non-debuggable build6 container; stop on denial rather than bypass it. A new ignored read-only helper is under independent review before any private file copy.
+
 Pending. User approval covers only this phone and named local destination; existing primary-phone backups and files remain untouched.
