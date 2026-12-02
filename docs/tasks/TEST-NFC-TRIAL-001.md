@@ -28,7 +28,7 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 
 | Physical label on cup/tag | Test session alias | Sample code shown by app | Form | Physical cup position/count | Assignment verified? |
 |---|---|---|---|---|---|
-| A | CVA test | — | CVA | — | NOT TESTED |
+| A | CVA test | — | CVA | planned count3; displayed value pending | PASS — owner confirms separate verification |
 | B | CVA test | — | CVA | — | NOT TESTED |
 | C | Legacy test | — | Legacy Open | — | NOT TESTED |
 | D | Legacy test | — | Legacy Open | — | NOT TESTED |
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+Creator setup: Andrew reports saving new `CVA Test 2 Dec` on iPhone13mini and reaching Session Details. PM directed first sample CVA A/Washed(Open)/three cups. App presented reassignment dialog; Andrew proceeded before recording wording and reports cup added. Asked explicitly whether app required a separate second scan and whether verification succeeded; Andrew answered “yes.” Record first assignment/separate verification as owner-reported PASS only. Exact warning wording, old assignment status, tag family, generated sample code and displayed count remain unrecorded; do not infer those or independent NFC inspection. Capture dialog on second set before proceeding. Physical Home/Details/form routing, save/reopen/offline and second-phone results remain NOT TESTED.
 
 Physical inventory owner-reported: four sets, each three cups including one NFC cup (twelve physical cups/four NFC cups total). Plan two CVA samples and two Legacy Open samples, each physical cup count3; one NFC cup identifies each set for this rehearsal. Assignment/tag capabilities and any existing records are not yet physically tested. No session/sample code or successful write/verification inferred from inventory.
 
