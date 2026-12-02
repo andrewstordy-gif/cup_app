@@ -30,7 +30,7 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 |---|---|---|---|---|---|
 | A | CVA test | DG (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
 | B | CVA test | 8C (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
-| C | Legacy test | BP (owner-reported) | Legacy Open | planned count3; displayed value pending | PASS — owner confirms recovery/addition after verification question |
+| C | Legacy test | BP (owner-reported) | Legacy Open | count3 confirmed by tasting Uniformity circles | PASS — owner confirms recovery/addition after verification question |
 | D | Legacy test | XS (owner-reported) | Legacy Open | planned count3; displayed value pending | Owner reports cup added; explicit verification wording not separately supplied |
 
 Use neutral labels in repository evidence; keep raw tag identifiers, payloads, real coffee names and private notes out of shared logs. Store screenshots locally and link them by filename.
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+After lunch Andrew explicitly confirms Legacy session saved and locked. Following primary Home scanBP instruction, answersyes to BP/Legacy A/Legacy score rulers/three Uniformity cup circles. Record creator Save/Lock checkpoint and first Legacy correct-form/count routing PASS by owner report on servedb7768ac. No Legacy scores/notes/reopen/participant/offline/completion yet. Next primaryHome scanXS for Legacy B and same three-cup count.
 
 Before lunch Andrew reports second Legacy cup added asXS (planned Legacy B/fourthset). PM instructed Save, then Lock Session/confirm and return to Sessions for stopping point; Andrew asked whether to lock and was toldyes. No explicit subsequent Save/Lock/PENDING confirmation received before lunch. On return, PM verifies normal main still cleanb7768ac and Metro8081listening; no NFC recovery feature/runtime update was delivered during break. Next confirm saved/locked checkpoint, then BP/XS routing. Preserve both Legacy assignments; no new writes/restarts requested. New rewrite recovery implementation has specialist software PASS on isolated branch; separate final QA/release/delivery still pending.
 
