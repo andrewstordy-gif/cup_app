@@ -1,6 +1,6 @@
 # PERF-SESSIONS-READS-001 — Remove duplicate Sessions-list setup presentation read
 
-- Status: Owner-authorized Stage2, initial record before implementation, 2 December2026.
+- Status: Independent PASS; PM-authorized Stage2 release preparation, 2 December2026.
 - Owner: Andrew asks to reduce duplicate session reads, keep change small for phone testing before any further stage.
 - Base: verified clean normal main/origin24f21fd18fa80b2dd2c70348cf12e6dc003e0fb6, Stage1 immutable digest cache retained. Reconcile fresh origin before work/release.
 - Authority: PRODUCT_SPEC6.8.1/6.8.2, FR-001/011/013/014/035/036 (per-session role, privacy and saved lifecycle); RELEASE_1_ARCHITECTURE_DATA_CONTRACT2.2. UI_STYLE_GUIDE quiet rows unchanged. PERF-DATA-001 diagnosis and PERF-FORM-CACHE-001 measurements are evidence, not product policy.
@@ -89,3 +89,7 @@ Scoped implementation/purpose audit/targeted checks/paired parity/bundle/diff au
 - Independently checked profiling harness SHA **091ff509a02479732c1823827d372a5786c434866e8f77510d96e0851fa09822** and reran paired actual Sessions AST loaders with separate review labels, preserving frozen author artifacts. Baseline runtime confirmed identical to24f21fd; candidate production0ae9ef4. Outputs `output/sessions-review-baseline.json` / `output/sessions-review-candidate.json` match complete row hash **a68fc7df990bc347d9249ac2981246275f091c26ef7436badecd26ed69ce5c86** and saved semantic hash. All3 repeats reproduce649→345SQL,64→38storage gets,8→4transaction wrappers,80→40SHA calls. Independent wall times15.45–16.75ms→8.68–9.61ms on Mac are illustrative only; native transaction connections/bridge/Hermes/React/phone behavior remain unmeasured and single-connection diagnostic caveats apply.
 - Privacy/scope: synthetic records only, no phone/private database/tag/runtime access or payload logging. Existing tasting identity projection, fields/count/status/order and per-action trust boundaries retained. Candidate-App JS bundle evidence above is not a signed native build or physical acceptance. Stage1 cache remains; no second repository/status/Save/queue optimization is hidden in this change.
 - Review source scope complete; PM/RM protected prospective/head-matched/postmerge checks and safe development delivery remain. Owner loading/name/count/status and BP72.33 checks are still required before another stage. Reviewer changed only this record, now yielded cleanly to PM/Release Manager after review commit.
+
+## Release preparation
+
+RM confirms independent architecture/privacy/QA PASS **b819920**, clean author handoff **b988e94**, exact source/probes **9ee4acf1918363eb03c3421718162c5cc8b0dcfe** (production0ae9ef4 unchanged). Scoped caller/probes/task and RM changelog only; Stage1 remains and held NFC, Details, repository and Save-queue changes stay excluded. PM authorizes fresh-main prospective five-check/explicit-App-bundle validation, protected exact-head PR and distinct postmerge gates. Inherited generated-label test remains explicit NOTPASS, with source/current-purpose privacy replacement evidence above; no waiver or unrelated test fix. RM leaves normal checkout, Metro and phones untouched.
