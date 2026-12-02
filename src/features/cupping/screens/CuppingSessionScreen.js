@@ -11,7 +11,6 @@ import { spacing } from "../../../theme/spacing";
 import { typography } from "../../../theme/typography";
 import {
   deleteSessionById,
-  getSessionSetupAccess,
   getLocalTastingPresentation,
   getSessionSampleFinalStatus,
   listSessions,
@@ -97,7 +96,6 @@ export function CuppingSessionScreen({
             if (!loadedSession || loadedSession.id !== row.id) throw new Error('Session presentation is unavailable.');
             const samples = loadedSession?.samples || [];
             const visibleIdentity = projectSavedSessionIdentity(loadedSession, { allowOpen: true });
-            const access = await getSessionSetupAccess(row.id);
             const statusLabel = getSessionStatusBadgeLabel({
               sessionId: row.id,
               tastingPresentation: presentation,
@@ -108,7 +106,7 @@ export function CuppingSessionScreen({
 
             return {
               id: row.id,
-              canManageSetup: access.canManageSetup,
+              canManageSetup: presentation.tasting?.canManageSetup === true,
               title: visibleIdentity.sessionName || row.sessionDisplayId || "Untitled Session",
               category: visibleIdentity.sessionType,
               sampleCountLabel: sessionSampleCountLabel(presentation),
