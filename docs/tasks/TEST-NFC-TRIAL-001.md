@@ -1,9 +1,9 @@
 # TEST-NFC-TRIAL-001 — Ordinary NFC cupping rehearsal
 
-- **Status:** In progress with Andrew, 2 December2026: CVA routing on both phones, distinct local saved results and online cold-reopen recovery (including primary defects) PASS by owner report. Offline, Legacy and session-completion cases remain untested. Setup/build/reset operations are separately recorded in REL-DEV-003/004; no firmware or battery-run change.
+- **Status:** Current summary, 2 December2026: correct four-tag routing on both phones, distinct CVA/Legacy local saved results, acknowledged-save/defect/note recovery, loaded-client offline Save/rescan and completion/edit/re-completion lifecycle PASS within the observed cases (owner reports/screenshots/video). Stage1 bounded Save about0.5s and Stage2 Sessions list under1s withBP72.33 retained. Standalone offline cold launch, dedicated exhaustive scan matrix, blind Legacy and full pilot readiness are NOT established. Setup/build/reset operations are separately recorded in REL-DEV-003/004; no firmware or battery-run change. Dated run evidence below records exact per-case limits and supersedes initial blank plan fields.
 - **Objective:** Establish whether users can scan an ordinary NFC cup, reach its correct session/sample/form, save and recover their own tasting, and use two phones independently.
 - **Authority:** PRODUCT_SPEC §6.6/6.7/6.8, FR-013/014/020/022/028A/028B/031/035; NDEF_PROTOCOL; SPRINT-001. Preserve separate write/read-back verification and existing permissions. This is a bounded test plan, not full pilot certification or new product scope.
-- **Candidate:** Accepted CVA and Legacy appearance, named main `485790e224956a5da9325ba61ee619049a2552ed` (PR53). Development checkout `/Volumes/external/code/cup_app`; owner iPhone 13 mini uses the existing Cup development client. Latest recorded native client0.1.0(5) is historical context: verify actual installed version/build on each phone below. JavaScript commit and native build are separate identities.
+- **Candidate:** Run began485790e/PR53, moved through reviewed CVA cleanupb7768ac and Legacy label cleanup8cdac26; functional two-phone cases are tied to their dated records. Stage1 cache24f21fd/PR56 and Stage2 list reads0341e5f/PR57 delivered later. Current development server checkout `/Volumes/external/code/cup_app` is6a1ecc33cfe644b4a6c3d0c1f4b0317aa027b9b2, existing compatible native Debug0.1.0(5) clients on both phones; Stage2 owner video confirms a fresh participant developer bundle download in this served context. No new TestFlight upload. Stage3 Details guard released PR58/main6a1ecc3; owner phone validation pending. JavaScript and native build identities remain separate; later changes do not silently rerun earlier physical tests.
 - **PM/test lead:** Cup App PM with Andrew. No production implementation assigned. Any confirmed fix gets its own scoped task and review/release gates.
 - **Non-scope:** Cloud sharing/synchronisation, accounts, additional forms, Legacy Blind support, new timers/transcription, firmware/battery testing, destructive data reset, automated tag repair or release publication.
 
@@ -13,12 +13,12 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 
 | Field | Phone A — creator | Phone B — participant |
 |---|---|---|
-| Tester / run date and time | — | — |
-| Phone model / iOS version | — | — |
-| Cup app version / build / distribution (development or TestFlight) | — | — |
-| Confirmed served JS commit or standalone release commit | — | — |
-| Online network / offline method | — | — |
-| Result: PASS / FAIL / NOT TESTED | NOT TESTED | NOT TESTED |
+| Tester / run date and time | Andrew /2Dec2026; per-case times in dated evidence/media | Andrew /2Dec2026; per-case times in dated evidence/media |
+| Phone model / iOS version | iPhone13mini /26.6.1 (USB inventory) | iPhone8 /16.7.16 (USB inventory) |
+| Cup app version / build / distribution (development or TestFlight) | Existing Debug0.1.0(5) development client, verified | Compatible Debug0.1.0(5), installed after authorized local backup; fresh active session DB archived separately under REL-DEV-004 |
+| Confirmed served JS commit or standalone release commit | Functional cases8cdac26 unless dated otherwise; current server6a1ecc3, latest primary delivery not separately reverified | Functional cases8cdac26; subsequent owner phone checks24f21fd/0341e5f developer server context, video fresh download; no embedded commit tag |
+| Online network / offline method | Connected LAN for bootstrap; Wi-Fi+MobileData off for loaded CVA Save/rescan | Connected LAN; Wi-Fi+MobileData off for loaded Legacy Save/rescan |
+| Result: PASS / FAIL / NOT TESTED | PASS bounded observed paths; standalone offline launch NOT TESTED | PASS bounded observed paths; standalone offline launch NOT TESTED |
 
 - Both phones charged/unlocked, NFC permission available; local evidence folder chosen. Confirm the native client is compatible and both phones run the intended candidate. An older TestFlight build is not evidence for today's candidate. If Phone B lacks a suitable build, record the two-phone section BLOCKED/NOT TESTED and prepare its distribution separately; do not silently install or publish here.
 - Prepare two clearly named **test** sessions: one current CVA, one current Legacy **Open**. Prefer two samples in each session and one or more actual tags per sample (four tags minimum for that arrangement). Record actual physical cup counts; do not invent extra cups to match a fixture.
@@ -263,3 +263,10 @@ Normalmain FF0341e5f, existing Metro36861 remains ready; explicit reload found n
 Andrew Stage2 response: “less than a second” plus `RPReplay_Final1796233700.MP4`. Video shows fresh development bundle download then menu→populated Sessions between sampled5.0/5.5s, no prolonged list Loading state. Owner-estimated sub-second list check PASS; video corroborates names,2samples each, Legacy In progress/CVA Complete on participant-shaped NoSIM iPhone8 inventory. Do not include development download in DB timing or infer exact tap/percentage improvement. Next open Legacy and confirmBP72.33; no Session Details speed or new Save/next-stage acceptance yet.
 
 Andrew opens Legacy Test2Dec and confirms BP72.33 retained. Stage2 bounded phone checks PASS in served0341e5f context: Sessions sub-second owner estimate, expected names/counts/status and retained saved score. No subsequent optimization authorized or started. Remaining performance candidates: separately measure/reduce Session Details repeated loading work and safely address Legacy edit-recovery backlog; failed-write NFC recovery and standalone offline cold-launch gates remain separate outstanding work.
+
+
+## Stage3 Details candidate — next phone check may wait
+
+Owner authorized a small Details-only loading improvement. PERF-DETAILS-READS-001 source8043568/private load token/readiness/status provenance removes initial premature status read. Full actual callbacks and real SQLite/public repository comparisons for both forms show2→1 status requests, identical real loaded identity/fields/status maps and every saved row unchanged; controlled fixture scheduling is not native timing. Independent architecture/privacy/QA0e873c9, protectedPR58/main6a1ecc33cfe644b4a6c3d0c1f4b0317aa027b9b2, five prospective/exact-post gates and Appbundle PASS; final evidence1361ae1. Two optional inherited fixture failures remain baseline-confirmed NOTPASS, not hidden or fixed.
+
+Normalmain updated and Metro36861 fresh iOS bundle1520ms after reload; recipient phone not identified. Stage3 device speed/retained BP72.33 acceptance remains NOT TESTED. No further source stage, native install, database reset, tag write or TestFlight upload. Stages1/2 owner results remain as recorded on their exact candidates. Next optional owner check: reopen Cup, open Legacy Test2Dec and time untilBP72.33 is visible. No need for physical testing immediately.
