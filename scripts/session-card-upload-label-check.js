@@ -31,7 +31,7 @@ function cards(tree){return nodes(tree,n=>n.type==='Pressable'&&n.props.accessib
 function deletes(tree){return nodes(tree,n=>n.type==='IconButton'&&n.props.accessibilityLabel?.startsWith('Delete session'));}
 async function main(){
  const fixture=['pending','in_progress','complete','new'].map(status=>({status,flags:{activeSelection:true,isLocalCreator:true}}));fixture.push(...[undefined,{}, {activeSelection:true,isLocalCreator:false},{activeSelection:false,isLocalCreator:true},{activeSelection:'true',isLocalCreator:true},{activeSelection:true,isLocalCreator:'true'}].map(flags=>({status:'pending',flags})));
- let rendered=await load(fixture),items=cards(rendered);assert.equal(items.length,fixture.length);assert.deepEqual(calls,['list',...rows.flatMap(()=>['presentation','scores']),...rows.map(()=>'setup')],'same existing four load operations, no upload query');
+ let rendered=await load(fixture),items=cards(rendered);assert.equal(items.length,fixture.length);assert.deepEqual(calls,['list',...rows.flatMap(()=>['presentation','scores'])],'one presentation plus existing scores per row, no duplicate setup/upload query');
  for(let i=0;i<items.length;i++){
   const card=items[i],labelled=i<3||i===6;
   assert.equal(card.props.accessibilityLabel,'Open session Session '+i+', SCA CVA, Quality Control, '+(typeof fixture[i].flags?.isLocalCreator==='boolean'?(i===3?'0 samples':'1 sample'):'Count unavailable')+', 24 Oct 2026, '+(['Pending','In Progress','Complete','Draft'][i]||'Pending')+(labelled?', Not uploaded':''));
@@ -47,7 +47,7 @@ async function main(){
  const search=nodes(render(),n=>n.type==='TextInput')[0];search.props.onChangeText('SESSION 2');assert.equal(cards(render()).length,1);search.props.onChangeText('Not uploaded');assert.equal(cards(render()).length,0,'search fields unchanged, display status not injected into filter');search.props.onChangeText('');assert.deepEqual(cards(render()).map(c=>c.props.accessibilityLabel),order.filter((_,i)=>i!==1),'load ordering unaffected');
  const footer=nodes(render(),n=>n.type==='ScreenFooter')[0];assert.strictEqual(footer.props.onPress,props.onNewSessionPress);footer.props.onPress();assert.equal(created,1);assert.strictEqual(nodes(render(),n=>n.type==='Header')[0].props.onBackPress,props.onBackPress);assert.equal(nodes(render(),n=>n.type==='Header')[0].props.debugTag,undefined);
  rendered=await load([]);assert.equal(cards(rendered).length,0);assert(nodes(rendered,n=>n.type==='Text'&&n.props.children.includes('No sessions')).length);
- const imports=ast=>ast.program.body.filter(n=>n.type==='ImportDeclaration').map(n=>generate(n).code);assert.deepEqual(imports(tree).filter(code=>!code.includes('../../forms/sessionFormRoute')&&!code.includes('./sessionSampleCount')),imports(base),'only existing pure pin resolver import added');
+ const imports=ast=>ast.program.body.filter(n=>n.type==='ImportDeclaration').map(n=>generate(n).code);assert.deepEqual(imports(tree).filter(code=>!code.includes('../../forms/sessionFormRoute')&&!code.includes('./sessionSampleCount')),imports(base).map(value=>value.replace('getSessionSetupAccess, ','')),'only duplicate setup-access import removed alongside existing pure pin/count imports');
  for(const name of ['closeDeleteDialog','handleConfirmDelete']){const get=ast=>all(ast,n=>n.type==='VariableDeclarator'&&n.id?.name===name)[0];assert.equal(generate(get(tree)).code,generate(get(base)).code,`${name} unchanged`);}
  // Filter differs only by the approved visible form metadata; no private source.
  const filterNode=ast=>all(ast,n=>n.type==='VariableDeclarator'&&n.id?.name==='filteredSessions')[0];
@@ -101,14 +101,15 @@ async function main(){
   assert.equal(sessionSampleCountLabel(presentation),label);
   const item=cards(rendered)[0];if(!item){assert.equal(test.expected,null);assert(nodes(rendered,n=>n.type==='Text'&&n.props.children.includes('Load error')).length,'malformed rows rejected by existing loader never invent a zero');continue;}assert(item.props.accessibilityLabel.includes(', '+label+', '));
   assert(nodes(item,n=>n.type==='Text'&&n.props.children.some(value=>typeof value==='string'&&value.endsWith(' · '+label))).length);
-  assert.deepEqual(calls,['list','presentation','scores','setup'],'count adds no queries');
+  assert.deepEqual(calls,['list','presentation','scores'],'count adds no queries beyond retained row reads');
  }
  const longCount=sampleRows(10000,false);
  rendered=await load([{status:'pending',form:2,hidden:true,title:longTitle,samples:longCount,announced:1,flags:{isLocalCreator:true,activeCount:1}}]);
  assert(cards(rendered)[0].props.accessibilityLabel.includes('10000 samples'));
  const countSearch=nodes(rendered,n=>n.type==='TextInput')[0];countSearch.props.onChangeText('10000 samples');assert.equal(cards(render()).length,0,'count is not a new search field');countSearch.props.onChangeText('');
  const badgeArgs=ast=>generate(all(ast,n=>n.type==='CallExpression'&&n.callee?.name==='getSessionStatusBadgeLabel')[0]).code;assert.equal(badgeArgs(tree),badgeArgs(base),'existing badge logic/arguments unchanged');
- const methods=['listSessions','getLocalTastingPresentation','getSessionSampleFinalStatus','getSessionSetupAccess'];for(const name of methods){const get=ast=>all(ast,n=>n.type==='CallExpression'&&n.callee?.name===name).map(n=>generate(n).code);assert.deepEqual(get(tree),get(base));}
+ const methods=['listSessions','getLocalTastingPresentation','getSessionSampleFinalStatus'];for(const name of methods){const get=ast=>all(ast,n=>n.type==='CallExpression'&&n.callee?.name===name).map(n=>generate(n).code);assert.deepEqual(get(tree),get(base));}
+ assert.equal(all(tree,n=>n.type==='CallExpression'&&n.callee?.name==='getSessionSetupAccess').length,0,'duplicate setup presentation removed');
  assert(!/Upload queued|Uploaded|cloud-clock|cloud-check|experimentalUploadSnapshot/.test(source));assert(!fs.existsSync(path.join(root,'src/data/experimentalUploadSnapshot.js')),'R1-120 remains parked');
  console.log('PASS R1-121 actual loader/cards: scoped3states/absent roles, token Text/accessibility, Quiet rows, valid pinned metadata/search, wrapped names, sibling controls, truthful accessible upload labels, unchanged queries/order/open/delete/cancel/footer/empty/badge and no upload/R120 integration.');
 }
