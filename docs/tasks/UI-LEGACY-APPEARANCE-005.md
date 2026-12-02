@@ -50,3 +50,7 @@ Explicit candidate-App JS bundle exit0 at ac965b2,777modules/four assets; ignore
 ## Release preparation
 
 RM confirms independent PASS **24261a4**, author handoff **d3afaa1**, exact source **ac965b2ee80850df5e2ad9d7ed5b01bae46af48c**. Only scoped Legacy source/probe/task plus RM changelog enter this release; no held NFC candidate or guide changes. PM authorizes prospective three-gate/App-bundle validation and protected exact-head PR followed by distinct postmerge checks. RM must not change normal checkout, Metro, phone or data.
+
+## Prospective integration — 2 December 2026
+
+Fresh fetch confirmed unchanged main **b7768ac6fa3fc4a8373f4d406fd0ccf3ceab1ea8**. Isolated trial of preparation **3d1f74a** produced **9115a6ec97e98225a02d3e1e92eb1521095f5464**, tree **3c5ef322fb14a423182eed5d619c2ba0c894e7f0**. All three exact author-listed commands independently exit0 PASS (actual Legacy appearance, Legacy UI, pure239 contracts), plus diff PASS. Explicit candidate-relative App iOS bundle command above exits0 PASS,777 modules/four assets; SHA256 **7c8ad56140f1502261314218ec326d16aba751db4eb11537524996b4e18b41d0** matches author. No held NFC or Guide change included. Final task evidence is metadata only: confirm unchanged runtime/probes/changelog and equal final candidate/prospective tree before publishing, without another unaffected check iteration. Protected PR/exact postmerge and owner appearance acceptance remain pending.
