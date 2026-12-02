@@ -67,3 +67,9 @@ Explicit candidate-App JS bundle exit0,777 modules/four assets; ignored entry re
 ## Release preparation
 
 RM confirms durable different-agent PASS **f5ec3f0**, exact reviewed source/tests **836705be2915982c200834135cc26aa956bfd428**, unchanged production1490a80 and authorhandoff4d19b02. PM authorizes current-main prospective three-gate validation, explicit candidate App bundle, protected exact-head PR and separate exact postmerge gates; no phone/data/Metro/normal-checkout changes by RM.
+
+## Prospective integrated validation — 2 December2026
+
+Fresh fetch confirmed live main **485790e224956a5da9325ba61ee619049a2552ed** unchanged. RM trial-merged preparation **b93d9d8** in isolated `output/worktrees/ui-cva-appearance-005-prospective`, trial **a92a62c623ad2502e83618ff97d5b7c26a2109b8**, tree **9dd900f2e253cb0c1a28c7318bb51e08aead139d**. Three author-listed exact commands independently PASS exit0: actual appearance; actual Save and genuine partial/full success/race timers; pure239 contracts. Diff PASS. Explicit candidate-relative App entry and above iOS JS bundle command PASS777modules/fourassets; SHA256 **a28e6d31b7635148c613f7dd7b2d1c3e31aeadb4a1e90d906a94e40eaf2a825f** equals author. Final prospective evidence commit is task metadata only: before PR merge verify its final integrated source/probes/guide/changelog unchanged and tree equal to candidate, without repeating unaffected validation. Separate exact postmerge gates and owner device acceptance remain pending. No phone/data/normal-checkout/Metro actions.
+
+Publishing hold: automatic approval review rejected the combined push/PR command before execution because it requires explicit owner authorization to publish source/documentation to the existing private GitHub destination. No publish attempted after rejection; PM coordinating authorization. Local evidence remains preserved; no remote/main changes by this task.
