@@ -30,7 +30,7 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 |---|---|---|---|---|---|
 | A | CVA test | DG (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
 | B | CVA test | 8C (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
-| C | Legacy test | — | Legacy Open | — | NOT TESTED |
+| C | Legacy test | BP (owner-reported) | Legacy Open | planned count3; displayed value pending | PASS — owner confirms recovery/addition after verification question |
 | D | Legacy test | — | Legacy Open | — | NOT TESTED |
 
 Use neutral labels in repository evidence; keep raw tag identifiers, payloads, real coffee names and private notes out of shared logs. Store screenshots locally and link them by filename.
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+Legacy A recovery confirmation: following explicit question whether separate verification succeeded and code, Andrew answersyes/successfullyadded/codeBP. Record owner-reported recovered verified addition BP for Legacy A on third set; no agent NFC action. Initial native write failure remains a recorded reliability observation, not erased by retry success; proposed recovery UI is still separate/not served. Next assign fourth set Legacy B/Washed/threecups/Open; save+lock and routing tests still pending.
 
 Owner reports recovering first Legacy cup by restarting the process and successfully adding it while agents investigate the UI recovery gap. Preserve current assignment; no further restart/clear requested. Separate verification outcome and generated code requested but pending, so no Legacy verified-assignment PASS inferred yet. NFC-TRIAL-RECOVERY-001 remains scoped to explicit failed-check recovery UI; actual native error cause unknown. No agent phone/tag/data mutation during diagnosis.
 
