@@ -1,6 +1,7 @@
 # PERF-DATA-001 — Measure slow session loading, score population and Save
 
-- Status: Diagnostic investigation complete with independent bounded review PASS, 2 December 2026. No production fix allocated yet; native/device timing attribution remains unverified.
+- Status: Diagnostic investigation complete with independent bounded review PASS, 2 December 2026. Stage1 follow-up delivered for owner testing; native/device timing attribution remains unverified.
+- Follow-up: Owner authorized Stage1 in PERF-FORM-CACHE-001. Immutable bundled-digest reuse merged through PR56/main24f21fd and delivered to the existing development server; phone acceptance pending. This supersedes the initial no-fix-allocation status for Stage1 only. Query/recovery-queue work remains unallocated.
 - Owner: Project Manager; separate temporary author and independent QA/architecture/privacy review required before any production persistence/query change.
 - Authority: PRODUCT_SPEC local persistence/offline durability and deterministic saved-response recovery; AI operating model release gates. Preserve all acknowledged Save semantics, context fences, immutable form pins and local participant isolation.
 - Sources: TF-FB-006 (Save/scan-open delay), TF-LEG-006 (Legacy saved scores populate slowly), TEST-NFC-TRIAL-001 (iPhone8 multi-second Save), new owner recording `ScreenRecording_12-02-2026 16-19-10_1.MP4`.
