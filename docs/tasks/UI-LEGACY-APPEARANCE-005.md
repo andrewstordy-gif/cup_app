@@ -1,6 +1,6 @@
 # UI-LEGACY-APPEARANCE-005 — Remove empty Legacy ruler prompt words
 
-- Status: Independent PASS; PM-authorized separate release preparation, 2 December2026.
+- Status: Integrated through protected PR 55; exact postmerge software checks PASS, 2 December 2026. Owner appearance acceptance pending.
 - Authority: Owner explicitly requests removing visible Choose mark / Choose from Legacy unassessed ruler values, screenshot Screenshot 2026-12-02 at13.41.47.png. PRODUCT_SPEC6.6/6.8 and existing UI guidance apply; no scoring/default policy change.
 - Base: verified clean main/origin b7768ac6fa3fc4a8373f4d406fd0ccf3ceab1ea8. Branch codex/ui-legacy-appearance-005; isolated output/worktrees/ui-legacy-appearance-005.
 - Author: legacy_form_clean_author. Independent different-agent QA/UX/light boundary review and protected Release Manager integration required.
@@ -54,3 +54,11 @@ RM confirms independent PASS **24261a4**, author handoff **d3afaa1**, exact sour
 ## Prospective integration — 2 December 2026
 
 Fresh fetch confirmed unchanged main **b7768ac6fa3fc4a8373f4d406fd0ccf3ceab1ea8**. Isolated trial of preparation **3d1f74a** produced **9115a6ec97e98225a02d3e1e92eb1521095f5464**, tree **3c5ef322fb14a423182eed5d619c2ba0c894e7f0**. All three exact author-listed commands independently exit0 PASS (actual Legacy appearance, Legacy UI, pure239 contracts), plus diff PASS. Explicit candidate-relative App iOS bundle command above exits0 PASS,777 modules/four assets; SHA256 **7c8ad56140f1502261314218ec326d16aba751db4eb11537524996b4e18b41d0** matches author. No held NFC or Guide change included. Final task evidence is metadata only: confirm unchanged runtime/probes/changelog and equal final candidate/prospective tree before publishing, without another unaffected check iteration. Protected PR/exact postmerge and owner appearance acceptance remain pending.
+
+## Protected integration and exact postmerge
+
+Final candidate **564e59acc6b924a17eea35edbd5b5e96b01c25ab** and final local trial **54ce127eabb83345b549d7e5f121c7d3f66ccc4e** share tree **6dd20ff33d8eae9820eb09f80a45b7444643458c**. Metadata-only final evidence changed no runtime/probes/changelog from validated9115a6e. Pushed only this scoped task branch to the existing authorized private repository. [PR 55](https://github.com/andrewstordy-gif/cup_app/pull/55) was CLEAN/MERGEABLE at the exact head, with live main still **b7768ac6fa3fc4a8373f4d406fd0ccf3ceab1ea8**. Controlled `gh pr merge 55 --merge --match-head-commit 564e59acc6b924a17eea35edbd5b5e96b01c25ab` used no admin override or direct main push. Merge at **2026-12-02T13:54:00Z** produced **8cdac266be221006e48f5b4095bee1170fded508**.
+
+Fetched actual merged main and checked it detached in the isolated prospective checkout; its tree **6dd20ff33d8eae9820eb09f80a45b7444643458c** equals the validated final trial. Distinct exact postmerge execution of all three listed probes PASS exit0 (actual appearance, UI,239 pure contracts); clean worktree/diff PASS. Explicit candidate-relative App iOS bundle command again PASS exit0/four assets, SHA256 **7c8ad56140f1502261314218ec326d16aba751db4eb11537524996b4e18b41d0**, identical to author/prospective. Cached postmerge bundler reported761 modules versus777 clean prospective; bundle bytes match.
+
+PM notified that exact postmerge gates pass for normal-checkout sync and development delivery. RM did not change Metro, normal checkout, phones or session data. Held NFC task/guide changes are excluded. Owner appearance/native accessibility acceptance remains separate pending evidence; this scoped software integration is not full trial or pilot readiness. Final task-only evidence commit follows these validations.
