@@ -45,3 +45,25 @@ Await PM plus independent design approval before production changes.
 ## Implementation GO
 
 PM /root authorized production implementation of exact a90a03c design after independent reviewer /root/cva_footer_info_review design PASS. Approval received in agent chat before source edits. Scope remains load/status lifetime/readiness only; final source review and physical acceptance remain separate.
+
+## Author stable implementation / evidence handoff
+
+Source and directly affected probes: **8043568**. Production diff: only Details private active-load ref/readiness state, current tuple/token provenance, readiness publication after existing roster and pending restoration, status pre/post-await token guard and cleanup. Existing handlers, repository, cards, saves, queues, NFC and UI styling unchanged. Initial task record d6bf668; exact reviewed design a90a03c; pre-source GO304d521.
+
+All focused commands PASS exit0 using Node22 `../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node scripts/<name>.js`:
+- `details-load-status-read-check`: COMPLETE actual load/status callbacks plus actual readiness/request-context/display expressions; synthetic deferred I/O with captured per-render values. Initial and same-ID refresh issue one request each versus baseline two; identical final `{s1:{complete:true}}` map. Covers current roster refresh, full restoration ordering/readiness, unbatched roster setter readiness, stale load publication, ABA, old status success/error before cleanup, quickstart change, unsaved/missing/foreign/failed/cancelled loads and current status failure unavailable. SHA256 ddc07035847584c9bf17d29ba34d25d6e54df68383bdb7bd279992d43c472603.
+- `local-tasting-ui-check`: existing status-context/map/ABA/privacy and action gates, minimally supplied new token dependencies; no assertion removal.
+- `draft-recovery-load-check`: full actual Details load + real synthetic on-disk SQLite for both forms, existing pending additions/removals/reassignment restoration, actor/incarnation/race denial and no native writes; minimally supplied new private readiness dependencies. PASS.
+- `form-contract-check`:239 PASS; `form-manifest-cache-check`: PASS retained Stage1 trust/live validation checks.
+
+Ignored baseline diagnostic now explicitly obtains original source via `git show 0341e5f:...CuppingSessionDetailsScreen.js`, so it remains reproducible after candidate edits. `output/details-effect-baseline.cjs` SHA256 b7caa93f4fd7de7a9e77e21ed96b41039f7c8d07e710a62de418faf3d8e2533f; output `details-effect-baseline.json` has four requests over initial+refresh and same final status map as candidate. Lifecycle is explicitly scheduled, not a React mount. No real repository SQL-work counter comparison was added: this stage proves dispatch elimination at actual effect boundary, not a SQL/native timing improvement; adding another adapter/profile model would exceed the bounded probe. Existing restoration integration separately executes real synthetic SQLite. Native bridge/open/close/Hermes/render timing and physical benefit remain unmeasured; no phone/tag/private data accessed.
+
+Optional broader probes are explicitly **inherited NOTPASS**, not counted among passing gates: `local-completion-presentation-check` throws `ReferenceError: sessionSampleCountLabel is not defined` in unchanged Sessions AST fixture; `participant-parity-finish-check` throws `ReferenceError: setDefectsDisclosure is not defined` in unchanged completed-edit fixture after existing Legacy lifecycle cases. Reproduced with baseline0341e5f Details source via ignored `output/baseline-probe.cjs`; baseline/candidate logs retained. No unrelated fixture/UI changes.
+
+Candidate explicit-App iOS JavaScript bundle PASS exit0,777modules/four assets. Ignored `output/details-read-entry.js` imports candidate `../App` and registers Expo root. Command:
+```sh
+TMPDIR="$PWD/output/validation-tmp" ../ui-legacy-002/output/node22/node-v22.14.0-darwin-arm64/bin/node node_modules/expo/node_modules/@expo/cli/build/bin/cli export:embed --entry-file output/details-read-entry.js --platform ios --bundle-output output/ios/main.jsbundle --assets-dest output/ios --dev false
+```
+Log `output/details-read-bundle.log`; bundle SHA256 **37b2e10619c71c0f2f4ae49ac173008bab5f23bbda35d87b26a1f4e6483b631b**. `git diff --check` PASS. This is JS bundling, not native/phone verification.
+
+Changelog intent for PM/RM: defer initial Details sample-status query until the current validated load and recovery finish, preserving later roster refreshes and completion/status privacy fencing. Author yields canonical record ownership clean after this evidence commit for independent final architecture/privacy/QA review. Protected prospective/exact-post release and owner phone acceptance remain pending; no main/push/Metro/phone/native actions performed.
