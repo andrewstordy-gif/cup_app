@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-02] — Codex PM/Release Manager
 
+- PERF-DETAILS-READS-001 waits for the current validated Details load and
+  recovery restoration before its initial status read, avoiding a redundant
+  request while preserving refresh, cancellation and status/privacy guards.
+
 - PERF-SESSIONS-READS-001 removes the duplicate setup-presentation read from
   each Sessions row, reusing its validated permission flag while preserving
   tasting privacy, row output and authoritative action checks.
