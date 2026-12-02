@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-02] — Codex PM/Release Manager
 
+- PERF-FORM-CACHE-001 reuses digests of immutable bundled form definitions,
+  retaining fresh mapping and identity validation on every lookup. Synthetic
+  comparisons preserve saved outputs and all storage/SQL/transaction counts.
+
 - UI-LEGACY-APPEARANCE-005 leaves unassessed Legacy ruler values visually blank,
   preserving selected scores, native pickers, accessibility and validation.
 

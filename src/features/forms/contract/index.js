@@ -49,6 +49,17 @@ freezeDeep(historicalCvaV11);
 freezeDeep(historicalCvaV2);
 freezeDeep(legacy);
 
+// Only module-owned, already deep-frozen manifests reach this private cache.
+// Registry entries and caller identities are checked afresh on every lookup.
+const bundledManifestDigests = new WeakMap();
+function bundledManifestDigest(manifest) {
+  if (!bundledManifestDigests.has(manifest)) {
+    const digest = sha256(canonicalize(manifest));
+    bundledManifestDigests.set(manifest, digest);
+  }
+  return bundledManifestDigests.get(manifest);
+}
+
 function resolveForm(profile, f, registry = REGISTRY) {
   if (profile !== PROFILE || typeof f !== 'number' || !Number.isInteger(f) || !Array.isArray(registry)) {
     return { ok: false, error: 'unsupported_form_mapping' };
@@ -59,7 +70,7 @@ function resolveForm(profile, f, registry = REGISTRY) {
   const manifest = MANIFESTS[f];
   if (!manifest || manifest.protocol_profile !== profile || manifest.ndef_form_value !== f ||
       manifest.form_key !== entry.form_key || manifest.form_version !== entry.form_version ||
-      sha256(canonicalize(manifest)) !== entry.form_hash) {
+      bundledManifestDigest(manifest) !== entry.form_hash) {
     return { ok: false, error: 'unsupported_form_mapping' };
   }
   return { ok: true, identity: { form_key: entry.form_key, form_version: entry.form_version, form_hash: entry.form_hash }, manifest };
@@ -73,17 +84,17 @@ function resolvePinnedForm(profile, f, identity, registry = REGISTRY) {
       Object.keys(active.identity).every(key => identity[key] === active.identity[key])) return active;
   if (profile === PROFILE && f === 1 && plain(identity) && Object.keys(identity).length === 3 &&
       Object.keys(HISTORICAL_CVA_V2).every(key => identity[key] === HISTORICAL_CVA_V2[key]) &&
-      sha256(canonicalize(historicalCvaV2)) === HISTORICAL_CVA_V2.form_hash) {
+      bundledManifestDigest(historicalCvaV2) === HISTORICAL_CVA_V2.form_hash) {
     return { ok: true, identity: { ...HISTORICAL_CVA_V2 }, manifest: historicalCvaV2, historical: true };
   }
   if (profile === PROFILE && f === 1 && plain(identity) && Object.keys(identity).length === 3 &&
       Object.keys(HISTORICAL_CVA_V11).every(key => identity[key] === HISTORICAL_CVA_V11[key]) &&
-      sha256(canonicalize(historicalCvaV11)) === HISTORICAL_CVA_V11.form_hash) {
+      bundledManifestDigest(historicalCvaV11) === HISTORICAL_CVA_V11.form_hash) {
     return { ok: true, identity: { ...HISTORICAL_CVA_V11 }, manifest: historicalCvaV11, historical: true };
   }
   if (profile === PROFILE && f === 1 && plain(identity) && Object.keys(identity).length === 3 &&
       Object.keys(HISTORICAL_CVA_V1).every(key => identity[key] === HISTORICAL_CVA_V1[key]) &&
-      sha256(canonicalize(historicalCvaV1)) === HISTORICAL_CVA_V1.form_hash) {
+      bundledManifestDigest(historicalCvaV1) === HISTORICAL_CVA_V1.form_hash) {
     return { ok: true, identity: { ...HISTORICAL_CVA_V1 }, manifest: historicalCvaV1, historical: true };
   }
   return { ok: false, error: 'unsupported_form_mapping' };
