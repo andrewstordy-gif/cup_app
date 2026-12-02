@@ -31,7 +31,7 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 | A | CVA test | DG (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
 | B | CVA test | 8C (owner-reported) | CVA | count3 confirmed by tasting cup circles; card count not visible | PASS — owner confirms separate verification |
 | C | Legacy test | BP (owner-reported) | Legacy Open | count3 confirmed by tasting Uniformity circles | PASS — owner confirms recovery/addition after verification question |
-| D | Legacy test | XS (owner-reported) | Legacy Open | planned count3; displayed value pending | Owner reports cup added; explicit verification wording not separately supplied |
+| D | Legacy test | XS (owner-reported) | Legacy Open | count3 confirmed by tasting Uniformity circles on primary | Owner reports cup added; saved/locked session subsequently confirmed |
 
 Use neutral labels in repository evidence; keep raw tag identifiers, payloads, real coffee names and private notes out of shared logs. Store screenshots locally and link them by filename.
 
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+Primary XS routing: following Home scanXS and question Legacy B/Legacy rulers/three Uniformity circles, Andrew answersyes. Record second primary Legacy correct-target/form/count checkpoint PASS on b7768ac. Next instructed iPhone8 BP, but subsequent screenshot13:41.47 showsXS/Legacy B and unassessed rulers, so it does NOT confirm participant BP routing/device. Owner asks remove visible Choose/Choose mark prompts from Legacy. UI-LEGACY-APPEARANCE-005 assigned as small separate presentation correction; keep existing values/selectors/accessibility/data unchanged and pause new scoring until delivered. No NFC rewrite recovery source served yet; participant Legacy result remains pending.
 
 After lunch Andrew explicitly confirms Legacy session saved and locked. Following primary Home scanBP instruction, answersyes to BP/Legacy A/Legacy score rulers/three Uniformity cup circles. Record creator Save/Lock checkpoint and first Legacy correct-form/count routing PASS by owner report on servedb7768ac. No Legacy scores/notes/reopen/participant/offline/completion yet. Next primaryHome scanXS for Legacy B and same three-cup count.
 
