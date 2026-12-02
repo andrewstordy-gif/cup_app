@@ -16,7 +16,7 @@ const raw=(uid,metadata)=>({tag:{id:uid,ndefMessage:[{tnf:1,type:[84],payload:[2
 function snapshot(env){return JSON.stringify(Object.fromEntries(env.sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(({name})=>[name,env.sqlite.prepare(`SELECT * FROM "${name}" ORDER BY rowid`).all()])));}
 function fullLoad(env,form){
  const h=mod.exports.harness(env,form,S),previous=h.dependencies;h.sessionId=S;let promise;
- h.dependencies=()=>{const deps={...previous(),...identity,quickStartSessionTypeValue:null,presentationRevision:0,trackLoad:p=>{promise=p;},logAppError:()=>{}};
+ h.dependencies=()=>{const deps={...previous(),...identity,quickStartSessionTypeValue:null,presentationRevision:0,activeDetailsLoadRef:{current:null},setReadyDetailsLoad:value=>{h.readyDetailsLoad=value;},trackLoad:p=>{promise=p;},logAppError:()=>{}};
   for(const name of ['SetupAccess','TastingPresentation','SessionUUID','SessionDisplayId','SessionDate','SamplesInSession','SessionForm','SessionMode','SavedOpenEvidence','SessionTypeAnchor','CupReassignment','DraftRemoval'])deps['set'+name]=value=>{h[name[0].toLowerCase()+name.slice(1)]=value;};
   deps.restoreCupReassignmentFields=p=>{h.restoredReassignment=p;};return deps;};
  const deps=h.dependencies(),cleanup=new Function(...Object.keys(deps),'return ('+generate(effect).code+')')(...Object.values(deps))();

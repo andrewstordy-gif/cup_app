@@ -209,9 +209,10 @@ async function main() {
   }
   findGeneration(detailsAst); assert(generationGuard);
   let rawMap = { sample: { noteGroups: [{ notes: 'OLD_PARENT_NOTE' }] } }, statusContext = null, storedRequestContext = null, statusMessage = '', statusReads = 0;
+  const loadToken = {}; const activeDetailsLoadRef = { current: loadToken };
   const key = { sessionId: 'parent-A', sampleIdsKey: 'sample', presentationRevision: 1 };
   const parentState = (override = {}) => {
-    const deps = { ...key, sampleStatusById: rawMap, sampleStatusContext: statusContext, storedStatusRequestContext: storedRequestContext,
+    const deps = { ...key, currentDetailsLoad: loadToken, sampleStatusById: rawMap, sampleStatusContext: statusContext, storedStatusRequestContext: storedRequestContext,
       setStoredStatusRequestContext: value => { storedRequestContext = value; }, ...override };
     return new Function(...Object.keys(deps), `let statusRequestContext=storedStatusRequestContext; ${generate(generationGuard).code};return {context:statusRequestContext,state:(${generate(readiness).code})};`)(...Object.values(deps));
   };
@@ -219,9 +220,9 @@ async function main() {
   const response = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
   const request = (captured, reply) => {
     const context = parentState(captured).context;
-    return new Function('getSessionSampleFinalStatus', 'setSampleStatusById', 'setSampleStatusContext', 'setScanStatusMessage', 'logAppError', 'statusRequestContext', ...Object.keys(captured),
+    return new Function('currentDetailsLoad', 'activeDetailsLoadRef', 'getSessionSampleFinalStatus', 'setSampleStatusById', 'setSampleStatusContext', 'setScanStatusMessage', 'logAppError', 'statusRequestContext', ...Object.keys(captured),
       `let isCancelled=false; const run=(${generate(statusLoader).code}); return {run,cancel(){isCancelled=true;}};`)(
-        () => { statusReads++; return reply; }, value => { rawMap = value; }, value => { statusContext = value; }, value => { statusMessage = value; }, () => {}, context, ...Object.values(captured));
+        loadToken, activeDetailsLoadRef, () => { statusReads++; return reply; }, value => { rawMap = value; }, value => { statusContext = value; }, value => { statusMessage = value; }, () => {}, context, ...Object.values(captured));
   };
   assert.equal(detailState(), 'loading'); const stableContext = parentState().context;
   assert.strictEqual(parentState().context, stableContext, 'unchanged parent render keeps stable request dependency');
@@ -253,7 +254,7 @@ async function main() {
     if (node.type === 'CallExpression' && node.callee.name === 'useEffect' && generate(node.arguments[0]).code.includes('const loadSampleStatuses')) statusEffect = node;
     for (const value of Object.values(node)) for (const child of Array.isArray(value) ? value : [value]) findStatusEffect(child);
   }
-  findStatusEffect(detailsAst); assert.deepEqual(statusEffect.arguments[1].elements.map(node => node.name), ['sessionId', 'sampleIdsKey', 'presentationRevision', 'statusRequestContext']);
+  findStatusEffect(detailsAst); assert.deepEqual(statusEffect.arguments[1].elements.map(node => node.name), ['sessionId', 'sampleIdsKey', 'presentationRevision', 'statusRequestContext', 'currentDetailsLoad']);
   const footerExpressions = [];
   function collectFooter(node) {
     if (!node || typeof node !== 'object') return;

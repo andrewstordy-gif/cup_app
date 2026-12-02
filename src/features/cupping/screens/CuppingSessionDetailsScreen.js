@@ -266,6 +266,8 @@ export function CuppingSessionDetailsScreen({
   const [sampleStatusById, setSampleStatusById] = useState({});
   const [sampleStatusContext, setSampleStatusContext] = useState(null);
   const [storedStatusRequestContext, setStoredStatusRequestContext] = useState(null);
+  const activeDetailsLoadRef = useRef(null);
+  const [readyDetailsLoad, setReadyDetailsLoad] = useState(null);
   const [checkingSampleId, setCheckingSampleId] = useState(null);
   const [checkSampleStatus, setCheckSampleStatus] = useState("pending");
   const [isCheckingCup, setIsCheckingCup] = useState(false);
@@ -296,13 +298,19 @@ export function CuppingSessionDetailsScreen({
     () => samples.map((sample) => sample.id).join("|"),
     [samples]
   );
+  const currentDetailsLoad = readyDetailsLoad &&
+    activeDetailsLoadRef.current === readyDetailsLoad && readyDetailsLoad.sessionId === sessionId &&
+    readyDetailsLoad.presentationRevision === presentationRevision &&
+    readyDetailsLoad.quickStartSessionTypeValue === quickStartSessionTypeValue ? readyDetailsLoad : null;
   let statusRequestContext = storedStatusRequestContext;
   if (!statusRequestContext || statusRequestContext.sessionId !== sessionId ||
-      statusRequestContext.sampleIdsKey !== sampleIdsKey || statusRequestContext.presentationRevision !== presentationRevision) {
-    statusRequestContext = { sessionId, sampleIdsKey, presentationRevision };
+      statusRequestContext.sampleIdsKey !== sampleIdsKey || statusRequestContext.presentationRevision !== presentationRevision ||
+      statusRequestContext.loadToken !== currentDetailsLoad) {
+    statusRequestContext = { sessionId, sampleIdsKey, presentationRevision, loadToken: currentDetailsLoad };
     setStoredStatusRequestContext(statusRequestContext);
   }
   const cvaDetailStatusState = !sessionId ? 'unavailable' :
+    currentDetailsLoad && sampleStatusContext?.loadToken === currentDetailsLoad &&
     sampleStatusContext?.requestContext === statusRequestContext &&
     sampleStatusContext?.sessionId === sessionId && sampleStatusContext?.sampleIdsKey === sampleIdsKey &&
     sampleStatusContext?.presentationRevision === presentationRevision &&
@@ -431,6 +439,10 @@ export function CuppingSessionDetailsScreen({
   useEffect(() => {
     let isCancelled = false;
 
+    const loadToken = { sessionId, presentationRevision, quickStartSessionTypeValue };
+    activeDetailsLoadRef.current = loadToken;
+    setReadyDetailsLoad(null);
+
     const loadSessionForEditing = async () => {
       setSetupAccess(null);
       setTastingPresentation(null);
@@ -543,6 +555,9 @@ export function CuppingSessionDetailsScreen({
           }
         }
         setScanStatusMessage("");
+        if (!isCancelled && loaded.id === sessionId && activeDetailsLoadRef.current === loadToken) {
+          setReadyDetailsLoad(loadToken);
+        }
       } catch (error) {
         void logAppError({
           screen: "CuppingSessionDetails",
@@ -562,6 +577,7 @@ export function CuppingSessionDetailsScreen({
 
     return () => {
       isCancelled = true;
+      if (activeDetailsLoadRef.current === loadToken) activeDetailsLoadRef.current = null;
     };
   }, [sessionId, quickStartSessionTypeValue, presentationRevision]);
 
@@ -575,12 +591,14 @@ export function CuppingSessionDetailsScreen({
         return;
       }
 
+      if (!currentDetailsLoad || activeDetailsLoadRef.current !== currentDetailsLoad) return;
+
       try {
         const statusMap = await getSessionSampleFinalStatus(sessionId);
-        if (!isCancelled) {
+        if (!isCancelled && activeDetailsLoadRef.current === currentDetailsLoad) {
           const currentStatuses = statusMap || {};
           setSampleStatusById(currentStatuses);
-          setSampleStatusContext({ sessionId, sampleIdsKey, presentationRevision, requestContext: statusRequestContext, statusMap: currentStatuses });
+          setSampleStatusContext({ sessionId, sampleIdsKey, presentationRevision, requestContext: statusRequestContext, loadToken: currentDetailsLoad, statusMap: currentStatuses });
         }
       } catch (error) {
         void logAppError({
@@ -590,8 +608,8 @@ export function CuppingSessionDetailsScreen({
           friendlyMessage: "Could not load sample completion status.",
           error: new Error("Could not load sample completion status."),
         });
-        if (!isCancelled) {
-          setSampleStatusContext({ sessionId, sampleIdsKey, presentationRevision, requestContext: statusRequestContext, failed: true });
+        if (!isCancelled && activeDetailsLoadRef.current === currentDetailsLoad) {
+          setSampleStatusContext({ sessionId, sampleIdsKey, presentationRevision, requestContext: statusRequestContext, loadToken: currentDetailsLoad, failed: true });
           setScanStatusMessage("Could not load sample completion status.");
         }
       }
@@ -602,7 +620,7 @@ export function CuppingSessionDetailsScreen({
     return () => {
       isCancelled = true;
     };
-  }, [sessionId, sampleIdsKey, presentationRevision, statusRequestContext]);
+  }, [sessionId, sampleIdsKey, presentationRevision, statusRequestContext, currentDetailsLoad]);
 
   const formState = useMemo(
     () => ({
