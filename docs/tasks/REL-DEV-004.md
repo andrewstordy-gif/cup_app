@@ -1,6 +1,6 @@
 # REL-DEV-004 — Fresh iPhone8 Cup session database
 
-- Status: Owner-directed active database archived successfully, 2 December2026; owner launch/fresh-empty Sessions check pending.
+- Status: Archive independently verified and owner confirms Cup open with empty Sessions on iPhone8, 2 December2026.
 - Owner direction: “we don't need to retain old databases. It might be better to start with clean ones.” PM narrows this to the second iPhone8 currently being prepared; primary iPhone13mini remains unchanged. Owner informed of narrow archive/create-new operation. This supersedes old database-retention acceptance for this device, not the historical evidence in REL-DEV-003.
 - Objective: Open the accepted candidate with an empty session/tasting store for the second-phone rehearsal, preserving verified recovery evidence.
 - Authority: TEST-NFC-TRIAL-001; PRODUCT_SPEC6.8; operating-model/privacy/device boundaries. No production source/schema/protocol/scoring change. Branch codex/china-testflight, PM record ownership; operational RM and different-instance reviewer required before mutation.
@@ -18,6 +18,8 @@
 5. Record exact helper/hash, archive outcome, source/build, limitations and owner confirmation in this record and TEST-NFC-TRIAL-001. No production implementation/test/main integration/changelog/TestFlight gate needed because no production source or distribution change; actual device/archive/privacy gates remain real.
 
 ## Handoff / review / outcome
+
+Owner explicitly confirms after QR handoff: “Yes, Cup has opened on the iPhone8 and the Sessions list is empty.” Record app launch and visible empty-session checkpoint PASS (owner-reported). Do not infer SQL schema/count inspection, NFC routing, offline recovery or two-phone independence from this. The installed developer client is0.1.0(5); served candidate remains named main485790e. Primary phone unchanged. Fresh-store operational handoff complete within these evidence limits; proceed with TEST-NFC-TRIAL-001 physical preparation/routing.
 
 Different-instance reviewer independently records outcome PASS: reviewed helper/exit0 and verified-complete intent, selected/moved exact database hash matches verified backup; summary confirms canonical absence, archive match and40 unrelated preserved entries. Independently rehashed all off-phone backup originals and manifest binding unchanged. Archive/privacy gate complete; PM may provide QR. Actual new database initialization and empty Sessions still require app launch/owner evidence, not inferred from canonical absence.
 
