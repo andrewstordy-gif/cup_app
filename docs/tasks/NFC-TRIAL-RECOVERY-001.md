@@ -26,4 +26,6 @@ Expected allocation: CheckSampleScreen.js and CuppingSessionDetailsScreen.js pre
 
 ## Handoff / findings / decisions
 
+Owner reports during investigation: “In the meantime i've successfully added the cup by restarting the process.” PM preserves new assignment and asks whether separate verification succeeded and which sample code appears; do not infer those yet. No agent tag write/DB access or physical reset occurred. This corroborates usability of the existing full restart path but does not validate proposed UI or identify native write error cause. Feature request remains: expose clear recovery instead of hidden Close→drawer path. Author and independent QA separately reproduce same empty-record/check-only dead end for both forms using actual handlers and isolated real SQLite;1spentcode/1dispatch/0members, Close preserves drawer and causes no scan/write/abandon. PM concept-approves author proposal UI-only check_failed mode plus neutral secondary Rewrite Cup invoking guarded Close→retained Add drawer; existing later explicit SCAN&ADD remains the sole restart/write trigger. Frozen design and specialist approval still required before production.
+
 Pending design. Current user guidance: pause repeated scans/writes; no NFC utility erase/reset or session deletion. Preserve pending assignment and tag state for diagnosis.
