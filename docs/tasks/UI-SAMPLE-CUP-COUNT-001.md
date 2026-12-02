@@ -1,0 +1,10 @@
+# UI-SAMPLE-CUP-COUNT-001 — Cup count visible before tasting
+
+- Status: Backlog from owner physical test observation, 2 December2026. No implementation started; keep current routing-test candidate stable.
+- Source: While reporting CVA A codeDG and CVA B code8C, Andrew says “At this point it would be useful if i could see the number of cups in each sample.” Each set is three physical cups, one NFC cup. Pending state itself not explicitly confirmed.
+- Objective: Make each sample's actual physical cup count visible before any scores exist, consistently with CVA/Legacy sample-card styling; proposed simple `3 cups`/`1 cup` treatment using existing count position/theme. No new explanatory paragraph/control.
+- Evidence: main485790e cvaCardHeaderPresentation currently makes count subtitle conditional on a finite finalScore, explaining missing count before scoring. Owner observation is CVA; audit Legacy before claiming the same omission there.
+- Authority: PRODUCT_SPEC6.6/6.8, UI_STYLE_GUIDE, approved sample-card consistency direction. Preserve count1–8 validation, actual sample-source value, permissions/blind identity, inactive/unknown state truth, completed result qualifications and canonical calculation/provenance. Do not invent a default count or conflate sample count with physical cup count.
+- Non-scope: NFC metadata/writes, score/pin/store/schema changes, current test session edits, general card redesign, extra help text, published build. No agent/file assignment yet; isolated implementation record/branch plus independent review and proportionate gates required before production work.
+- Acceptance proposal: Valid known count visible on unscored/PENDING/IN PROGRESS/COMPLETE active cards for both forms; singular/plural correct, unknown count not invented, no misleading Adapted result qualification before a result exists. Existing completed qualification and disabled/inactive behavior preserved. Actual owner small-screen check after integration.
+- Handoff: Current physical routing test continues. This is a recorded bounded UI follow-up, not a claim of a fix or owner acceptance.
