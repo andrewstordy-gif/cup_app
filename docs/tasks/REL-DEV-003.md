@@ -21,6 +21,8 @@
 
 ## Handoff and evidence
 
+Preflight: RM and different-instance reviewer verify retained187-file artifact manifest and executable hash unchanged; strict codesign PASS. Minimum iOS15.1, Debug5, NFC TAG, existing valid profile/device coverage confirmed. Native/config/package/lock diff from artifact sourceae46f945 to served main485790e is empty. No new artifact/re-signing required. Authorization-only ignored helper independently reviewed after correcting DEBUG/EXPO_DEBUG clearing before Expo imports (no unsafe version executed); final probe SHA256 `6f7028d91a5911d12cc7e4fd908b4378e54cb919defc3da520928ffb49fe1ea1`. Normal HouseArrest VendContainer authorization succeeded on the approved phone, with no private file copy/install at that stage. Separate Documents/Library copy helper remains under preparation/review. Keep original build6 until complete verified backup and subsequent installer approval.
+
 Owner separately confirms: “Cup is closed on the iPhone8. It's unlocked and still connected.” This satisfies the manual closure gate for backup; it is not backup/install evidence. PM relayed confirmation to RM and reviewer. Normal HouseArrest authorization may deny exporting the non-debuggable build6 container; stop on denial rather than bypass it. A new ignored read-only helper is under independent review before any private file copy.
 
 Pending. User approval covers only this phone and named local destination; existing primary-phone backups and files remain untouched.
