@@ -41,3 +41,7 @@ Proposed exact small design (revised to PM/specialist preferred effect-created l
 Focused regression plan after GO: actual complete load/status effects with deferred dependencies for initial saved load (one request), same-ID revision refresh, ABA, changed roster, absent/failed/mismatched/cancelled presentation, delayed pending recovery and stale status success/error, unsaved session, completion unavailable during loading/failure. Existing current status-context/presentation checks and pending draft-load restoration tests must remain meaningful; targeted contracts/cache and candidate App iOS JavaScript bundle/diff only. Card-mounted response rereads are outside this task.
 
 Await PM plus independent design approval before production changes.
+
+## Implementation GO
+
+PM /root authorized production implementation of exact a90a03c design after independent reviewer /root/cva_footer_info_review design PASS. Approval received in agent chat before source edits. Scope remains load/status lifetime/readiness only; final source review and physical acceptance remain separate.
