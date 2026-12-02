@@ -29,7 +29,7 @@ Fill this in together before starting. Use disposable test sessions/tags; preser
 | Physical label on cup/tag | Test session alias | Sample code shown by app | Form | Physical cup position/count | Assignment verified? |
 |---|---|---|---|---|---|
 | A | CVA test | — | CVA | planned count3; displayed value pending | PASS — owner confirms separate verification |
-| B | CVA test | — | CVA | — | NOT TESTED |
+| B | CVA test | — | CVA | planned count3; displayed value pending | PASS — owner confirms separate verification |
 | C | Legacy test | — | Legacy Open | — | NOT TESTED |
 | D | Legacy test | — | Legacy Open | — | NOT TESTED |
 
@@ -96,6 +96,8 @@ Decision: **NOT TESTED**. Exact candidate(s): —. Open bug IDs and untested row
 Preparation validation: specifications/current commit and existing documentation placement checked; no physical execution or pass result claimed. Native, NFC, save/recovery, firmware/battery, publication and release gates are unexecuted/N/A to preparation only. This record is the shared run sheet; append actual evidence tomorrow rather than duplicating the specification.
 
 ## Run log — 2 December 2026
+
+After the second-set reassignment warning and same-cup write/check guidance, Andrew confirms “Yes, verification succeeded.” Second CVA assignment/separate verification owner-reported PASS. Both CVA sets now have verification reports; generated codes, displayed count, final session Save/Lock/PENDING and actual scan-to-form routing still need confirmation. No Legacy assignment or tasting result tested yet.
 
 Second-set reassignment screenshot captured: `/Users/andrewstordy/Downloads/Screenshot 2026-12-02 at 11.04.05.png`. Dialog title Reassign Cup?; body “We can't check its previous session. Reassigning may interrupt it.”; Cancel/Reassign Cup. This corroborates existing TF-FB-003 copy observation on the current test candidate; it does not establish the previous session was active or a read/write failure. Second sample assignment/verification remains pending. PM explains normal existing-assignment warning: proceed only if owner is repurposing this test cup and it is not needed in another ongoing session, using the same physical cup for the app's write and separate verification. No bypass, forced clear or code/UI change.
 
