@@ -1,6 +1,6 @@
 # UI-CVA-APPEARANCE-005 — Clean incomplete CVA form and brief draft acknowledgement
 
-- Status: PM-authorized implementation, initial scope before source, 2 December2026.
+- Status: Independent PASS; PM-authorized release preparation, 2 December2026.
 - Authority: Owner fresh-scan DG CVA screenshot feedback requesting removal of routine Still needed checklist and Review first unfinished field link; PRODUCT_SPEC6.6/6.8, UI_STYLE_GUIDE and existing context-fenced Save acknowledgement pattern.
 - Objective: Keep incomplete/reopened CVA display clean without changing required fields, completion eligibility, true errors or saved data.
 - Base: verified clean synchronized main/origin485790e224956a5da9325ba61ee619049a2552ed. Branch codex/ui-cva-appearance-005; isolated output/worktrees/ui-cva-appearance-005.
@@ -63,3 +63,7 @@ Explicit candidate-App JS bundle exit0,777 modules/four assets; ignored entry re
 - Review requested one test correction: the first draft timer loop used a complete response with a false acknowledgement flag. Author corrected the fixture in836705b to a genuinely partial Fragrance-only draft, completefalse/resultnull and real inspection errors. Independently reran the full partial AND complete race cases: pre-ack absence,2999/3000ms expiry,repeated same text,new Save/error/newer edits,A–B–A,deferred state clear and unmount all pass. This closes the coverage gap; no production fix was needed.
 - Proportionate limits: actual-component probes use explicit native/repository adapters and fake timers, not physical/native UI acceptance. No new screenshot, broad DB matrix, hardware/NFC/firmware or full trial success is claimed. Prior screenshots demonstrate DG routing to the three-cup CVA form; this approved display cleanup does not diagnose a routing/data failure. Author candidate-App bundle evidence is recorded above. Protected Release Manager integration/postmerge and Andrew's development-build acceptance remain pending.
 - Review changed only this task record. Canonical ownership is yielded to PM/Release Manager after this review commit; worktree clean.
+
+## Release preparation
+
+RM confirms durable different-agent PASS **f5ec3f0**, exact reviewed source/tests **836705be2915982c200834135cc26aa956bfd428**, unchanged production1490a80 and authorhandoff4d19b02. PM authorizes current-main prospective three-gate validation, explicit candidate App bundle, protected exact-head PR and separate exact postmerge gates; no phone/data/Metro/normal-checkout changes by RM.
