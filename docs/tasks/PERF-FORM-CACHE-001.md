@@ -1,6 +1,6 @@
 # PERF-FORM-CACHE-001 — Reuse bundled immutable form digest checks
 
-- Status: Owner-authorized Stage1, initial record before implementation, 2 December2026.
+- Status: Independent PASS; PM-authorized Stage1 release preparation, 2 December2026.
 - Owner request: “Please go ahead with the first stage, reducing the repeated form checks. Keep it as a small change so I can test it on my phone before we move on.”
 - Base: verified clean main/origin8cdac266be221006e48f5b4095bee1170fded508; reconcile fresh origin before starting/release.
 - Authority: PRODUCT_SPEC6.6, FR-028B (exact supported mapping), FR-031/035/039 (durability/revisions unaffected); RELEASE_1_ARCHITECTURE_DATA_CONTRACT2.1; existing immutable manifest/registry/form pins. PERF-DATA-001 author e457f65/review d325c24 diagnose repeated digest work; no device-speed attribution established.
@@ -85,3 +85,7 @@ Scoped implementation, focused contract/routing/read-save probes, semantic-outpu
 - Warm manifest hashes independently fall232→0 for list,30→0 for CVA read,33→0 for Legacy read,108→0 for CVA Save,100→0 for Legacy Save and1720→0 for20 recoveries+Save. Corresponding total SHA counts312→80,40→10,44→11,142→34,137→37,2277→557 match author evidence. Independent illustrative Mac wall times: list58.24→17.44ms, CVA Save28.17→11.22ms, Legacy Save29.37→8.64ms,20-recovery burst490.91→118.47ms. These prove eliminated repeated bundled work in the harness, not phone performance or that all latency is fixed. SQL/storage/transaction and queue-request volume remain unchanged.
 - Methodology/privacy limits remain explicit: synthetic records only; no private phone data, note/tag payload logging, device/runtime action or production test/source changes by reviewer. Node single-connection adapter and artificial latency sensitivity omit native bridge/connection/Hermes/React/durability behavior; inclusive timing buckets must not be added, and matched phone before/after is still required. No cache of personal data or new retention/network exposure.
 - Scope is complete for independent source review. Protected prospective/current-head/postmerge gates, development delivery at a safe owner checkpoint and owner checks of list/loading/saved totals/one bounded Save remain PM/RM gates before another stage. Reviewer changed only this task record and yields clean ownership after this commit.
+
+## Release preparation
+
+RM confirms independent architecture/security-privacy/QA PASS **5e1f43c**, clean author handoff **3bb3f47**, exact source/probe **1cc58dce69e95b8da158a0e12b542569b6bbf55e**. Only contract index, focused synthetic cache probe, canonical task and RM changelog enter this release. No held NFC or data/UI/native change is included. PM authorizes fresh-main prospective five-check/explicit-App-bundle validation, protected exact-head PR and distinct exact postmerge gates. Owner phone speed/saved-total/Save acceptance remains separate; RM leaves normal checkout, Metro and phones untouched.
