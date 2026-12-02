@@ -68,7 +68,7 @@ function QualityRuler({ label, value, onPress, disabled, showDivider = true }) {
     accessibilityState={{ disabled }} accessibilityLabel={`${label}, ${value == null ? 'not assessed' : `${scoreText(value)}${isExtendedMark(value) ? ', Cup App extended range' : ''}`}, choose exact quarter-point mark`}
     style={[styles.qualityRow, !showDivider && styles.qualityRowWithoutDivider]}>
     <View style={styles.qualityTitleRow}><Text style={styles.sectionTitle}>{label}</Text>
-      <Text style={styles.rowValue}>{value == null ? 'Choose mark' : scoreText(value)}</Text></View>
+      <Text style={styles.rowValue}>{value == null ? '\u00a0' : scoreText(value)}</Text></View>
     <View style={styles.rulerTicks}>{ORDINARY_MARKS.map(mark => <View key={mark} style={[styles.rulerTick,
       mark % 4 === 0 && styles.rulerMajorTick, value === mark && styles.rulerSelectedTick]} />)}</View>
     <View style={styles.rulerLabels}>{[6, 7, 8, 9, 10].map(mark => <Text key={mark} style={styles.rulerLabel}>{mark}</Text>)}</View>
@@ -112,7 +112,7 @@ function VerticalRuler({ label, accessibilityContext = label, value, onPress, re
         <Text style={styles.hint}>{highLabel}</Text><Text style={styles.hint}>{lowLabel}</Text>
       </View>}
     </View>
-    <Text style={styles.verticalValue}>{value == null ? 'Choose' : `${value} / 5`}</Text>
+    <Text style={styles.verticalValue}>{value == null ? '\u00a0' : `${value} / 5`}</Text>
   </Pressable>;
 }
 

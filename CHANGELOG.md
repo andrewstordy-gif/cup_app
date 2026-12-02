@@ -10,6 +10,9 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-02] — Codex PM/Release Manager
 
+- UI-LEGACY-APPEARANCE-005 leaves unassessed Legacy ruler values visually blank,
+  preserving selected scores, native pickers, accessibility and validation.
+
 - UI-CVA-APPEARANCE-005 removes the routine incomplete-rating checklist and
   review shortcut. Successful CVA draft Saves now receive a brief acknowledgement;
   required assessments, completion rules and genuine errors are unchanged.
