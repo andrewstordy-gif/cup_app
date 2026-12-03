@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { TypographyAuditText as Text } from "../../../components/ui/TypographyAuditText";
 import { Header } from "../../../components/ui/Header";
@@ -10,6 +10,8 @@ import { spacing } from "../../../theme/spacing";
 import { typography } from "../../../theme/typography";
 import { findFlavourKeywordPills } from "../../cupping/data/flavourKeywords";
 import { KeywordPillRow } from "../../cupping/components/KeywordPillRow";
+import { AssessmentSampleIdentity } from "../../cupping/components/AssessmentSampleIdentity";
+import { focusNotesAboveKeyboard } from "../../cupping/components/focusNotesAboveKeyboard";
 
 const INDICATORS = ["Sweetness", "Acidity", "Mouthfeel", "Aftertaste", "Structure", "Cooling"];
 const INDICATOR_VALUES = [-1, 0, 1];
@@ -31,7 +33,19 @@ export function SquareMilePreviewScreen({ onBackPress }) {
   const [indicators, setIndicators] = useState({});
   const [comments, setComments] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  const notesGeometry = JSON.stringify([width, fontScale]);
+  const notesGeometryGeneration = useRef({ key: notesGeometry });
+  if (notesGeometryGeneration.current.key !== notesGeometry) notesGeometryGeneration.current = { key: notesGeometry };
+  const notesGeneration = notesGeometryGeneration.current;
+  const [notesMeasurement, setNotesMeasurement] = useState({ key: notesGeometry, height: 64 });
+  const notesHeight = comments && notesMeasurement.key === notesGeometry ? notesMeasurement.height : 64;
+  if (notesMeasurement.key !== notesGeometry) setNotesMeasurement({ key: notesGeometry, height: 64 });
+  const [notesFocused, setNotesFocused] = useState(false);
+  const scroll = useRef(null);
+  const cancelNotesFocus = useRef(null);
+  useEffect(() => () => cancelNotesFocus.current?.(), []);
+  const scale = Math.min(Math.max(width / 616, 0.58), 1.05);
   const horizontalInset = width <= 360 ? spacing.md : spacing.lg;
   const pickerChoiceWidth = Math.max(44, (width - 2 * horizontalInset - 4 * spacing.xs) / 5);
   const pills = useMemo(() => findFlavourKeywordPills(comments), [comments]);
@@ -40,11 +54,8 @@ export function SquareMilePreviewScreen({ onBackPress }) {
 
   return <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === "ios" ? "padding" : undefined}>
     <Header title="A1" variant="back" onBackPress={onBackPress} />
-    <View style={[styles.identity, { paddingHorizontal: horizontalInset }]}>
-      <Text style={styles.coffeeTitle}>Example coffee</Text>
-      <Text style={typography.text_secondary_body}>Square Mile</Text>
-    </View>
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset }]}>
+    <AssessmentSampleIdentity appearance="panel" name="Example coffee" process="Square Mile" scale={scale} />
+    <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset }]}>
       {INDICATORS.map((name) => <View style={styles.indicator} key={name}>
         <Text style={styles.indicatorTitle}>{name}</Text>
         <View style={styles.indicatorChoices} accessibilityRole="radiogroup" accessibilityLabel={name}>
@@ -71,11 +82,27 @@ export function SquareMilePreviewScreen({ onBackPress }) {
       </View>
       <View style={styles.notesSection}>
         <Text style={styles.notesLabel}>General comments</Text>
-        <NotesInput value={comments} onChangeText={setComments} placeholder="Add tasting notes…" accessibilityLabel="General comments" style={styles.notesInput} />
-        <KeywordPillRow pills={pills} />
+        <NotesInput value={comments} onChangeText={(text) => {
+          setComments(text);
+          if (!text) setNotesMeasurement({ key: notesGeometry, height: 64 });
+        }} placeholder="Add tasting notes…" accessibilityLabel="General comments"
+          style={{ minHeight: 64, height: notesHeight }}
+          onContentSizeChange={(event) => {
+            const height = event?.nativeEvent?.contentSize?.height;
+            if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) return;
+            const nextHeight = Math.max(64, Math.ceil(height) + 2);
+            setNotesMeasurement((previous) => notesGeometryGeneration.current !== notesGeneration || previous.key !== notesGeometry || previous.height === nextHeight ? previous : { key: notesGeometry, height: nextHeight });
+          }}
+          onFocus={(event) => {
+            setNotesFocused(true);
+            cancelNotesFocus.current?.();
+            cancelNotesFocus.current = focusNotesAboveKeyboard(scroll, event, spacing.md);
+          }}
+          onBlur={() => { setNotesFocused(false); cancelNotesFocus.current?.(); }} />
+        {!notesFocused && <KeywordPillRow pills={pills} />}
       </View>
     </ScrollView>
-    <View style={[styles.footer, { paddingHorizontal: horizontalInset }]}>
+    <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
       <View style={styles.totalRow}><Text style={typography.text_body}>Total score</Text><Text style={typography.text_secondary_metric}>{overall ?? "—"}</Text></View>
       <FullPageButton label="SCAN CUP" disabled accessibilityLabel="Scan cup unavailable in Square Mile draft design preview" style={styles.scanButton} />
     </View>
@@ -85,8 +112,6 @@ export function SquareMilePreviewScreen({ onBackPress }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { paddingTop: spacing.xs },
-  identity: { backgroundColor: colors.panel, paddingVertical: spacing.lg, gap: spacing.xs, borderBottomWidth: 1, borderBottomColor: colors.quietBorder },
-  coffeeTitle: { ...typography.text_screen_title, color: colors.ink },
   overallSection: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.quietBorder, paddingVertical: spacing.md, marginTop: spacing.xs, marginBottom: spacing.lg },
   overallHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   overallButton: { minHeight: 44, minWidth: 44, paddingLeft: spacing.md, flexDirection: "row", alignItems: "center", gap: spacing.sm },
@@ -100,9 +125,8 @@ const styles = StyleSheet.create({
   indicatorTitle: { ...typography.text_section_title, flexShrink: 1 },
   indicatorChoices: { flexDirection: "row", gap: spacing.xs },
   notesSection: { gap: spacing.sm, marginBottom: spacing.lg },
-  notesLabel: { ...typography.text_body, color: colors.inkSoft },
-  notesInput: { ...typography.text_body, minHeight: 130 },
-  footer: { borderTopWidth: 1, borderTopColor: colors.quietBorder, paddingTop: spacing.md, paddingBottom: spacing.lg, gap: spacing.md },
+  notesLabel: { ...typography.text_secondary_body, color: colors.inkSoft },
+  footer: { backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.quietBorder, paddingTop: spacing.sm, gap: spacing.md },
   totalRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   scanButton: { backgroundColor: colors.action },
 });
