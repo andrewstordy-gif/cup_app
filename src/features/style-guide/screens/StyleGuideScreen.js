@@ -19,6 +19,10 @@ import { SessionStatusBadge } from "../components/SessionStatusBadge";
 import { ScoreRow } from "../components/ScoreRow";
 import { makeScores, EMPTY_SCORES, computeScore } from "../components/SampleCard";
 
+const SquareMilePreviewScreen = __DEV__
+  ? require("../../forms/square-mile/SquareMilePreviewScreen").SquareMilePreviewScreen
+  : null;
+
 const TEXT_STYLES = [
   {
     key: "text_screen_title",
@@ -491,6 +495,10 @@ export function StyleGuideScreen({ onBackPress }) {
   const scoreScale = Math.min(Math.max(width / 616, 0.58), 1.05);
   const [subScreen, setSubScreen] = useState(null);
 
+  if (__DEV__ && subScreen === "square-mile-preview") {
+    return <SquareMilePreviewScreen onBackPress={() => setSubScreen(null)} />;
+  }
+
   if (subScreen === "footer-single") {
     return <FooterSingleDemo onBack={() => setSubScreen(null)} />;
   }
@@ -543,6 +551,11 @@ export function StyleGuideScreen({ onBackPress }) {
             Work-in-progress screens for design review.
           </Text>
           <View style={styles.footerLinkList}>
+            {__DEV__ && <FooterLinkRow
+              label="Square Mile — Draft"
+              description="Development-only form design preview."
+              onPress={() => setSubScreen("square-mile-preview")}
+            />}
             <FooterLinkRow
               label="Session — New"
               description="Session screen in New/Draft state."

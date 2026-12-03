@@ -8,6 +8,12 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ---
 
+## [2026-12-03] — Codex PM/Release Manager
+
+- FORM-SQUARE-MILE-001 adds a development-only transient Square Mile draft
+  preview through Style Guide. No production form, saved results or NFC support
+  is added; the existing development client can display the reviewed design.
+
 ## [2026-12-02] — Codex PM/Release Manager
 
 - PERF-DETAILS-READS-001 waits for the current validated Details load and
