@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-03] — Codex PM/Release Manager
 
+- FORM-SQUARE-MILE-002 aligns the draft preview with the approved compact
+  indicator-first design, rectangular choices, collapsed Overall picker and
+  blue scan footer; transient state and scanner isolation remain unchanged.
+
 - FORM-SQUARE-MILE-001 adds a development-only transient Square Mile draft
   preview through Style Guide. No production form, saved results or NFC support
   is added; the existing development client can display the reviewed design.
