@@ -54,6 +54,7 @@ const MENU_ITEMS = [
   { key: "account", label: "Profile", route: "Account" },
   { key: "cupping-sessions", label: "Cupping Sessions", route: "Cupping Session" },
   { key: "cup-settings", label: "Cup Settings", route: "Cup Settings" },
+  ...(__DEV__ ? [{ key: "style-guide", label: "Style Guide", route: "Style Guide" }] : []),
 ];
 
 export function AppNavigator() {
