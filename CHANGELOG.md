@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-03] — Codex PM/Release Manager
 
+- FORM-SQUARE-MILE-003 reuses the shared coffee identity and compact notes
+  styling in the draft preview, including focus-aware pills and canonical CVA
+  footer spacing. Square Mile controls and scanner isolation are preserved.
+
 - FORM-SQUARE-MILE-002 aligns the draft preview with the approved compact
   indicator-first design, rectangular choices, collapsed Overall picker and
   blue scan footer; transient state and scanner isolation remain unchanged.
