@@ -1089,7 +1089,7 @@ secure identifiers + fresh encrypted schema/forward-migration foundation
 
 blind-safe projection and tenant/session authorisation span every branch
 mainland-China reachability and dependency review span every online branch
-the immutable f=1/f=2 form registry gates production NFC writes/bootstrap
+the immutable assigned-form registry and reviewed activation gates control NFC writes/bootstrap
 ```
 
 Recommended sequencing:
@@ -1102,7 +1102,7 @@ Recommended sequencing:
 6. Explicit Share Operation/outbox and idempotent ingestion.
 7. Portal read models, exclusions/audit, history, and exports, followed by end-to-end mainland-China dependency/reachability validation.
 
-Form-specific implementation can proceed only with approved immutable definitions. Release 1 production NDEF coverage is limited to the approved `f=1` SCA CVA and `f=2` SCA Legacy 2004–2023 mappings; every other value remains unsupported.
+Form-specific implementation can proceed only with approved immutable definitions. Sections 2.1 and 10.1 assign `f=1` SCA CVA, `f=2` SCA Legacy 2004–2023 and the additive `f=3` Custom - Square Mile contract. The currently activated app registry still supports f=1/f=2 only: f=3 stays locally unsupported for reading, bootstrap, dispatch, selection and writes until the complete FORM-SQUARE-MILE-006 activation gates pass. Contract allocation alone must not activate an unfinished route or store. After that reviewed activation, production coverage includes the exact f=3 pin as well; every other/locally unsupported value still fails visibly. Historical section14 audit observations describe earlier implementation gaps, not a competing form-allocation authority.
 
 ## 17. Incremental UI consumption
 
