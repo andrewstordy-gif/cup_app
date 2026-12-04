@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-04] — Codex PM/Release Manager
 
+- FORM-SQUARE-MILE-008 keeps Custom sample cards visually consistent before
+  scanning, with the score grid and disclosure available while inactive cards
+  retain unassessed values and cannot read or open a private assessment.
+
 - FORM-SQUARE-MILE-007 keeps Custom sample-card TOTAL on one line and aligned
   with the other score boxes on narrow layouts, without shrinking typography.
 
