@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-04] — Codex PM/Release Manager
 
+- FORM-SQUARE-MILE-004 follow-up re-aligns focused draft notes when actual
+  keyboard/accessory geometry settles, without guessed offsets or shared helper
+  changes. Original iPhone13mini physical acceptance remains open.
+
 - FORM-SQUARE-MILE-004 reclaims preview space while editing comments and bounds
   long notes to the available viewport. Idle appearance and transient values are
   retained; actual phone keyboard/caret verification remains required.

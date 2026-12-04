@@ -6,6 +6,37 @@
 - Exact candidate: `ddda13995db4f066bad73ed5acf945173e8e241a`, branch `codex/square-mile-notes-keyboard`, worktree `/private/tmp/cup-square-mile-keyboard`.
 - Outcome: **PASS for scoped source/logic QA; no demonstrated unresolved source findings. Corrected native keyboard/caret visibility remains NOT TESTED and requires the owner phone check.**
 
+## Reopened after physical failure — 4 December13:22
+
+Owner screenshot `/Users/andrewstordy/Downloads/Screenshot 2026-12-04 at 13.22.21.png` on delivered main `c96bf726c24d51e73a391fafd1080431be4e62d8` shows the full empty64px textbox does not clear the Done accessory. Identity/footer now hide as intended and caret is visible, but the field bottom is clipped. **Physical acceptance FAIL; defect remains OPEN.** Earlier source/logic PASS is historical evidence only and does not approve the follow-up or close the defect.
+
+Reviewer directly viewed this screenshot. KeyboardAvoidingView viewport arithmetic and the shared focus helper's16px offset do not establish full-box clearance above the shared InputAccessoryView. Follow-up must validate the real keyboard/accessory top and whole input bounds, not merely caret or mocked viewport fit. Native simulator reproduction/screenshots are authorised where feasible; exact corrected candidate and native evidence pending. No guessed accessory-padding value is approved merely from this screenshot.
+
+Additional source diagnosis: `App.js` places AppNavigator under React Native SafeAreaView. Installed KeyboardAvoidingView `_relativeKeyboardHeight` uses its local onLayout frame.y/height against window-absolute keyboardFrame.screenY, adjusted only by keyboardVerticalOffset (currently0). An ancestor safe-area origin offset can therefore leave the true window-space ScrollView bottom below the intended keyboard boundary. This is a plausible coordinate-space failure, distinct from an accessory-height assumption. Reviewer notified author/PM to measure local frame versus measureInWindow origin, actual keyboard frame and Done top before selecting the fix; not yet a native-confirmed diagnosis.
+
+### Native baseline narrows cause — follow-up review in progress
+
+Independent native QA baseline evidence at `output/square-mile-keyboard-native/baseline-evidence.md` reports iPhone15Pro/iOS26.2/native build5 and named-main c96bf72 in an isolated direct-screen harness retaining actual SafeAreaView. KAV local y59 and measured window y59 match, so the proposed origin wrapper/offset would be algebraically neutral in this measured setup; that hypothesis is not established and no such change is approved. Reviewer read this evidence and viewed `baseline-clean-focus.png`: full empty64px box clears Done by16pt in this clean baseline. It does not reproduce the owner's13mini failure; mini boot images are not acceptance evidence.
+
+QA observed first keyboard frame screenY517/height335 followed by final accessory-bearing screenY473/height379. The existing focus helper removes its keyboard listener after its first alignment; real ScrollView geometry can change again after that first frame. Author's pending follow-up instead captures the focused target and cancels/re-arms existing alignment on actual ScrollView width/height changes, without a guessed44pt constant, origin wrapper or shared-helper edit. Exact candidate/native after evidence still pending; no new PASS claimed here.
+
+### Exact follow-up source/logic review — 4 December
+
+- Candidate: `68ef4bdbe12e16c23da63ed47052d35e8c0b8228`, baseline `c96bf726c24d51e73a391fafd1080431be4e62d8`.
+- Worktree: `/private/tmp/cup-square-mile-clearance`, branch `codex/square-mile-keyboard-clearance`; clean at review.
+- Frozen screen SHA256: `c593cc1de2d729226f07f2d74871d7089b6906092325fb0ffa2d7582ec420862`.
+- **PASS for this bounded source/logic robustness change; no unresolved source findings. Physical bug resolution remains unverified and task004 is not closed. Native after evidence pending.**
+
+Reviewed the exact25-addition/5-removal single-screen diff. It stores only a small native target snapshot rather than retaining the original synthetic event. Focus aligns through the existing helper; actual ScrollView width/height changes and keyboardDidShow cancel the previous helper and re-arm against current geometry/keyboard metrics. Identical geometry does not re-arm. Offset scrolling does not itself change width/height, so this introduces no source-level layout/scroll feedback loop. The effect's initial alignment function reads only stable refs and fixed spacing; it does not capture obsolete viewport state. Blur and keyboardDidHide clear the target before later idle-layout events can realign; unmount removes both keyboard subscriptions and cancels pending helper work.
+
+No new arbitrary padding, timer, accessory height, origin wrapper or shared helper edit is present. Existing bounded editor height, idle design/chrome, notes contents/measurement guards, descriptor semantics, manual Overall/indicator controls, development-only guard and disabled/no-callback scan remain unchanged.
+
+Independently reran the exact-source scoped harness `/private/tmp/check-square-mile-clearance.cjs`: PASS for400→356 viewport changes, same-geometry no-op, width change, keyboardDidShow after layout, repeated show once per event, no realignment after blur/hide, plus prior bounds/restore/comments/Overall/picker/null-zero/development checks. Exact diff whitespace PASS and clean tree confirmed. Author reports final preview-entry development iOS bundle PASS638modules/6assets; reviewer did not rerun bundling.
+
+This is an event-order robustness correction supported by observed two-stage native geometry, not a reproduced before-fail/after-pass fix. iPhone15Pro clean baseline already passed, owner-size simulator has been blocked by an Open prompt, and owner13mini physical failure remains authoritative. No new native or physical PASS inferred from mocked callbacks. Root/RM must preserve this distinction in delivery wording; exact after screenshots/metrics should be appended when native QA supplies them, and Andrew must recheck the original physical sequence before defect closure.
+
+Native empty-field after evidence: reviewer directly inspected the final `candidate-empty.png` bytes (SHA256 prefix `50c405c41b42de09`,1179×2556px), also preserved byte-identically as `review-candidate-empty-50c405c41b42.png` to avoid stale path-preview caching. On the15Pro/iOS26.2 isolated runtime the full empty rounded box and insertion caret are visible above Done, consistent with QA's input bottom457pt versus final keyboard/accessory top473pt,16pt clearance. This is a tested simulator state PASS, not evidence that the original13mini failure was reproduced or solved. Long notes/repeated-focus results were still pending when this addendum was written;13mini simulator not tested due its Open prompt. Reviewer did not operate the simulator.
+
 ## Source and physical failure diagnosis
 
 Viewed owner iPhone13mini screenshot `/Users/andrewstordy/Downloads/Screenshot 2026-12-04 at 12.52.03.png` and read actual preview plus shared `focusNotesAboveKeyboard` implementation. The screenshot shows the comments field mostly clipped behind the identity area, while Total score and the Scan button consume the small viewport above the Done accessory/keyboard.
