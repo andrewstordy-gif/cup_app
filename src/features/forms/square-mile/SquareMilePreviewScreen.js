@@ -3,7 +3,6 @@ import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleS
 import { TypographyAuditText as Text } from "../../../components/ui/TypographyAuditText";
 import { Header } from "../../../components/ui/Header";
 import { NotesInput } from "../../../components/ui/NotesInput";
-import { AppIcon } from "../../../components/ui/AppIcon";
 import { full_page_button as FullPageButton } from "../../../components/ui/full_page_button";
 import { colors } from "../../../theme/colors";
 import { spacing } from "../../../theme/spacing";
@@ -14,25 +13,28 @@ import { AssessmentSampleIdentity } from "../../cupping/components/AssessmentSam
 import { alignPreviewNotesBox } from "./alignPreviewNotesBox";
 
 const INDICATORS = ["Sweetness", "Acidity", "Mouthfeel", "Aftertaste", "Structure", "Cooling"];
-const INDICATOR_VALUES = [-1, 0, 1];
-const OVERALL_VALUES = Array.from({ length: 14 }, (_, index) => index + 1);
-
-function Choice({ label, selected, onPress, accessibilityLabel, style }) {
-  return <Pressable
-    accessibilityRole="radio"
-    accessibilityLabel={accessibilityLabel}
-    accessibilityState={{ selected }}
-    onPress={onPress}
-    style={({ pressed }) => [styles.choice, style, selected && styles.selectedChoice, pressed && styles.pressed]}
-  ><Text style={[styles.choiceText, selected && styles.selectedText]}>{label}</Text></Pressable>;
+function ScoreStepper({ name, value, min, max, onStep }) {
+  const display = value == null ? "—" : value > 0 && name !== "Overall" ? `+${value}` : String(value).replace("-", "−");
+  return <View style={styles.stepper}>
+    {[-1, 0, 1].map((delta) => {
+      if (delta === 0) return <View key="value" style={[styles.stepBox, styles.stepValue]}>
+        <Text style={typography.text_body} accessibilityLabel={`${name} score ${display}`} accessibilityLiveRegion="polite">{display}</Text>
+      </View>;
+      const disabled = value != null && (delta < 0 ? value <= min : value >= max);
+      return <Pressable key={delta} accessibilityRole="button" accessibilityLabel={`${delta < 0 ? "Decrease" : "Increase"} ${name}`}
+        accessibilityState={{ disabled }} disabled={disabled} onPress={() => onStep(delta)}
+        style={({ pressed }) => [styles.stepBox, disabled && styles.stepDisabled, pressed && !disabled && styles.pressed]}>
+        <Text style={typography.text_body}>{delta < 0 ? "−" : "+"}</Text>
+      </Pressable>;
+    })}
+  </View>;
 }
 
 // Draft design only: no response identity, persistence, scoring engine or NFC dependency.
 export function SquareMilePreviewScreen({ onBackPress }) {
   const [overall, setOverall] = useState(null);
-  const [indicators, setIndicators] = useState({});
+  const [indicators, setIndicators] = useState(() => Object.fromEntries(INDICATORS.map((name) => [name, 0])));
   const [comments, setComments] = useState("");
-  const [pickerOpen, setPickerOpen] = useState(false);
   const { width, fontScale } = useWindowDimensions();
   const notesGeometry = JSON.stringify([width, fontScale]);
   const notesGeometryGeneration = useRef({ key: notesGeometry });
@@ -71,7 +73,6 @@ export function SquareMilePreviewScreen({ onBackPress }) {
   }, []);
   const scale = Math.min(Math.max(width / 616, 0.58), 1.05);
   const horizontalInset = width <= 360 ? spacing.md : spacing.lg;
-  const pickerChoiceWidth = Math.max(44, (width - 2 * horizontalInset - 4 * spacing.xs) / 5);
   const pills = useMemo(() => findFlavourKeywordPills(comments), [comments]);
   // While editing, leave room for the label and bottom breathing space; the
   // shared multiline TextInput scrolls its caret inside this bounded editor.
@@ -99,27 +100,13 @@ export function SquareMilePreviewScreen({ onBackPress }) {
       contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset, paddingBottom: notesFocused ? (notesViewport?.overlap || 0) + spacing.md : 0 }]}>
       {INDICATORS.map((name) => <View style={styles.indicator} key={name}>
         <Text style={styles.indicatorTitle}>{name}</Text>
-        <View style={styles.indicatorChoices} accessibilityRole="radiogroup" accessibilityLabel={name}>
-          {INDICATOR_VALUES.map((value) => <Choice key={value} label={value === 1 ? "+1" : value === -1 ? "−1" : "0"}
-            selected={indicators[name] === value} accessibilityLabel={`${name} ${value}`}
-            onPress={() => setIndicators((current) => ({ ...current, [name]: current[name] === value ? null : value }))} />)}
-        </View>
+        <ScoreStepper name={name} value={indicators[name]} min={-1} max={1}
+          onStep={(delta) => setIndicators((current) => ({ ...current, [name]: Math.max(-1, Math.min(1, current[name] + delta)) }))} />
       </View>)}
-      <View style={styles.overallSection}>
-        <View style={styles.overallHeading}>
-          <Text style={typography.text_section_title}>Overall</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={`Overall score ${overall ?? "not selected"}, choose score`}
-            accessibilityState={{ expanded: pickerOpen }} onPress={() => setPickerOpen((current) => !current)}
-            style={({ pressed }) => [styles.overallButton, pressed && styles.pressed]}>
-            <Text style={typography.text_secondary_metric}>{overall ?? "—"}</Text>
-            <AppIcon name={pickerOpen ? "chevron-up" : "chevron-down"} role="icon_compact" color={colors.inkSoft} />
-          </Pressable>
-        </View>
-        {pickerOpen && <View style={styles.overallChoices} accessibilityRole="radiogroup" accessibilityLabel="Overall score, provisional whole-number choices">
-          {OVERALL_VALUES.map((value) => <Choice key={value} label={value} selected={overall === value}
-            style={{ width: pickerChoiceWidth }} accessibilityLabel={`Overall ${value}`}
-            onPress={() => { setOverall(value); setPickerOpen(false); }} />)}
-        </View>}
+      <View style={[styles.indicator, styles.overallSection]}>
+        <Text style={typography.text_section_title}>Overall</Text>
+        <ScoreStepper name="Overall" value={overall} min={1} max={14}
+          onStep={(delta) => setOverall((current) => current == null ? (delta < 0 ? 7 : 8) : Math.max(1, Math.min(14, current + delta)))} />
       </View>
       <View style={styles.notesSection}>
         <Text style={styles.notesLabel} onLayout={(event) => setNotesLabelHeight(event.nativeEvent.layout.height)}>General comments</Text>
@@ -157,17 +144,13 @@ const styles = StyleSheet.create({
   formScroll: { flex: 1 },
   content: { paddingTop: spacing.xs },
   overallSection: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.quietBorder, paddingVertical: spacing.md, marginTop: spacing.xs, marginBottom: spacing.lg },
-  overallHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  overallButton: { minHeight: 44, minWidth: 44, paddingLeft: spacing.md, flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  overallChoices: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs, marginTop: spacing.md },
-  choice: { minWidth: 44, minHeight: 44, borderRadius: 8, borderWidth: 1, borderColor: colors.quietBorder, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface },
-  choiceText: { ...typography.text_body },
-  selectedChoice: { backgroundColor: colors.ink, borderColor: colors.ink },
-  selectedText: { color: colors.surface },
+  stepper: { flexDirection: "row", gap: spacing.xs },
+  stepBox: { width: 44, minHeight: 44, borderRadius: 8, borderWidth: 1, borderColor: colors.quietBorder, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface },
+  stepValue: { backgroundColor: colors.input },
+  stepDisabled: { opacity: 0.35 },
   pressed: { opacity: 0.88 },
   indicator: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: spacing.sm, paddingVertical: spacing.sm },
   indicatorTitle: { ...typography.text_section_title, flexShrink: 1 },
-  indicatorChoices: { flexDirection: "row", gap: spacing.xs },
   notesSection: { gap: spacing.sm, marginBottom: spacing.lg },
   notesLabel: { ...typography.text_secondary_body, color: colors.inkSoft },
   footer: { backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.quietBorder, paddingTop: spacing.sm, gap: spacing.md },
