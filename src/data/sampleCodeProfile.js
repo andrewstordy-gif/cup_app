@@ -8,7 +8,7 @@ const fail = () => { throw new Error('Unsupported or damaged sample-code assignm
 const KEYS = ['n','p','y','i','z','m','f','e','t','d','u'];
 function validateMetadata(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(k => !KEYS.includes(k)) || KEYS.filter(k=>k!=='i').some(k=>!Object.hasOwn(value,k))) fail();
-  if (!validCode(value.z) || !validSession(value.u) || !Number.isInteger(value.y) || value.y<1 || value.y>8 || ![1,2].includes(value.f) || !['b','o'].includes(value.m) || value.f===2&&value.m!=='o') fail();
+  if (!validCode(value.z) || !validSession(value.u) || !Number.isInteger(value.y) || value.y<1 || value.y>8 || ![1,2,3].includes(value.f) || !['b','o'].includes(value.m) || value.f===2&&value.m!=='o') fail();
   if (!['n','e'].every(k=>typeof value[k]==='string'&&value[k].length>0&&value[k]===value[k].trim()) || !Number.isInteger(value.p)||value.p<1||value.p>23||!Number.isInteger(value.t)||value.t<1||value.t>7) fail();
   if (!Number.isSafeInteger(value.d)||value.d<0||value.d>991231 || Object.hasOwn(value,'i')&&(!Number.isSafeInteger(value.i)||value.i<1)) fail();
   const year=2000+Math.floor(value.d/10000),month=Math.floor(value.d/100)%100,day=value.d%100,date=new Date(Date.UTC(year,month-1,day));

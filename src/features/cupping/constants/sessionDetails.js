@@ -62,6 +62,7 @@ export const CUPPING_MODE_OPTIONS = [
 export const CUPPING_FORM_OPTIONS = [
   { key: 1, label: "SCA CVA — Affective Assessment" },
   { key: 2, label: "SCA Legacy (2004–2023)" },
+  { key: 3, label: "Custom - Square Mile" },
 ];
 
 export const PENDING_CONFLICT_ERROR = "PENDING_CUP_CONFLICT";
