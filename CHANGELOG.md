@@ -8,6 +8,12 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ---
 
+## [2026-12-04] — Codex PM/Release Manager
+
+- FORM-SQUARE-MILE-004 reclaims preview space while editing comments and bounds
+  long notes to the available viewport. Idle appearance and transient values are
+  retained; actual phone keyboard/caret verification remains required.
+
 ## [2026-12-03] — Codex PM/Release Manager
 
 - FORM-SQUARE-MILE-003 reuses the shared coffee identity and compact notes
