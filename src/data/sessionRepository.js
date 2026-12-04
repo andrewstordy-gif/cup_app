@@ -304,7 +304,8 @@ async function lockSnapshotWithDb(db, sessionId, actor, removal = false) {
   if (setup.status !== 'new' || !setup.samples.length ||
       !isActiveFormPin(setup, setup.cuppingForm) || ![1,2,3].includes(setup.cuppingForm) ||
       setup.cuppingMode != null && !['open', 'blind'].includes(setup.cuppingMode) ||
-      setup.cuppingForm === 2 && setup.cuppingMode !== 'open') throw new Error('Save a verified draft before locking this session.');
+      setup.cuppingForm === 2 && setup.cuppingMode !== 'open' ||
+      setup.cuppingForm === 3 && (!['open','blind'].includes(setup.cuppingMode) || setup.samples.some(sample=>sample.cuppingMode!==setup.cuppingMode))) throw new Error('Save a verified draft before locking this session.');
   const issuer = await db.getFirstAsync('SELECT actor_id,incarnation,profile FROM sample_code_issuers WHERE session_id=?', [sessionId]);
   if (issuer?.actor_id !== actor || issuer.profile !== 103 || !issuer.incarnation) throw new Error('Session verification is unavailable.');
   const members = [];
