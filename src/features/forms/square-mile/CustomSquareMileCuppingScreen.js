@@ -141,7 +141,7 @@ export function CustomSquareMileCuppingScreen({ sessionId, sampleId, sampleCode,
 
   if (!loaded?.response) return <View style={styles.screen}><Header title={sampleCode} variant="back" onBackPress={back} />{loaded?.loading && <ActivityIndicator color={colors.ink} />}</View>;
   return <CustomSquareMileFormView key={`${sessionId}:${sampleId}:${loaded.token.actor}:${loaded.token.loadKey}`}
-    sampleCode={sampleCode} permittedIdentity={loaded.saved?.identity?.visible === true ? { name: loaded.saved.identity.name, process: getProcessLabel(loaded.saved.identity.process) } : null}
+    sampleCode={sampleCode} permittedIdentity={!loaded.failed && loaded.saved?.identity?.visible === true ? { name: loaded.saved.identity.name, process: getProcessLabel(loaded.saved.identity.process) } : null}
     response={loaded.response} recordedDescriptors={loaded.pending ? undefined : loaded.saved.descriptors} onResponseChange={edit} onBackPress={back} onPrimaryPress={primary}
     primaryLabel={loaded.pending ? 'SAVE' : 'SCAN CUP'} primaryDisabled={loaded.failed || loaded.pending && !writable(loaded.saved)} primaryBusy={loaded.busy}
     readOnly={loaded.failed || !writable(loaded.saved)} />;
