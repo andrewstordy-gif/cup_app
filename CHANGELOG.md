@@ -10,6 +10,10 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-04] — Codex PM/Release Manager
 
+- FORM-SQUARE-MILE-004 measures the entire draft comments box against the
+  keyboard and scroll viewport, with bounded alignment and measured scroll range.
+  Original iPhone13mini physical acceptance remains open.
+
 - FORM-SQUARE-MILE-004 follow-up re-aligns focused draft notes when actual
   keyboard/accessory geometry settles, without guessed offsets or shared helper
   changes. Original iPhone13mini physical acceptance remains open.

@@ -11,7 +11,7 @@ import { typography } from "../../../theme/typography";
 import { findFlavourKeywordPills } from "../../cupping/data/flavourKeywords";
 import { KeywordPillRow } from "../../cupping/components/KeywordPillRow";
 import { AssessmentSampleIdentity } from "../../cupping/components/AssessmentSampleIdentity";
-import { focusNotesAboveKeyboard } from "../../cupping/components/focusNotesAboveKeyboard";
+import { alignPreviewNotesBox } from "./alignPreviewNotesBox";
 
 const INDICATORS = ["Sweetness", "Acidity", "Mouthfeel", "Aftertaste", "Structure", "Cooling"];
 const INDICATOR_VALUES = [-1, 0, 1];
@@ -44,7 +44,10 @@ export function SquareMilePreviewScreen({ onBackPress }) {
   const [notesFocused, setNotesFocused] = useState(false);
   const [viewportHeight, setViewportHeight] = useState(0);
   const [notesLabelHeight, setNotesLabelHeight] = useState(24);
+  const [notesViewport, setNotesViewport] = useState(null);
   const scroll = useRef(null);
+  const notesBox = useRef(null);
+  const scrollOffset = useRef(0);
   const cancelNotesFocus = useRef(null);
   const notesFocusTarget = useRef(null);
   const scrollGeometry = useRef(null);
@@ -52,7 +55,8 @@ export function SquareMilePreviewScreen({ onBackPress }) {
   const alignFocusedNotes = () => {
     if (!notesFocusTarget.current) return;
     cancelNotesFocus.current?.();
-    cancelNotesFocus.current = focusNotesAboveKeyboard(scroll, notesFocusTarget.current, spacing.md);
+    cancelNotesFocus.current = alignPreviewNotesBox({ scroll, box: notesBox, offset: scrollOffset, clearance: spacing.md,
+      onViewport: (next) => setNotesViewport((previous) => previous?.height === next.height && previous?.overlap === next.overlap ? previous : next) });
   };
   useEffect(() => {
     if (!__DEV__) return undefined;
@@ -60,6 +64,7 @@ export function SquareMilePreviewScreen({ onBackPress }) {
     const subscription = Keyboard.addListener("keyboardDidHide", () => {
       notesFocusTarget.current = null;
       setNotesFocused(false);
+      setNotesViewport(null);
       cancelNotesFocus.current?.();
     });
     return () => { shownSubscription.remove(); subscription.remove(); cancelNotesFocus.current?.(); };
@@ -70,7 +75,7 @@ export function SquareMilePreviewScreen({ onBackPress }) {
   const pills = useMemo(() => findFlavourKeywordPills(comments), [comments]);
   // While editing, leave room for the label and bottom breathing space; the
   // shared multiline TextInput scrolls its caret inside this bounded editor.
-  const editingHeight = Math.max(64, viewportHeight - notesLabelHeight - spacing.sm - spacing.lg);
+  const editingHeight = Math.max(64, Math.min(viewportHeight, notesViewport?.height ?? viewportHeight) - notesLabelHeight - spacing.sm - spacing.lg);
   const visibleNotesHeight = notesFocused ? Math.min(notesHeight, editingHeight) : notesHeight;
 
   if (!__DEV__) return null;
@@ -79,6 +84,7 @@ export function SquareMilePreviewScreen({ onBackPress }) {
     <Header title="A1" variant="back" onBackPress={onBackPress} />
     {!notesFocused && <AssessmentSampleIdentity appearance="panel" name="Example coffee" process="Square Mile" scale={scale} />}
     <ScrollView ref={scroll} style={styles.formScroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets={false}
+      onScroll={(event) => { scrollOffset.current = event.nativeEvent.contentOffset.y; }} scrollEventThrottle={16}
       onLayout={(event) => {
         const { width: viewportWidth, height } = event.nativeEvent.layout;
         setViewportHeight(height);
@@ -90,7 +96,7 @@ export function SquareMilePreviewScreen({ onBackPress }) {
           alignFocusedNotes();
         }
       }}
-      contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset }]}>
+      contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset, paddingBottom: notesFocused ? (notesViewport?.overlap || 0) + spacing.md : 0 }]}>
       {INDICATORS.map((name) => <View style={styles.indicator} key={name}>
         <Text style={styles.indicatorTitle}>{name}</Text>
         <View style={styles.indicatorChoices} accessibilityRole="radiogroup" accessibilityLabel={name}>
@@ -117,6 +123,7 @@ export function SquareMilePreviewScreen({ onBackPress }) {
       </View>
       <View style={styles.notesSection}>
         <Text style={styles.notesLabel} onLayout={(event) => setNotesLabelHeight(event.nativeEvent.layout.height)}>General comments</Text>
+        <View ref={notesBox} collapsable={false} onLayout={alignFocusedNotes}>
         <NotesInput value={comments} onChangeText={(text) => {
           setComments(text);
           if (!text) setNotesMeasurement({ key: notesGeometry, height: 64 });
@@ -133,7 +140,8 @@ export function SquareMilePreviewScreen({ onBackPress }) {
             notesFocusTarget.current = { nativeEvent: { target: event?.nativeEvent?.target } };
             alignFocusedNotes();
           }}
-          onBlur={() => { notesFocusTarget.current = null; setNotesFocused(false); cancelNotesFocus.current?.(); }} />
+          onBlur={() => { notesFocusTarget.current = null; setNotesFocused(false); setNotesViewport(null); cancelNotesFocus.current?.(); }} />
+        </View>
         {!notesFocused && <KeywordPillRow pills={pills} />}
       </View>
     </ScrollView>
