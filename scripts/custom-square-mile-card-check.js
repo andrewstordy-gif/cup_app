@@ -10,17 +10,32 @@ function harness(){let slots=[],index=0,effects=[],cleanups=[];const react={crea
  return{render(props){index=0;return moduleCard.exports.CustomSquareMileSampleCard(props);},async effects(){const pending=effects;effects=[];pending.forEach(effect=>effect());await new Promise(resolve=>setImmediate(resolve));}};
 }
 const find=(node,predicate)=>!node||typeof node!=='object'?null:predicate(node)?node:Object.values(node).flatMap(value=>Array.isArray(value)?value:[value]).map(child=>find(child,predicate)).find(Boolean);
+const collect=(node,predicate)=>!node||typeof node!=='object'?[]:[...(predicate(node)?[node]:[]),...Object.values(node).flatMap(value=>Array.isArray(value)?value:[value]).flatMap(child=>collect(child,predicate))];
 async function main(){
  let reads=0;const reader=async()=>{reads++;return{response:{indicators:{sweetness:0,acidity:1,mouthfeel:-1,aftertaste:0,structure:0,cooling:0},overall:8,general_comments:''},complete:true,result:{display_score:'8'},descriptors:[{keyword:'historic',label:'Recorded pill',colour:'#ffffff',sourceField:'general_comments'}]};};
  for(const inactive of [false,true]){const h=harness(),props={sample:{...sample,tastingActive:inactive?false:undefined},index:0,formPin:{...pin},sessionId:null,inactive,defaultExpanded:true,readSavedAssessment:reader};const tree=h.render(props);await h.effects();assert.equal(reads,0,'preparation and inactive cards do not call active-only getter');const text=JSON.stringify(tree);if(!inactive){assert(text.includes('General comments'));assert(text.includes('No notes saved yet.'));}else assert(text.includes('Scan cup to include in your tasting'));}
+ // Inactive cards share the same presentation, but never the assessment reader.
+ let opened=0,removed=0;const inactiveHarness=harness(),inactiveProps={sample:{...sample,tastingActive:true},index:0,formPin:{...pin},sessionId:'customopen0001',inactive:true,readSavedAssessment:reader,onPress:()=>opened++,onRemove:()=>removed++,showRemove:true,canRemove:true};
+ let inactiveTree=inactiveHarness.render(inactiveProps);await inactiveHarness.effects();
+ const inactiveColumns=collect(inactiveTree,node=>node.props?.accessible===true);assert.equal(inactiveColumns.length,7);assert(inactiveColumns.every(node=>node.props.accessibilityLabel.endsWith('not assessed')));
+ const inactiveHeader=find(inactiveTree,node=>node.type==='Pressable'&&node.props.accessibilityLabel?.startsWith('Custom - Square Mile sample'));
+ assert.equal(inactiveHeader.props.disabled,true);assert.equal(inactiveHeader.props.onPress,undefined);assert(inactiveHeader.props.accessibilityLabel.includes('Scan cup to include in your tasting'));
+ const inactiveScores=find(inactiveTree,node=>node.type==='Pressable'&&node.children?.some(child=>child?.type==='ScrollView'));assert.equal(inactiveScores.props.disabled,true);assert.equal(inactiveScores.props.onPress,undefined);
+ assert(find(inactiveTree,node=>node.type==='Text'&&node.children[0]==='Scan to taste'));assert.equal(find(inactiveTree,node=>node.type==='IconButton'),undefined,'inactive removal policy unchanged');
+ const expand=find(inactiveTree,node=>node.props?.accessibilityLabel==='Expand sample A1');assert(expand);expand.props.onPress();inactiveTree=inactiveHarness.render(inactiveProps);await inactiveHarness.effects();
+ assert(JSON.stringify(inactiveTree).includes('General comments'));assert(JSON.stringify(inactiveTree).includes('No notes saved yet.'));assert.equal(find(inactiveTree,node=>node.type==='KeywordPillRow').props.pills.length,0);assert.equal(reads,0,'inactive with otherwise-valid active reader context never fetches');assert.equal(opened,0);assert.equal(removed,0);
+ find(inactiveTree,node=>node.props?.accessibilityLabel==='Collapse sample A1').props.onPress();inactiveTree=inactiveHarness.render(inactiveProps);assert(!JSON.stringify(inactiveTree).includes('General comments'),'arrow toggles presentation only');
  const h=harness(),props={sample:{...sample,tastingActive:true},index:0,formPin:{...pin},sessionId:'customopen0001',status:{customSquareMile:true},refreshKey:1,defaultExpanded:true,readSavedAssessment:reader};h.render(props);await h.effects();let tree=h.render(props),text=JSON.stringify(tree);assert.equal(reads,1);assert(text.includes('No notes saved yet.'));assert(text.includes('Total score'));assert(!text.includes('8.00'));assert(!text.includes('Defect'));assert(!text.includes('Fragrance'));
  const pills=find(tree,node=>node.type==='KeywordPillRow');assert.equal(pills.props.pills[0].label,'Recorded pill','use committed recorded descriptors, not re-extraction');
+ // A retained active snapshot must be inaccessible synchronously when inactive,
+ // including before effect cleanup and after an old active read resolves late.
+ const beforeInactiveReads=reads;const greyProps={...props,inactive:true};tree=h.render(greyProps);let grey=JSON.stringify(tree);assert(!grey.includes('Recorded pill'));assert(!grey.includes('display_score'));assert(collect(tree,node=>node.props?.accessible===true).every(node=>node.props.accessibilityLabel.endsWith('not assessed')));await h.effects();assert.equal(reads,beforeInactiveReads);
+ const lateHarness=harness();let release;const lateReader=()=>{reads++;return new Promise(resolve=>release=resolve)};const lateProps={...props,readSavedAssessment:lateReader};lateHarness.render(lateProps);await lateHarness.effects();lateHarness.render({...lateProps,inactive:true});release({response:{indicators:{sweetness:1},general_comments:'PRIVATE LATE NOTES'},complete:true,result:{display_score:'14'},descriptors:[{label:'PRIVATE LATE PILL'}]});await new Promise(resolve=>setImmediate(resolve));const lateGrey=JSON.stringify(lateHarness.render({...lateProps,inactive:true}));assert(!lateGrey.includes('PRIVATE LATE'));await lateHarness.effects();
  const changed={...props,sample:{...props.sample,id:'other',sampleCode:'A2'}};tree=h.render(changed);assert(!JSON.stringify(tree).includes('Recorded pill'),'old sample source withheld during new load');
  // Native leaves are modeled: validate logical space for unscaled caption
  // typography and a shared single-line caption row, not glyph raster metrics.
- const collect=(node,predicate)=>!node||typeof node!=='object'?[]:[...(predicate(node)?[node]:[]),...Object.values(node).flatMap(value=>Array.isArray(value)?value:[value]).flatMap(child=>collect(child,predicate))];
- for(const scale of [0.58,1,1.05])for(const fontScale of [1,2]){
-  const layout=h.render({...props,scale,fontScale}),columns=collect(layout,node=>node.props?.accessible===true);
+ for(const inactive of [false,true])for(const scale of [0.58,1,1.05])for(const fontScale of [1,2]){
+  const layout=h.render({...props,inactive,scale,fontScale}),columns=collect(layout,node=>node.props?.accessible===true);
   assert.equal(columns.length,7,'all six indicators and Total remain');
   const total=columns.find(node=>node.props.accessibilityLabel.startsWith('Total score:'));
   assert(total.props.style.width>=64*fontScale,'TOTAL reserves unscaled logical caption width even on narrow phones');
