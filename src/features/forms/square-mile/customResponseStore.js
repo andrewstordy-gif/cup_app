@@ -2,6 +2,7 @@
 // repair, nested transaction, progress change or network operation belongs here.
 const { PROFILE, resolvePinnedForm, validateResponse, scoreResponse } = require('../contract');
 const { canonicalize, sha256 } = require('../contract/canonical');
+const { validSession } = require('../../../data/sampleCodeProfile');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const HASH = /^[0-9a-f]{64}$/;
 const PIN = Object.freeze({ form_key: 'custom_square_mile_cupapp', form_version: '1.0.0', form_hash: '7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff' });
@@ -48,7 +49,7 @@ function parse(text, error) {
 }
 function scopeOf(command) {
   const { sessionId, sampleId, actor, capability } = command || {};
-  if (![sessionId, sampleId, actor].every(value => typeof value === 'string' && UUID.test(value))) fail('invalid_scope');
+  if (!validSession(sessionId) || ![sampleId, actor].every(value => typeof value === 'string' && UUID.test(value))) fail('invalid_scope');
   if (!capability || !Array.isArray(capability.registry) || typeof capability.authorize !== 'function') fail('authorization_required');
   return { sessionId, sampleId, actor, capability: { registry: capability.registry, authorize: capability.authorize.bind(capability) } };
 }

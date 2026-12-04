@@ -11,7 +11,7 @@ const plainRows = value => value == null ? value : JSON.parse(JSON.stringify(val
 const root = path.resolve(__dirname, '..');
 const rowsSql = "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT GLOB 'sqlite_*' ORDER BY type,name";
 const id = n => `${n.toString(16).padStart(8,'0')}-1111-4111-8111-111111111111`;
-const S=id(1), M=id(2), A=id(3), B=id(4), time='2026-12-04T10:00:00.000Z';
+const S='nfzyy8y0pqizn6', M=id(2), A=id(3), B=id(4), time='2026-12-04T10:00:00.000Z';
 const pin={form_key:'custom_square_mile_cupapp',form_version:'1.0.0',form_hash:'7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff'};
 const registry=[...forms.REGISTRY,{profile:forms.PROFILE,f:3,...pin}];
 const defaults=()=>({indicators:{sweetness:0,acidity:0,mouthfeel:0,aftertaste:0,structure:0,cooling:0},overall:null,general_comments:''});
@@ -65,6 +65,7 @@ async function storageChecks(env){
  async function command(response){const state=await read(),draft=await recovery();return {...scope,response,expectedRevision:state.revision,expectedIdentity:pin,expectedCupCount:state.n,expectedFingerprint:state.savedFingerprint,expectedTastingContextToken:state.contextToken,expectedRemovalGeneration:state.removalGeneration,expectedRecoveryRowToken:draft.rowToken,expectedDraftRevision:draft.draftRevision};}
  let counter=100;const save=cmd=>env.txn(db=>store.saveWithDb(db,cmd,()=>id(counter++),()=>[]));const draft=cmd=>env.txn(db=>store.writeRecoveryWithDb(db,cmd));const discard=cmd=>env.txn(db=>store.discardRecoveryWithDb(db,cmd));
  const initial=snapshot(env.native);await assert.rejects(env.txn(db=>store.readWithDb(db,{...scope,capability:null})),/authorization_required/);
+ await assert.rejects(env.txn(db=>store.readWithDb(db,{...scope,sessionId:id(1)})),/invalid_scope/);
  allowed=false;await assert.rejects(read(),/authorization_denied/);allowed=true;actor=B;await assert.rejects(read(),/authorization_denied/);actor=A;assert.equal(snapshot(env.native),initial);
  assert.equal((await read()).revision,0);assert.equal((await read()).response,null);
  assert.equal((await save(await command(defaults()))).noChange,true);assert.equal((await draft(await command(defaults()))).noChange,true);assert.equal(snapshot(env.native),initial,'untouched zero defaults create no source/owner/progress/recovery');
