@@ -1,5 +1,9 @@
 # FORM-SQUARE-MILE-006 — Add Custom - Square Mile to real sessions
 
+## Owner remote publication and phone delivery authorization — 4 December
+
+Andrew explicitly authorises: “Yes, please push Custom - Square Mile to the private Cup App repository, merge it after the checks pass, and load it onto my phone.” PM relayed and recorded this exact statement. This resolves the later automatic publishing hold for the reviewed scoped006 source/release payload to existing private andrewstordy-gif/cup_app. Fresh remote main remains005cb03; source/contracts/tests are unchanged from prospectively validated770990a/4fa4a33. Earlier publishing rejection is retained as history, no workaround or waiver. Resume protected PR/exact-head merge and mandatory distinct exact-post17checks/full-App bundle; PM alone performs phone delivery. No unrelated private data or TestFlight publication authorised.
+
 ## Binding review HOLD — uncertain Save stale identity
 
 Architecture reviewer reproduced P1 on isolated91c4b15/af2ee11 actualwrapper+SQLite: edit completed Blind source, Save commits/re-hides DB, generic acknowledgement/read error leaves old revealed UIidentity visible because only specific error strings clear it. Binding QA PASS is historical/limited, not finalapproval. UIauthor correcting conservative permittedidentityhide for every failedmutation/uncertainack and actor verification before retaining privateUI onerror, with real commit-then-genericthrow regression. No main/runtime/phone exposure. Final integration holds wrapper/registry activation until corrected independent review; other isolated source preparation continues.
