@@ -6,6 +6,7 @@ import { SCHEMA as DRAFT_REMOVAL_SCHEMA } from './pendingDraftRemovalStore';
 import { SCHEMA as REASSIGNMENT_SCHEMA } from './pendingCupReassignmentStore';
 import { SCHEMA as DIRECT_REASSIGNMENT_SCHEMA } from './directCupReassignmentStore';
 import {MARKER_DDL,recognize,validate,upgrade} from './integratedSessionSchema';
+import { SCHEMA as CUSTOM_RESPONSE_SCHEMA } from '../features/forms/square-mile/customResponseStore';
 
 const DATABASE_NAME = "cup_sessions_v1.db";
 
@@ -532,7 +533,8 @@ async function prepareSchema(db) {
   );`);
   await db.execAsync(REASSIGNMENT_SCHEMA);
   await db.execAsync(DIRECT_REASSIGNMENT_SCHEMA);
-  await db.execAsync('PRAGMA user_version=8;');
+  await db.execAsync(CUSTOM_RESPONSE_SCHEMA);
+  await db.execAsync('PRAGMA user_version=9;');
 }
 
 async function runMigrations(db) {
@@ -551,9 +553,9 @@ async function runMigrations(db) {
       if(!recognized){
         await prepareSchema(handle);
         await validate(handle,{initialized:false});
-        await handle.runAsync('INSERT INTO cup_session_store_schema VALUES(4)');
+        await handle.runAsync('INSERT INTO cup_session_store_schema VALUES(5)');
         await validate(handle);
-      }else if(recognized<4)await upgrade(handle,recognized);
+      }else if(recognized<5)await upgrade(handle,recognized);
     });
     isMigrated = true;
   })().catch(error => { migrationPromise = null; throw error; });
