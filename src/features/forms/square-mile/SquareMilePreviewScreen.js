@@ -46,13 +46,23 @@ export function SquareMilePreviewScreen({ onBackPress }) {
   const [notesLabelHeight, setNotesLabelHeight] = useState(24);
   const scroll = useRef(null);
   const cancelNotesFocus = useRef(null);
+  const notesFocusTarget = useRef(null);
+  const scrollGeometry = useRef(null);
+
+  const alignFocusedNotes = () => {
+    if (!notesFocusTarget.current) return;
+    cancelNotesFocus.current?.();
+    cancelNotesFocus.current = focusNotesAboveKeyboard(scroll, notesFocusTarget.current, spacing.md);
+  };
   useEffect(() => {
     if (!__DEV__) return undefined;
+    const shownSubscription = Keyboard.addListener("keyboardDidShow", alignFocusedNotes);
     const subscription = Keyboard.addListener("keyboardDidHide", () => {
+      notesFocusTarget.current = null;
       setNotesFocused(false);
       cancelNotesFocus.current?.();
     });
-    return () => { subscription.remove(); cancelNotesFocus.current?.(); };
+    return () => { shownSubscription.remove(); subscription.remove(); cancelNotesFocus.current?.(); };
   }, []);
   const scale = Math.min(Math.max(width / 616, 0.58), 1.05);
   const horizontalInset = width <= 360 ? spacing.md : spacing.lg;
@@ -69,7 +79,17 @@ export function SquareMilePreviewScreen({ onBackPress }) {
     <Header title="A1" variant="back" onBackPress={onBackPress} />
     {!notesFocused && <AssessmentSampleIdentity appearance="panel" name="Example coffee" process="Square Mile" scale={scale} />}
     <ScrollView ref={scroll} style={styles.formScroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets={false}
-      onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
+      onLayout={(event) => {
+        const { width: viewportWidth, height } = event.nativeEvent.layout;
+        setViewportHeight(height);
+        const geometry = `${viewportWidth}:${height}`;
+        if (scrollGeometry.current !== geometry) {
+          scrollGeometry.current = geometry;
+          // The accessory can resize the viewport after the first keyboard
+          // event. Align against that final geometry too, not only first focus.
+          alignFocusedNotes();
+        }
+      }}
       contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset }]}>
       {INDICATORS.map((name) => <View style={styles.indicator} key={name}>
         <Text style={styles.indicatorTitle}>{name}</Text>
@@ -110,10 +130,10 @@ export function SquareMilePreviewScreen({ onBackPress }) {
           }}
           onFocus={(event) => {
             setNotesFocused(true);
-            cancelNotesFocus.current?.();
-            cancelNotesFocus.current = focusNotesAboveKeyboard(scroll, event, spacing.md);
+            notesFocusTarget.current = { nativeEvent: { target: event?.nativeEvent?.target } };
+            alignFocusedNotes();
           }}
-          onBlur={() => { setNotesFocused(false); cancelNotesFocus.current?.(); }} />
+          onBlur={() => { notesFocusTarget.current = null; setNotesFocused(false); cancelNotesFocus.current?.(); }} />
         {!notesFocused && <KeywordPillRow pills={pills} />}
       </View>
     </ScrollView>
