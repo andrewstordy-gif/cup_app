@@ -10,6 +10,9 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-04] — Codex PM/Release Manager
 
+- FORM-SQUARE-MILE-007 keeps Custom sample-card TOTAL on one line and aligned
+  with the other score boxes on narrow layouts, without shrinking typography.
+
 - FORM-SQUARE-MILE-006 activates Custom - Square Mile for real Open/Blind sessions,
   with independent indicators, manual integer Overall, General comments and its
   own guarded response/recovery storage. Additive form3 metadata and schema5/user9

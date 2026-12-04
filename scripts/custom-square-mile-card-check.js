@@ -16,6 +16,17 @@ async function main(){
  const h=harness(),props={sample:{...sample,tastingActive:true},index:0,formPin:{...pin},sessionId:'customopen0001',status:{customSquareMile:true},refreshKey:1,defaultExpanded:true,readSavedAssessment:reader};h.render(props);await h.effects();let tree=h.render(props),text=JSON.stringify(tree);assert.equal(reads,1);assert(text.includes('No notes saved yet.'));assert(text.includes('Total score'));assert(!text.includes('8.00'));assert(!text.includes('Defect'));assert(!text.includes('Fragrance'));
  const pills=find(tree,node=>node.type==='KeywordPillRow');assert.equal(pills.props.pills[0].label,'Recorded pill','use committed recorded descriptors, not re-extraction');
  const changed={...props,sample:{...props.sample,id:'other',sampleCode:'A2'}};tree=h.render(changed);assert(!JSON.stringify(tree).includes('Recorded pill'),'old sample source withheld during new load');
+ // Native leaves are modeled: validate logical space for unscaled caption
+ // typography and a shared single-line caption row, not glyph raster metrics.
+ const collect=(node,predicate)=>!node||typeof node!=='object'?[]:[...(predicate(node)?[node]:[]),...Object.values(node).flatMap(value=>Array.isArray(value)?value:[value]).flatMap(child=>collect(child,predicate))];
+ for(const scale of [0.58,1,1.05])for(const fontScale of [1,2]){
+  const layout=h.render({...props,scale,fontScale}),columns=collect(layout,node=>node.props?.accessible===true);
+  assert.equal(columns.length,7,'all six indicators and Total remain');
+  const total=columns.find(node=>node.props.accessibilityLabel.startsWith('Total score:'));
+  assert(total.props.style.width>=64*fontScale,'TOTAL reserves unscaled logical caption width even on narrow phones');
+  for(const column of columns){const caption=column.children[0],box=column.children[1];assert.equal(caption.props.numberOfLines,1);assert.equal(caption.props.style.fontSize,12,'caption token remains unscaled');assert.equal(box.props.style.at(-1).height,64*scale*fontScale,'all boxes retain same height');if(column!==total)assert.equal(column.props.style.width,44*scale*fontScale,'indicator widths unchanged');}
+  assert(find(layout,node=>node.type==='ScrollView'&&node.props.horizontal===true),'enlarged text keeps horizontal scrolling');
+ }
  console.log('PASS actual custom card presentation: six indicators/manual integer total, only General comments visible when empty, recorded pills, inactive/preparation no private read and sample-change stale data withheld. Native leaves mocked.');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

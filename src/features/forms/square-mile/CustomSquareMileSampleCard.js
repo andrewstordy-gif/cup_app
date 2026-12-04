@@ -37,8 +37,8 @@ export function CustomSquareMileSampleCard({sample,index,status,scale=1,fontScal
       </Pressable>{showRemove&&!inactive?<IconButton name="close" color={colors.inkSoft} disabled={!canRemove} accessibilityLabel={`Remove sample ${number}`} onPress={()=>{if(canRemove)onRemove?.(sample.id);}}/>:null}</View>
       {!inactive?<Pressable disabled={!open} onPress={open} accessibilityRole="button" accessibilityState={{disabled:!open}}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}><View style={{flexDirection:'row',gap:spacing.xs*scale}}>
-          {scores.map(score=><View key={score.key} accessible accessibilityLabel={`${score.label}: ${score.value??'not assessed'}`} style={{width:(score.key==='total'?64:44)*scale*Math.max(1,fontScale),gap:spacing.xs*scale}}>
-            <Text style={styles.caption}>{score.caption}</Text><View style={[styles.scoreBox,saved?.complete&&score.key!=='total'&&styles.finalBox,score.key==='total'&&styles.totalBox,{height:64*scale*Math.max(1,fontScale),borderRadius:7*scale}]}>
+          {scores.map(score=><View key={score.key} accessible accessibilityLabel={`${score.label}: ${score.value??'not assessed'}`} style={{width:(score.key==='total'?Math.max(64,64*scale):44*scale)*Math.max(1,fontScale),gap:spacing.xs*scale}}>
+            <Text numberOfLines={1} style={styles.caption}>{score.caption}</Text><View style={[styles.scoreBox,saved?.complete&&score.key!=='total'&&styles.finalBox,score.key==='total'&&styles.totalBox,{height:64*scale*Math.max(1,fontScale),borderRadius:7*scale}]}>
               <Text style={[styles.scoreValue,saved?.complete&&score.key!=='total'&&styles.finalValue]}>{score.value??'—'}</Text>
             </View></View>)}
         </View></ScrollView>
