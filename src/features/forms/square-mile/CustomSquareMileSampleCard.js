@@ -25,27 +25,27 @@ export function CustomSquareMileSampleCard({sample,index,status,scale=1,fontScal
   },[canRead,sessionId,sampleId,pinKey,status,refreshKey,retry,readSavedAssessment]);
   const current=canRead&&snapshot?.sessionId===sessionId&&snapshot?.sampleId===sampleId&&snapshot?.pinKey===pinKey&&snapshot?.status===status&&snapshot?.refreshKey===refreshKey&&snapshot?.retry===retry&&snapshot?.reader===readSavedAssessment?snapshot:null;
   const saved=current?.saved,loading=canRead&&!current,number=sample.sampleCode||sample.sampleNumber||index+1;
-  const name=sample.coffeeNameOrigin||'Unnamed sample',state=inactive?'Scan cup to include in your tasting':loading?'Loading saved assessment…':current?.failed?'Saved assessment unavailable.':saved?.complete?'Saved':saved?.response?'Draft saved':'Not assessed';
+  const name=sample.coffeeNameOrigin||'Unnamed sample',state=inactive?'Scan to taste':loading?'Loading saved assessment…':current?.failed?'Saved assessment unavailable.':saved?.complete?'Saved':saved?.response?'Draft saved':'Not assessed';
   const note=saved?.response?.general_comments||'',notesPlaceholder=loading?'Loading saved notes…':current?.failed?'Saved notes unavailable.':'No notes saved yet.';
   const fields=supportedNotes(formPin,3,formPin?.loadedSessionId??sessionId),scores=[...INDICATORS.map(([key,caption,label])=>({key,caption,label,value:saved?.response?.indicators?.[key]??null})),{key:'total',caption:'TOTAL',label:'Total score',value:saved?.result?.display_score??null}];
   const open=inactive?undefined:onPress;
   return <View style={[styles.card,inactive&&styles.inactive,{marginTop:spacing.md*scale}]}>
     <View style={{paddingHorizontal:16*scale,paddingTop:18*scale,paddingBottom:10*scale,gap:12*scale}}>
       <View style={styles.top}><Pressable disabled={!open} onPress={open} accessibilityRole="button" accessibilityState={{disabled:!open}}
-        accessibilityLabel={`Custom - Square Mile sample ${number}, ${name}, ${state}`} style={styles.openArea}>
+        accessibilityLabel={`Custom - Square Mile sample ${number}, ${name}, ${inactive?'Scan cup to include in your tasting':state}`} style={styles.openArea}>
         <Text style={styles.number}>{number}</Text><Text style={styles.state}>{state}</Text>
       </Pressable>{showRemove&&!inactive?<IconButton name="close" color={colors.inkSoft} disabled={!canRemove} accessibilityLabel={`Remove sample ${number}`} onPress={()=>{if(canRemove)onRemove?.(sample.id);}}/>:null}</View>
-      {!inactive?<Pressable disabled={!open} onPress={open} accessibilityRole="button" accessibilityState={{disabled:!open}}>
+      <Pressable disabled={!open} onPress={open} accessibilityRole="button" accessibilityState={{disabled:!open}}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}><View style={{flexDirection:'row',gap:spacing.xs*scale}}>
           {scores.map(score=><View key={score.key} accessible accessibilityLabel={`${score.label}: ${score.value??'not assessed'}`} style={{width:(score.key==='total'?Math.max(64,64*scale):44*scale)*Math.max(1,fontScale),gap:spacing.xs*scale}}>
             <Text numberOfLines={1} style={styles.caption}>{score.caption}</Text><View style={[styles.scoreBox,saved?.complete&&score.key!=='total'&&styles.finalBox,score.key==='total'&&styles.totalBox,{height:64*scale*Math.max(1,fontScale),borderRadius:7*scale}]}>
               <Text style={[styles.scoreValue,saved?.complete&&score.key!=='total'&&styles.finalValue]}>{score.value??'—'}</Text>
             </View></View>)}
         </View></ScrollView>
-      </Pressable>:<View><Text style={styles.identityValue}>{name}</Text><Text style={styles.identityValue}>{getProcessLabel(sample.process)||'Process not set'}</Text></View>}
-      {!inactive?<Pressable onPress={()=>setExpanded(value=>!value)} accessibilityRole="button" accessibilityLabel={`${expanded?'Collapse':'Expand'} sample ${number}`} accessibilityState={{expanded}} style={styles.expand}><AppIcon name={expanded?'chevron-up':'chevron-down'} role="icon_navigation" size={22}/></Pressable>:null}
+      </Pressable>
+      <Pressable onPress={()=>setExpanded(value=>!value)} accessibilityRole="button" accessibilityLabel={`${expanded?'Collapse':'Expand'} sample ${number}`} accessibilityState={{expanded}} style={styles.expand}><AppIcon name={expanded?'chevron-up':'chevron-down'} role="icon_navigation" size={22}/></Pressable>
     </View>
-    {!inactive&&expanded?<>
+    {expanded?<>
       <View style={[styles.section,{padding:14*scale,gap:12*scale}]}><View><Text style={styles.heading}>Coffee name / Origin</Text><Text style={styles.identityValue}>{name}</Text></View><View><Text style={styles.heading}>Process</Text><Text style={styles.identityValue}>{getProcessLabel(sample.process)||'Process not set'}</Text></View></View>
       {fields.some(field=>field.id==='general_comments')?<View style={[styles.section,{padding:14*scale,gap:spacing.sm*scale}]}><Text style={styles.heading}>General comments</Text><Text style={[styles.notes,{borderRadius:10*scale}]}>{note||notesPlaceholder}</Text><KeywordPillRow pills={saved?.descriptors||[]} scale={scale}/></View>:null}
       {current?.failed?<Pressable onPress={()=>setRetry(value=>value+1)} accessibilityRole="button" style={[styles.section,{padding:14*scale,minHeight:44}]}><Text style={styles.state}>Retry</Text></Pressable>:null}
