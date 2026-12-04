@@ -33,8 +33,8 @@ function ScoreStepper({ name, value, min, max, busy, onStep }) {
 // Controlled view only. The trusted parent supplies permitted identity and owns
 // response lifetime, persistence, validation and primary Save/Scan authority.
 // Remount with the parent's response-context key when changing sample/actor.
-export function CustomSquareMileFormView({ sampleCode, permittedIdentity = null, response,
-  onResponseChange, onBackPress, onPrimaryPress, primaryLabel, primaryDisabled = false, primaryBusy = false }) {
+export function CustomSquareMileFormView({ sampleCode, permittedIdentity = null, response, recordedDescriptors,
+  onResponseChange, onBackPress, onPrimaryPress, primaryLabel, primaryDisabled = false, primaryBusy = false, readOnly = false }) {
   const overall = response.overall;
   const comments = response.general_comments ?? "";
   const { width, fontScale } = useWindowDimensions();
@@ -74,7 +74,7 @@ export function CustomSquareMileFormView({ sampleCode, permittedIdentity = null,
   }, []);
   const scale = Math.min(Math.max(width / 616, 0.58), 1.05);
   const horizontalInset = width <= 360 ? spacing.md : spacing.lg;
-  const pills = useMemo(() => findFlavourKeywordPills(comments), [comments]);
+  const pills = useMemo(() => recordedDescriptors ?? findFlavourKeywordPills(comments), [comments, recordedDescriptors]);
   // While editing, leave room for the label and bottom breathing space; the
   // shared multiline TextInput scrolls its caret inside this bounded editor.
   const editingHeight = Math.max(64, Math.min(viewportHeight, notesViewport?.height ?? viewportHeight) - notesLabelHeight - spacing.sm - spacing.lg);
@@ -99,19 +99,19 @@ export function CustomSquareMileFormView({ sampleCode, permittedIdentity = null,
       contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset, paddingBottom: notesFocused ? (notesViewport?.overlap || 0) + spacing.md : 0 }]}>
       {INDICATORS.map(([key, name]) => <View style={styles.indicator} key={key}>
         <Text style={styles.indicatorTitle}>{name}</Text>
-        <ScoreStepper name={name} value={response.indicators[key]} min={-1} max={1} busy={primaryBusy}
+        <ScoreStepper name={name} value={response.indicators[key]} min={-1} max={1} busy={primaryBusy || readOnly}
           onStep={(delta) => onResponseChange((current) => ({ ...current, indicators: { ...current.indicators, [key]: Math.max(-1, Math.min(1, current.indicators[key] + delta)) } }))} />
       </View>)}
       <View style={[styles.indicator, styles.overallSection]}>
         <Text style={typography.text_section_title}>Overall</Text>
-        <ScoreStepper name="Overall" value={overall} min={1} max={14} busy={primaryBusy}
+        <ScoreStepper name="Overall" value={overall} min={1} max={14} busy={primaryBusy || readOnly}
           onStep={(delta) => onResponseChange((current) => ({ ...current, overall: current.overall == null ? (delta < 0 ? 7 : 8) : Math.max(1, Math.min(14, current.overall + delta)) }))} />
       </View>
       <View style={styles.notesSection}>
         <Text style={styles.notesLabel} onLayout={(event) => setNotesLabelHeight(event.nativeEvent.layout.height)}>General comments</Text>
         <View ref={notesBox} collapsable={false} onLayout={alignFocusedNotes}>
-        <NotesInput value={comments} disabled={primaryBusy} onChangeText={(text) => {
-          if (primaryBusy) return;
+        <NotesInput value={comments} disabled={primaryBusy || readOnly} onChangeText={(text) => {
+          if (primaryBusy || readOnly) return;
           onResponseChange((current) => ({ ...current, general_comments: text }));
           if (!text) setNotesMeasurement({ key: notesGeometry, height: 64 });
         }} placeholder="Add tasting notes…" accessibilityLabel="General comments"

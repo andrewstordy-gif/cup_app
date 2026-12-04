@@ -128,7 +128,16 @@ assert.equal(button('General comments').props.disabled, true);
 const saved = JSON.stringify(response), beforeBusy = updates;
 button('Increase Overall').props.onPress(); button('Decrease Sweetness').props.onPress(); button('General comments').props.onChangeText('blocked');
 assert.equal(updates, beforeBusy); assert.equal(JSON.stringify(response), saved);
-props.primaryBusy = false; render();
+props.primaryBusy = false; props.readOnly = true; render();
+assert.equal(button('General comments').props.disabled, true);
+assert.equal(button('Increase Overall').props.disabled, true);
+assert.equal(primary().props.loading, false, 'readOnly has no busy spinner');
+assert.equal(primary().props.disabled, false, 'readOnly permits parent-authorized Scan');
+const recorded = [{keyword:'historical annotation',label:'Recorded label',colour:'#123456'}];
+props.recordedDescriptors = recorded; render(); assert.equal(nodes.find(node => node.type === 'KeywordPillRow').props.pills, recorded, 'committed pills use exact recorded annotations');
+props.recordedDescriptors = undefined; render(); assert.equal(nodes.find(node => node.type === 'KeywordPillRow').props.pills.length, 2, 'edited notes return to deterministic matcher');
+const beforeReadOnly = updates; button('Increase Overall').props.onPress(); button('General comments').props.onChangeText('blocked'); assert.equal(updates, beforeReadOnly);
+props.readOnly = false; render();
 // Parent changes/reloads the controlled response without any local stale copy.
 response = { ...emptyResponse(), overall: 13, general_comments: null }; props.response = response; render();
 assert.equal(score('Overall'), 13); assert.equal(footer(), 13); assert.equal(button('General comments').props.value, '');
