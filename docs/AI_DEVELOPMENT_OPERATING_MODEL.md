@@ -434,7 +434,7 @@ The chosen response and its reversibility must be recorded in the task. A tempor
 
 ### Approved Release 1 protocol decision: FR-028B
 
-Product Specification requirement **FR-028B** is resolved for the two Release 1 forms. The canonical NDEF protocol defines `NDEF4.f=1` for SCA CVA and `NDEF4.f=2` for SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023). Quick QC and Purchasing/selection are subsequent-release concepts with no assigned or reserved NDEF values.
+Product Specification requirement **FR-028B**, PRODUCT_SPEC section 6.6A and the canonical NDEF protocol define the assigned form values, including the reviewed additive `Custom - Square Mile` contract in FORM-SQUARE-MILE-006. Consult those canonical product/protocol records rather than treating this operating-model summary as a second mapping authority. Generic Quick QC and Purchasing/selection remain subsequent-release concepts with no assigned or reserved NDEF values.
 
 Implementation agents must preserve the approved mappings and visibly reject unknown or unsupported values; they must never guess, silently map an unsupported value to SCA CVA, or invent future production values. Each supported value still requires one immutable bundled form key, version, and definition hash. Any future form or mapping requires an approved Product Specification and protocol change before it enters user-visible `main`, persisted production data, or a release contract.
 

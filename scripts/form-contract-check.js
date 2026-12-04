@@ -76,7 +76,7 @@ equal(REGISTRY.filter(row => row.profile === PROFILE && row.f === 2).length, 1);
 equal(REGISTRY.find(row => row.f === 2).form_version, '4.0.0');
 yes(!REGISTRY.some(row => row.form_hash === historicalLegacyHash));
 equal(canonicalize({ b: 2, a: 1 }), canonicalize({ a: 1, b: 2 }));
-for (const value of [undefined, null, '1', '2', true, false, 0, 3, 1.5, {}, []]) yes(!resolveForm(PROFILE, value).ok);
+for (const value of [undefined, null, '1', '2', true, false, 0, 4, 1.5, {}, []]) yes(!resolveForm(PROFILE, value).ok);
 yes(!resolveForm('wrong-profile', 1).ok);
 yes(!resolveForm(PROFILE, 1, [...REGISTRY, REGISTRY[0]]).ok, 'Ambiguous registry must fail');
 yes(!resolveForm(PROFILE, 1, []).ok, 'Absent registry entry must fail');

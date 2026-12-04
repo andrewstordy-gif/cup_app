@@ -31,6 +31,7 @@ export function projectActiveSessionIdentity(session, cups = [], { allowOpen = f
     } : null,
     cups: samples.map((cup, index) => ({
       id: cup.id,
+      ...(cup.cuppingForm===3?{cuppingForm:3,customSquareMile:true,tastingActive:cup.tastingActive}:{}),
       sampleNumber: cup.sampleNumber,
       sampleCode: cup.sampleCode,
       sampleColour: cup.sampleColour,
@@ -70,7 +71,7 @@ export function buildActiveSessionShareMessage(session, cups = []) {
   (Array.isArray(cups) ? cups : []).forEach((cup, index) => {
     const name = cup.coffeeNameOrigin || activeSampleLabel(cup, index);
     const score = cup.finalScore != null
-      ? Number(cup.finalScore).toFixed(2)
+      ? cup.cuppingForm===3?String(cup.finalScore):Number(cup.finalScore).toFixed(2)
       : cup.currentScore != null
         ? Number(cup.currentScore).toFixed(2)
         : "—";

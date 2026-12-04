@@ -30,6 +30,7 @@ import { AddCoffeeSampleSheet } from "../components/AddCoffeeSampleSheet";
 import { CheckSampleScreen } from "../components/CheckSampleScreen";
 import { CheckRemovalDialog } from '../components/CheckRemovalDialog';
 import { CoffeeSampleCard } from "../components/CoffeeSampleCard";
+import { CustomSquareMileSampleCard } from "../../forms/square-mile/CustomSquareMileSampleCard";
 import { LegacySampleCard } from "../../forms/legacy/LegacySampleCard";
 import { SessionStatusBadge } from "../../style-guide/components/SessionStatusBadge";
 import { SessionTitleSummary } from "../components/SessionTitleSummary";
@@ -66,6 +67,7 @@ import {
   getLocalTastingPresentation,
   getSessionSampleFinalStatus,
   getLegacyResponse,
+  getCustomSquareMileResponse,
   saveSessionWithSamples,
   getSessionSetupAccess,
   getSessionLockReadiness,
@@ -652,7 +654,8 @@ export function CuppingSessionDetailsScreen({
   const isSessionLocked = samples.length > 0 || Boolean(sessionForm?.formLocked) || Boolean(pendingAdditionRef.current);
   const selectedForm = sessionForm?.cuppingForm ?? sessionForm?.f;
   const isLegacy = selectedForm === 2;
-  const isSessionFormSupported = isSessionFormReady(sessionId, sessionForm) && (!isLegacy || sessionMode === 'open');
+  const isCustom = selectedForm === 3;
+  const isSessionFormSupported = isSessionFormReady(sessionId, sessionForm) && (!isLegacy || sessionMode === 'open') && (selectedForm!==3 || !samples.length && sessionMode == null && !sessionForm?.formLocked || ['open','blind'].includes(sessionMode) && samples.every(sample=>sample.cuppingMode===sessionMode));
   const isSessionFormLoading = Boolean(sessionId) && sessionForm?.loadedSessionId !== sessionId;
   const canEditSessionSetup = !cupReassignment && !isReassigningCup && !draftRemoval && !isRemovingDraftSample && (!sessionId || (isSessionFormSupported && ownsSavedSetup));
   const canRestartUnverifiedDirectAddition = Boolean(isAddSheetVisible && isSessionFormSupported && sessionStatus === 'new' &&
@@ -888,8 +891,8 @@ export function CuppingSessionDetailsScreen({
     setSheetProcess("");
     setSheetCupNumber(5);
     setIsSheetCupNumberDefault(true);
-    setSheetCuppingMode(isLegacy ? "open" : "blind");
-    setIsSheetCuppingModeDefault(!isLegacy);
+    setSheetCuppingMode(isLegacy ? "open" : selectedForm===3?(sessionMode||samples[0]?.cuppingMode||"blind"):"blind");
+    setIsSheetCuppingModeDefault(!isLegacy && !(selectedForm===3&&(sessionMode||samples.length)));
     setSheetErrors({});
     setScanStatusMessage("");
     setCupBlockedMessage("");
@@ -993,6 +996,7 @@ export function CuppingSessionDetailsScreen({
     if (hideSavedIdentity || !isSessionFormSupported || !editingSampleId || !validateEditSheet()) {
       return;
     }
+    if(selectedForm===3&&sessionMode!=null&&sheetCuppingMode!==sessionMode){setScanStatusMessage('This session uses a different cupping mode. No cup was written.');return;}
     if (isLegacy && (sessionMode !== 'open' || sheetCuppingMode !== 'open')) {
       setScanStatusMessage('Legacy Blind Cupping is not yet available. No cup was written.');
       return;
@@ -1072,6 +1076,7 @@ export function CuppingSessionDetailsScreen({
       setScanStatusMessage(UNSUPPORTED_MESSAGE);
       return;
     }
+    if(selectedForm===3&&sessionMode!=null&&sheetCuppingMode!==sessionMode){setScanStatusMessage('This session uses a different cupping mode. No cup was written.');return;}
     if (isLegacy && (sessionMode !== 'open' || sheetCuppingMode !== 'open')) {
       setScanStatusMessage('Legacy Blind Cupping is not yet available. No cup was written.');
       return;
@@ -1713,6 +1718,7 @@ export function CuppingSessionDetailsScreen({
         savedSessionIdRef.current = saved.sessionId;
         setSessionStatus(saved.status);
         setSamples(nextSamples);
+        if(pending.saveInput.cuppingForm===3)setSessionMode(pending.candidate.cuppingMode);
         setSessionName(pending.saveInput.sessionName);
         setIsSessionDirty(true);
         savedSetupSnapshotRef.current = setupWarningSnapshot({cuppingForm:pending.saveInput.cuppingForm,samples:nextSamples},sessionForm);
@@ -1926,7 +1932,7 @@ export function CuppingSessionDetailsScreen({
       if(!current())return;
       const presentation=await getLocalTastingPresentation(saved.sessionId,{purpose:'setup'});if(!current())return;
       const nextSamples=presentation.session.samples.map(sample=>({...sample,...(sample.id===saved.sampleId?{verificationStatus:'verified'}:{})}));
-      setSamples(nextSamples);setSessionStatus(presentation.session.status);setIsSessionDirty(true);
+      setSamples(nextSamples);if(presentation.session.cuppingForm===3)setSessionMode(presentation.session.cuppingMode);setSessionStatus(presentation.session.status);setIsSessionDirty(true);
       savedSetupSnapshotRef.current=setupWarningSnapshot({cuppingForm:sessionForm?.cuppingForm??sessionForm?.f,samples:nextSamples},sessionForm);
       savedSetupInputKeyRef.current=JSON.stringify({...formState,samples:nextSamples});
       cupReassignmentRef.current=null;setCupReassignment(null);cupReassignmentDialogRef.current=null;setCupReassignmentDialog(null);setIsAddSheetVisible(false);
@@ -2271,7 +2277,7 @@ export function CuppingSessionDetailsScreen({
               {isSessionFormLoading ? "Checking saved session form…" : !sessionId && !selectedForm ? "Select form" : isSessionFormSupported ? getCuppingFormLabel(selectedForm) : "Older or unsupported prototype form"}
             </Text>
             <Text style={styles.metaValueMuted}>
-              {isSessionFormLoading ? "Tasting actions are unavailable until the session form is checked." : !sessionId && !selectedForm ? "Choose CVA or Legacy before saving or adding cups." : isSessionFormSupported ? (isLegacy ? "Open Cupping only in this prototype. Blind Legacy tasting is not yet available." : "Pinned for this session once cups are assigned.") : UNSUPPORTED_MESSAGE}
+              {isSessionFormLoading ? "Tasting actions are unavailable until the session form is checked." : !sessionId && !selectedForm ? "Choose a form before saving or adding cups." : isSessionFormSupported ? (isLegacy ? "Open Cupping only in this prototype. Blind Legacy tasting is not yet available." : "Pinned for this session once cups are assigned.") : UNSUPPORTED_MESSAGE}
             </Text>
           </Pressable>
 
@@ -2300,7 +2306,16 @@ export function CuppingSessionDetailsScreen({
               onPress={sample.tastingActive !== false && sessionStatusBadgeLabel !== 'Draft' && !isSessionDirty && sample.cupUUID && typeof onOpenSample === 'function'
                 ? () => requestSetupExit(() => onOpenSample(sample, index, samples.length, { sessionId: savedSessionIdRef.current, isSessionComplete: Boolean(sampleStatusById?.[sample.id]?.isComplete) }))
                 : undefined} />
-          ) : isSessionFormSupported ? (
+          ) : isSessionFormSupported && isCustom ? (
+            <CustomSquareMileSampleCard key={sample.tastingActive == null ? sample.id : `${sample.id}:${sample.tastingActive ? 'active' : 'inactive'}`}
+              sample={sessionId ? visibleIdentity.samples[index] : sample} inactive={sample.tastingActive === false} index={index} scale={scale} fontScale={fontScale}
+              status={sampleStatusById?.[sample.id]} sessionId={sessionStatusBadgeLabel === 'Draft' ? null : sessionId} refreshKey={presentationRevision}
+              readSavedAssessment={getCustomSquareMileResponse} formPin={sessionForm} defaultExpanded={isSessionComplete}
+              onRemove={handleRemoveSample} canRemove={Boolean(sample.localRemoval?.canRemove) && !isRemovingParticipantSample && !isCompletingSession}
+              showRemove={Boolean(sample.localRemoval?.canRemove)}
+              onPress={sample.tastingActive === true && sessionStatusBadgeLabel !== 'Draft' && !isSessionDirty && sample.cupUUID && typeof onOpenSample === 'function'
+                ? () => requestSetupExit(() => onOpenSample(sample,index,samples.length,{sessionId:savedSessionIdRef.current,isSessionComplete:Boolean(sampleStatusById?.[sample.id]?.isComplete)})) : undefined} />
+          ) : isSessionFormSupported && selectedForm === 1 ? (
             <CoffeeSampleCard
               key={sample.tastingActive == null ? sample.id : `${sample.id}:${sample.tastingActive ? 'active' : 'inactive'}`}
               sample={projectSessionDetailsCard(sessionId ? visibleIdentity.samples[index] : sample, sessionStatusBadgeLabel, index)}
@@ -2467,7 +2482,7 @@ export function CuppingSessionDetailsScreen({
         isCupNumberDefault={isSheetCupNumberDefault}
         cuppingForm={sessionForm?.cuppingForm ?? sessionForm?.f}
         cuppingMode={sheetCuppingMode}
-        lockedCuppingMode={isLegacy}
+        lockedCuppingMode={isLegacy || isCustom && Boolean(sessionMode || samples.length)}
         isCuppingModeDefault={isSheetCuppingModeDefault}
         errors={sheetErrors}
         loading={isNfcWriting || isReassigningCup || Boolean(pendingAdditionRef.current) && isCheckingCup}

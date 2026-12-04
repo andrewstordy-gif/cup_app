@@ -13,6 +13,7 @@ import * as directCodec from './directCupReassignmentCodec';
 import { fail as tastingFail, validActor, contextToken, stateWithDb as tastingStateWithDb,
   assertUnstartedWithDb, startWithDb as startTastingWithDb, hasStartedWithDb,
   persistHistoryWithDb, historyWithDb, revisionWithDb, commitRevisionWithDb, semanticSource, hasScoreOrNote,
+  CUSTOM_PIN, CUSTOM_REGISTRY, isCustomSquareMilePin,
   streamWithDb, writeStreamWithDb, adoptionDuplicateWithDb, completeWithDb as completeTastingWithDb } from './localTastingState';
 import { formIdentity, isPinnedForm, requireFormTag, requireTagCuppingMode } from "../features/forms/sessionFormRoute";
 import { PROFILE, validateResponse, scoreResponse } from "../features/forms/contract";
@@ -32,6 +33,8 @@ import {
   buildCompactSessionMetadata,
   normalizeProcessKey,
 } from "../features/cupping/constants/sessionDetails";
+
+import * as customStore from '../features/forms/square-mile/customResponseStore';
 
 function generateId() {
   return generateDomainId();
@@ -93,7 +96,7 @@ async function participantActivationWithDb(db,sessionId) {
     form_key AS formKey,form_version AS formVersion,form_hash AS formHash,cupping_mode AS mode FROM sessions WHERE id=?`,[sessionId]);
   if(!session||session.creator!==null||!validActor(enrollment.local_profile_id)||!validActor(enrollment.incarnation)||
     !validSelectionTime(enrollment.enrolled_at)||!['pending','in_progress','complete'].includes(session.status)||
-    !isActiveFormPin(session,session.cuppingForm)||!validSession(sessionId)||
+    !(isCustomSquareMilePin(session)||isActiveFormPin(session,session.cuppingForm))||!validSession(sessionId)||
     enrollment.binding_snapshot!==participantBinding(session,enrollment.local_profile_id,enrollment.incarnation))tastingFail('tasting:damaged_activation');
   const samples=await db.getAllAsync('SELECT id,sample_code AS code FROM samples WHERE session_id=?',[sessionId]);
   const rows=await db.getAllAsync('SELECT *,binding_snapshot AS lock_snapshot FROM local_participant_sample_activations WHERE session_id=?',[sessionId]);
@@ -111,7 +114,7 @@ async function enrollParticipantWithDb(db,sessionId,actor) {
   if(prior){if(prior.creator!==actor)tastingFail('tasting:foreign_activation');return prior;}
   const session=await getSessionByIdWithDb(db,sessionId);
   const provenance=await db.getFirstAsync('SELECT local_creator_profile_id AS creator FROM sessions WHERE id=?',[sessionId]);
-  if(provenance?.creator!==null||!validActor(actor)||!validSession(sessionId)||!isActiveFormPin(session,session.cuppingForm)||
+  if(provenance?.creator!==null||!validActor(actor)||!validSession(sessionId)||!(isCustomSquareMilePin(session)||isActiveFormPin(session,session.cuppingForm))||
     !['pending','in_progress','complete'].includes(session.status)||!session.samples.length||
     session.cuppingMode!=null&&!['open','blind'].includes(session.cuppingMode)||session.cuppingForm===2&&session.cuppingMode!=='open')tastingFail('tasting:unavailable');
   const revision=await revisionWithDb(db,sessionId,actor);
@@ -127,14 +130,14 @@ async function enrollParticipantWithDb(db,sessionId,actor) {
       !await db.getFirstAsync('SELECT code FROM physical_code_observations WHERE session_id=? AND code=? AND physical_uid=?',[sessionId,sample.sampleCode,sample.cupUUID]))tastingFail('tasting:unproven_scan');
     const access=await streamWithDb(db,sessionId,sample.id,session.cuppingForm,actor);
     if(!['fresh','mine'].includes(access.state))tastingFail('tasting:foreign_stream');
-    const tables=['sample_feedback_entries','sample_defect_entries','sample_flavour_observations','cva_response_revisions','legacy_responses','local_response_streams'];
+    const tables=['sample_feedback_entries','sample_defect_entries','sample_flavour_observations','cva_response_revisions','legacy_responses','custom_square_mile_response_revisions','custom_square_mile_recovery_drafts','local_response_streams'];
     if(await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name='sample_feedback'"))tables.push('sample_feedback');
     for(const table of tables){
       if(await db.getFirstAsync(`SELECT sample_id FROM ${table} WHERE sample_id=? AND (session_id IS NULL OR session_id<>?) LIMIT 1`,[sample.id,sessionId])||
         access.state==='fresh'&&['sample_feedback_entries','sample_defect_entries','sample_flavour_observations','sample_feedback'].includes(table)&&
         await db.getFirstAsync(`SELECT sample_id FROM ${table} WHERE sample_id=? LIMIT 1`,[sample.id]))tastingFail('tasting:unproven_scan');
     }
-    if(access.source){if(session.cuppingForm===1)await readCanonicalCva(db,sessionId,sample.id);else await getLegacyResponseWithDb(db,sessionId,sample.id);}
+    if(access.source){if(session.cuppingForm===1)await readCanonicalCva(db,sessionId,sample.id);else if(session.cuppingForm===2)await getLegacyResponseWithDb(db,sessionId,sample.id);else tastingFail('tasting:foreign_stream');}
     const recovery=await db.getAllAsync('SELECT * FROM local_legacy_recovery_drafts WHERE sample_id=?',[sample.id]);
     for(const row of recovery){
       if(row.local_profile_id!==actor||row.session_id!==sessionId||session.cuppingForm!==2||!validSelectionTime(row.updated_at)||
@@ -159,7 +162,7 @@ async function creatorActivationWithDb(db, sessionId) {
     form_hash AS formHash FROM sessions WHERE id=?`, [sessionId]);
   if (!session || session.policy == null) return participantActivationWithDb(db,sessionId);
   if (session.policy !== 1 || !validActor(session.creator) || !['pending', 'in_progress', 'complete'].includes(session.status) ||
-      !isActiveFormPin(session, session.cuppingForm) || !(await setupLockWithDb(db, sessionId))) tastingFail('tasting:damaged_activation');
+      !(isCustomSquareMilePin(session)||isActiveFormPin(session, session.cuppingForm)) || !(await setupLockWithDb(db, sessionId))) tastingFail('tasting:damaged_activation');
   const samples = await db.getAllAsync('SELECT id,sample_code AS code FROM samples WHERE session_id=?', [sessionId]);
   const rows = await db.getAllAsync('SELECT * FROM local_creator_sample_activations WHERE session_id=?', [sessionId]);
   for (const row of rows) {
@@ -205,6 +208,7 @@ async function creatorHasSavedScoreWithDb(db, sessionId, form) {
   if (selected) return Object.values(selected).some(value=>value.hasAnyFeedback);
   if (form === 1) return Object.values(await canonicalCvaStatuses(db, sessionId)).some(value => value.hasAnyFeedback);
   const samples = await db.getAllAsync('SELECT id FROM samples WHERE session_id=?', [sessionId]);
+  if(form===3){const actor=await getLocalProfileIdentity();for(const sample of samples)if(hasScoreOrNote((await readCustomSquareMileWithDb(db,sessionId,sample.id,actor)).response,3))return true;return false;}
   for (const sample of samples) {
     const saved = await getLegacyResponseWithDb(db, sessionId, sample.id);
     if (Object.values(saved.response?.quality_ratings || {}).some(value => value != null)) return true;
@@ -222,11 +226,11 @@ async function creatorStatusesWithDb(db,sessionId,policy=undefined,actor=undefin
   for (const sample of samples) {
     output[sample.id]={isComplete:false,finalScore:null,resultLabel:null,hasAnyFeedback:false,scoresByField:{},noteGroups:[]};
     if (!creatorTargetActive(policy,actor,sample.id)) continue;
-    const saved=policy.cuppingForm===1 ? await readCanonicalCva(db,sessionId,sample.id) : await getLegacyResponseWithDb(db,sessionId,sample.id);
+    const saved=policy.cuppingForm===1 ? await readCanonicalCva(db,sessionId,sample.id) : policy.cuppingForm===3 ? await readCustomSquareMileWithDb(db,sessionId,sample.id,actor) : await getLegacyResponseWithDb(db,sessionId,sample.id);
     output[sample.id]={isComplete:Boolean(saved.complete&&saved.result?.ok),finalScore:saved.result?.display_score??null,resultLabel:saved.result?.label??null,
-      hasAnyFeedback:Object.values(policy.cuppingForm===1?saved.response?.ratings||{}:saved.response?.quality_ratings||{}).some(value=>value!=null),
+      hasAnyFeedback:policy.cuppingForm===3?hasScoreOrNote(saved.response,3):Object.values(policy.cuppingForm===1?saved.response?.ratings||{}:saved.response?.quality_ratings||{}).some(value=>value!=null),
       scoresByField:policy.cuppingForm===1?Object.fromEntries(Object.entries(RATINGS).filter(([,key])=>saved.response?.ratings?.[key]!=null).map(([label,key])=>[label,saved.response.ratings[key]])):{},
-      noteGroups:policy.cuppingForm===1?cvaNoteGroups(saved.response):[],...(policy.cuppingForm===1?{canonicalCva:true,revision:saved.revision}:{})};
+      noteGroups:policy.cuppingForm===1?cvaNoteGroups(saved.response):[],...(policy.cuppingForm===1?{canonicalCva:true,revision:saved.revision}:policy.cuppingForm===3?{customSquareMile:true,revision:saved.revision,response:saved.response,descriptors:saved.descriptors}:{})};
   }
   await requireSameTastingActor(actor);
   return output;
@@ -298,9 +302,10 @@ async function lockSnapshotWithDb(db, sessionId, actor, removal = false) {
   await creatorActivationWithDb(db, sessionId);
   const setup = await getSessionByIdWithDb(db, sessionId, { reconcile: false });
   if (setup.status !== 'new' || !setup.samples.length ||
-      !isActiveFormPin(setup, setup.cuppingForm) || ![1, 2].includes(setup.cuppingForm) ||
+      !isActiveFormPin(setup, setup.cuppingForm) || ![1,2,3].includes(setup.cuppingForm) ||
       setup.cuppingMode != null && !['open', 'blind'].includes(setup.cuppingMode) ||
-      setup.cuppingForm === 2 && setup.cuppingMode !== 'open') throw new Error('Save a verified draft before locking this session.');
+      setup.cuppingForm === 2 && setup.cuppingMode !== 'open' ||
+      setup.cuppingForm === 3 && (!['open','blind'].includes(setup.cuppingMode) || setup.samples.some(sample=>sample.cuppingMode!==setup.cuppingMode))) throw new Error('Save a verified draft before locking this session.');
   const issuer = await db.getFirstAsync('SELECT actor_id,incarnation,profile FROM sample_code_issuers WHERE session_id=?', [sessionId]);
   if (issuer?.actor_id !== actor || issuer.profile !== 103 || !issuer.incarnation) throw new Error('Session verification is unavailable.');
   const members = [];
@@ -364,7 +369,7 @@ async function removalContextWithDb(db,sessionId,actor){
   const receipts=await removalReceiptsWithDb(db,sessionId,actor,issuer.incarnation);
   // Even a blank saved response/recovery is not an unstarted setup assignment.
   // Check sample ownership from either direction, including malformed children.
-  for(const table of ['cva_response_revisions','legacy_responses','sample_feedback_entries','sample_defect_entries',
+  for(const table of ['cva_response_revisions','legacy_responses','custom_square_mile_response_revisions','custom_square_mile_recovery_drafts','sample_feedback_entries','sample_defect_entries',
     'sample_flavour_observations','local_response_streams','local_legacy_recovery_drafts','sample_feedback']){
     if(!await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name=?",[table]))continue;
     if(await db.getFirstAsync(`SELECT 1 FROM ${table} WHERE session_id=? OR sample_id IN (SELECT id FROM samples WHERE session_id=?) LIMIT 1`,[sessionId,sessionId]))removalFail();
@@ -504,7 +509,7 @@ async function reassignmentDestinationWithDb(db,destinationId,actor){
   const issuer=await db.getFirstAsync('SELECT * FROM sample_code_issuers WHERE session_id=?',[destinationId]);
   if(issuer?.actor_id!==actor||issuer.profile!==103||!validActor(issuer.incarnation))reassign.fail();
   const removals=await removalReceiptsWithDb(db,destinationId,actor,issuer.incarnation);
-  for(const table of ['cva_response_revisions','legacy_responses','sample_feedback_entries','sample_defect_entries','sample_flavour_observations','local_response_streams','local_legacy_recovery_drafts','sample_feedback']){
+  for(const table of ['cva_response_revisions','legacy_responses','custom_square_mile_response_revisions','custom_square_mile_recovery_drafts','sample_feedback_entries','sample_defect_entries','sample_flavour_observations','local_response_streams','local_legacy_recovery_drafts','sample_feedback']){
     if(await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name=?",[table])&&
       await db.getFirstAsync(`SELECT 1 FROM ${table} WHERE session_id=? OR sample_id IN (SELECT id FROM samples WHERE session_id=?) LIMIT 1`,[destinationId,destinationId]))reassign.fail();
   }
@@ -739,7 +744,7 @@ export async function prepareDirectCupReassignmentWrite({destinationId,operation
     probeCategory='eligibility';const eligibility=await reassignmentEligibilityWithDb(db,destinationId,p.original,actor);if(eligibility.eligibility!==p.eligibility||eligibility.sourceToken!==p.sourceToken)direct.fail();
     probeCategory='staging-or-ack';
     const attemptId=generateId(),code=await reserveWithDb(db,destinationId,actor,attemptId),candidate=pendingSampleFields({id:generateId(),cupUUID:p.original.uid,cupNumber:draft.cupNumber,cuppingForm:base.setup.cuppingForm,cuppingMode:draft.cuppingMode,sampleNumber:base.setup.samples.length+1,sampleCode:code,coffeeNameOrigin:draft.coffeeNameOrigin.trim(),process:String(normalizeProcessKey(draft.process))});
-    if(candidate.cuppingForm===2&&candidate.cuppingMode!=='open')direct.fail();
+    if(candidate.cuppingForm===2&&candidate.cuppingMode!=='open'||candidate.cuppingForm===3&&(base.setup.cuppingMode!=null&&base.setup.cuppingMode!==candidate.cuppingMode||base.setup.cuppingMode===null&&base.setup.samples.length))direct.fail();
     const saveInput=pendingSaveInput({...base.setup,sessionUUID:destinationId,existingSessionId:destinationId,samplesInSession:base.setup.samples.length+1,status:'new',samples:[...base.setup.samples.map(pendingSampleFields),candidate],intent:'setup'});
     const payload=buildCompactSessionMetadata({...candidate,sessionUUID:destinationId,sessionName:base.setup.sessionName,sessionType:base.setup.sessionType,sessionDate:base.setup.sessionDate,samplesInSession:base.setup.samples.length+1}),frozen=directCodec.freezeAssignment(p.original,payload);
     const priorAttempts=[...p.priorAttempts,...(p.attempt?[{attemptId:p.attempt.attemptId,code:p.attempt.code,metadataHash:directCodec.metadataHash(p.attempt.frozen.payload),bytesHash:p.attempt.frozen.bytesHash}]:[])];
@@ -789,6 +794,7 @@ export async function commitDirectCupReassignment({destinationId,operationId,exp
     const {pending:p}=await currentDirectWithDb(db,destinationId,actor,operationId);if(p.revision!==expectedRevision||p.phase!=='write_verified')direct.fail();const a=p.attempt,c=a.candidate,now=new Date().toISOString();
     const oldMetadata=directCodec.metadata(p.original);
     const receipt={version:p.version,purpose:'direct',operationId,actor,destinationId,incarnation:p.incarnation,setupHash:p.setupHash,removalGeneration:p.removalGeneration,verifiedRevision:p.revision,uid:p.original.uid,kind:p.original.kind,settings:p.original.settings,oldSession:oldMetadata?.u??null,oldCode:oldMetadata?.z??null,oldMetadataHash:oldMetadata?directCodec.metadataHash(oldMetadata):null,oldBindingHash:p.oldBindingHash,sampleId:c.id,code:c.sampleCode,attemptId:a.attemptId,newMetadataHash:directCodec.metadataHash(a.frozen.payload),bytesHash:a.frozen.bytesHash,eligibility:p.eligibility,consentVersion:1,readHash:p.verification.readHash,at:p.verification.at,generation:all.direct.filter(r=>r.uid===p.original.uid).length+1,priorLegacyOps:all.legacy.filter(r=>r.uid===p.original.uid).map(r=>r.operationId),priorVector:p.bindingVector,...(p.version===2?{oldAssignmentHash:p.original.assignment.payloadHash}:{})};
+    if(c.cuppingForm===3){if(base.setup.cuppingMode!=null&&base.setup.cuppingMode!==c.cuppingMode)throw new Error('Custom session mode conflicts with assigned sample.');await db.runAsync('UPDATE sessions SET cupping_mode=? WHERE id=?',[c.cuppingMode,destinationId]);}
     await db.runAsync('INSERT INTO samples(id,session_id,cup_uuid,cup_number,cupping_form,cupping_mode,sample_number,sample_code,sample_metadata_json,coffee_name_origin,process,position_index,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',[c.id,destinationId,c.cupUUID,c.cupNumber,c.cuppingForm,c.cuppingMode,c.sampleNumber,c.sampleCode,JSON.stringify(validateMetadata(a.frozen.payload)),c.coffeeNameOrigin,c.process,base.setup.samples.length,now,now]);
     await db.runAsync("UPDATE sessions SET samples_in_session=?,form_locked=1,status='new',updated_at=? WHERE id=?",[base.setup.samples.length+1,now,destinationId]);
     await db.runAsync('INSERT INTO sample_code_commit_outcomes(session_id,operation_id,actor_id,outcome_json) VALUES(?,?,?,?)',[destinationId,a.attemptId,actor,JSON.stringify({sessionId:destinationId,status:'new',savedSampleCount:base.setup.samples.length+1,issuerIncarnation:p.incarnation,removalGeneration:p.removalGeneration})]);
@@ -1012,6 +1018,7 @@ export async function stagePendingSampleAddition({sessionId,expectedOperationId=
       const committed=await db.getFirstAsync('SELECT id FROM samples WHERE session_id=? AND sample_code=?',[sessionId,observed.z]);
       if(observed.u!==sessionId||!issued||committed)throw new Error('This cup has another assignment. Use a fresh or manually cleared cup. No cup was written.');
     }
+    if(setup.cuppingForm===3&&(setup.cuppingMode!=null&&setup.cuppingMode!==sample.cuppingMode||setup.cuppingMode===null&&setup.samples.length))throw new Error('Custom session cupping mode is already fixed. No cup was written.');
     const operationId=generateId();
     sample.id=generateId();
     sample.sampleCode=await reserveWithDb(db,sessionId,actor,operationId);
@@ -1030,9 +1037,9 @@ export async function stagePendingSampleAddition({sessionId,expectedOperationId=
     const expected=setup.samples.map(pendingSampleFields);
     if(priorIndex>=0)expected[priorIndex]=sample;else expected.push(sample);
     if(canonicalize(input.samples)!==canonicalize(expected))throw new Error('Session samples changed before writing. No cup was written.');
-    const responses=await db.getAllAsync(input.cuppingForm===1
-      ? 'SELECT sm.cup_uuid AS cupUUID,sm.cup_number AS cupCount FROM samples sm JOIN cva_response_revisions r ON r.sample_id=sm.id WHERE sm.session_id=?'
-      : 'SELECT sm.cup_uuid AS cupUUID,sm.cup_number AS cupCount FROM samples sm JOIN legacy_responses r ON r.sample_id=sm.id WHERE sm.session_id=?',[sessionId]);
+    const responseTable=input.cuppingForm===1?'cva_response_revisions':input.cuppingForm===2?'legacy_responses':input.cuppingForm===3?'custom_square_mile_response_revisions':null;
+    if(!responseTable)tastingFail('tasting:unsupported');
+    const responses=await db.getAllAsync(`SELECT sm.cup_uuid AS cupUUID,sm.cup_number AS cupCount FROM samples sm JOIN ${responseTable} r ON r.sample_id=sm.id WHERE sm.session_id=?`,[sessionId]);
     if(responses.some(prior=>!input.samples.some(next=>next.cupUUID===prior.cupUUID && next.cupNumber===Number(prior.cupCount))))throw new Error('A sample with a saved response cannot have its cup count changed. No cup was written.');
     const metadata=buildCompactSessionMetadata({...sample,process:sample.process,sessionUUID:sessionId,
       sessionName:input.sessionName,sessionType:input.sessionType,sessionDate:input.sessionDate,
@@ -1413,7 +1420,7 @@ async function recomputeSessionProgressStatusWithDb(db, sessionId) {
   }
 
   if (currentStatus === 'new') {
-    const provenance = await db.getFirstAsync('SELECT local_creator_profile_id AS creator FROM sessions WHERE id = ?', [normalizedSessionId]);
+  const provenance = await db.getFirstAsync('SELECT local_creator_profile_id AS creator FROM sessions WHERE id = ?', [normalizedSessionId]);
     if (provenance?.creator) return 'new';
   }
 
@@ -1528,7 +1535,7 @@ export async function saveSessionWithSamples({
   pendingSampleOperationId = null,
 }) {
   if (!['save', 'setup'].includes(intent)) throw new Error('Unsupported session save intent.');
-  if (cuppingForm !== 1 && cuppingForm !== 2) {
+  if (![1,2,3].includes(cuppingForm)) {
     throw new Error("The session form is missing or unsupported. No session was saved.");
   }
   const pinnedForm = formIdentity(cuppingForm);
@@ -1566,6 +1573,8 @@ export async function saveSessionWithSamples({
     throw new Error('SCA Legacy Blind Cupping is not yet available. No session or cup assignment was saved.');
   }
 
+  const customMode=cuppingForm===3?(normalizedSamples[0]?.cuppingMode??cuppingMode??null):null;
+  if(cuppingForm===3&&((customMode!==null&&!['open','blind'].includes(customMode))||normalizedSamples.some(sample=>sample.cuppingMode!==customMode)||cuppingMode!=null&&cuppingMode!==customMode))throw new Error('Custom session samples must use one cupping mode. No session was saved.');
   const db = await getLocalDatabase();
   const nowIso = new Date().toISOString();
   const sessionId = normalizedSessionId;
@@ -1643,6 +1652,14 @@ export async function saveSessionWithSamples({
       }
     }
 
+    if(cuppingForm===3&&!normalizedSamples.length&&customMode!==null&&existingSession?.cuppingMode==null)throw new Error('Custom mode is fixed by the first verified sample.');
+    if(existingSession?.cuppingForm===3){
+      if(existingSession.cuppingMode!==null&&existingSession.cuppingMode!==customMode)throw new Error('The Custom session cupping mode is already fixed.');
+      if(existingSession.cuppingMode===null&&Number((await db.getFirstAsync('SELECT COUNT(*) AS count FROM samples WHERE session_id=?',[sessionId])).count)>0)throw new Error('Custom session mode is unavailable. No record was changed.');
+      if(existingSession.status==='complete')throw new Error('This completed session is read-only. No record was changed.');
+      const captured=await db.getAllAsync('SELECT sm.cup_uuid AS cupUUID,sm.cup_number AS cupCount FROM samples sm JOIN custom_square_mile_response_revisions r ON r.sample_id=sm.id WHERE sm.session_id=?',[sessionId]);
+      if(captured.some(prior=>!normalizedSamples.some(next=>next.cupUUID===prior.cupUUID&&next.cupNumber===prior.cupCount)))throw new Error('A sample with a saved response cannot be removed or have its cup count changed.');
+    }
     const createdAt = existingSession?.created_at || nowIso;
     const savedPin = cuppingForm === 1 && isPrototypeCvaPin(existingSession)
       ? { f: 1, ...PROTOTYPE_CVA_PIN } : pinnedForm;
@@ -1690,7 +1707,7 @@ export async function saveSessionWithSamples({
         savedPin.form_key,
         savedPin.form_version,
         savedPin.form_hash,
-        cuppingForm === 2 ? 'open' : null,
+        cuppingForm === 2 ? 'open' : cuppingForm===3?customMode:null,
         Number(existingSession?.formLocked) === 1 || normalizedSamples.length > 0 ? 1 : 0,
         createdAt,
         nowIso,
@@ -1948,28 +1965,29 @@ async function getLocalTastingPresentationWithDb(db, sessionId, purpose, actor) 
   const samples = raw.samples || [];
   const activation = await creatorActivationWithDb(db, sessionId);
   const targetActive = sample => creatorTargetActive(activation, actor, sample.id);
-  const activePin = isActiveFormPin(raw, 1) || isActiveFormPin(raw, 2);
+  const activePin = isCustomSquareMilePin(raw) || isActiveFormPin(raw, 1) || isActiveFormPin(raw, 2);
   const supported = (activePin || isCanonicalCvaReadPin(raw)) &&
     ['new', 'pending', 'in_progress', 'complete'].includes(raw.status) &&
     samples.every(sample => sample.cuppingForm === raw.cuppingForm && Number.isInteger(sample.cupNumber) && sample.cupNumber >= 1 && sample.cupNumber <= 8);
   const modes = samples.map(sample => sample.cuppingMode);
   const knownSessionMode = raw.cuppingMode == null || ['open', 'blind'].includes(raw.cuppingMode);
   const validMode = knownSessionMode && (samples.length ? modes.every(mode => ['open','blind'].includes(mode)) : ['open','blind'].includes(raw.cuppingMode)) &&
-    (raw.cuppingForm !== 2 || raw.cuppingMode === 'open' && modes.every(mode => mode === 'open'));
+    (raw.cuppingForm !== 2 || raw.cuppingMode === 'open' && modes.every(mode => mode === 'open')) &&
+    (raw.cuppingForm!==3||['open','blind'].includes(raw.cuppingMode)&&modes.every(mode=>mode===raw.cuppingMode));
   const open = validMode && raw.cuppingMode === 'open';
   // An empty, unassigned CVA draft chooses mode when its first sample is added.
   // NULL here is not the same as malformed non-null or conflicting assigned mode.
   let verifiedEmptyRemoval=false;
-  if(!samples.length&&raw.status==='new'&&isLocalCreator&&raw.cuppingForm===1&&raw.cuppingMode==null){
+  if(!samples.length&&raw.status==='new'&&isLocalCreator&&[1,3].includes(raw.cuppingForm)&&raw.cuppingMode==null){
     const issuer=await db.getFirstAsync('SELECT incarnation,actor_id FROM sample_code_issuers WHERE session_id=?',[sessionId]);
     if(issuer?.actor_id===actor)verifiedEmptyRemoval=(await removalReceiptsWithDb(db,sessionId,actor,issuer.incarnation)).length>0;
   }
-  const setupModeValid = validMode || (!samples.length && raw.cuppingForm === 1 && raw.cuppingMode == null && (!raw.formLocked||verifiedEmptyRemoval));
+  const setupModeValid = validMode || (!samples.length && raw.cuppingMode == null && (raw.cuppingForm===1&&(!raw.formLocked||verifiedEmptyRemoval)||raw.cuppingForm===3&&!raw.formLocked));
   let setupUnlocked = false;
   try { setupUnlocked = !(await setupLockWithDb(db, sessionId)); } catch { /* damaged lock denies setup */ }
   const canManageSetup = Boolean(activePin && supported && setupModeValid && isLocalCreator && !state.started && setupUnlocked && raw.status !== 'complete');
   const emptyCvaDraftSetup = purpose === 'setup' && canManageSetup && raw.status === 'new' &&
-    !samples.length && raw.cuppingForm === 1 && raw.cuppingMode == null && (!raw.formLocked||verifiedEmptyRemoval);
+    !samples.length && [1,3].includes(raw.cuppingForm) && raw.cuppingMode == null && (!raw.formLocked||verifiedEmptyRemoval);
   const preparation = purpose === 'setup' && canManageSetup;
   const showSample = sample => Boolean(supported && validMode && (sample.cuppingMode === 'open' || targetActive(sample) && state.revealed || preparation));
   // This aggregate is conservative metadata only. Never use it for a target's
@@ -2035,6 +2053,7 @@ async function creatorRemovalContextWithDb(db, sessionId, sampleId, actor) {
   const revision = await revisionWithDb(db, sessionId, actor);
   if (!revision.matches || await db.getFirstAsync('SELECT local_profile_id FROM local_tasting_revisions WHERE session_id=? AND local_profile_id<>? LIMIT 1', [sessionId,actor])) return denied;
   if (session.cuppingForm === 1) await readCanonicalCva(db, sessionId, sampleId);
+  else if(session.cuppingForm===3)await readCustomSquareMileWithDb(db,sessionId,sampleId,actor);
   else await getLegacyResponseWithDb(db, sessionId, sampleId);
   const recovery = await db.getAllAsync('SELECT * FROM local_legacy_recovery_drafts WHERE sample_id=? ORDER BY local_profile_id', [sampleId]);
   for (const row of recovery) {
@@ -2045,13 +2064,16 @@ async function creatorRemovalContextWithDb(db, sessionId, sampleId, actor) {
     try { if (canonicalize(JSON.parse(row.response_json)) !== row.response_json || !validateResponse({...trustedLegacySession(session),cup_count:sample.cupNumber,response:JSON.parse(row.response_json),complete:false},trustedLegacySession(session)).ok) return denied; }
     catch { return denied; }
   }
-  const childTables = ['sample_feedback_entries','sample_defect_entries','sample_flavour_observations','cva_response_revisions','legacy_responses','local_response_streams'];
+  const customRecovery = await db.getAllAsync('SELECT * FROM custom_square_mile_recovery_drafts WHERE sample_id=? ORDER BY local_profile_id',[sampleId]);
+  if(customRecovery.some(row=>session.cuppingForm!==3||row.session_id!==sessionId||row.local_profile_id!==actor))return denied;
+  if(session.cuppingForm===3)await customStore.readRecoveryWithDb(db,{sessionId,sampleId,actor,capability:customCapability(actor)});
+  const childTables = ['sample_feedback_entries','sample_defect_entries','sample_flavour_observations','cva_response_revisions','legacy_responses','custom_square_mile_response_revisions','custom_square_mile_recovery_drafts','local_response_streams'];
   if (await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name='sample_feedback'")) childTables.push('sample_feedback');
   for (const table of childTables) {
     if (await db.getFirstAsync(`SELECT sample_id FROM ${table} WHERE sample_id=? AND (session_id IS NULL OR session_id<>?) LIMIT 1`,[sampleId,sessionId])) return denied;
   }
   return { canRemove:true, kind:policy.kind==='participant'?'participant-tasting':'creator-tasting', label:sample.sampleCode,
-    removalToken:sha256(canonicalize({actor,sessionId,sampleId,generation,activation:{...activation},revision:revision.revision,hash:revision.hash,recovery:recovery.map(row=>({...row}))})) };
+    removalToken:sha256(canonicalize({actor,sessionId,sampleId,generation,activation:{...activation},revision:revision.revision,hash:revision.hash,recovery:recovery.map(row=>({...row})),...(session.cuppingForm===3?{customRecovery:customRecovery.map(row=>({...row}))}:{})})) };
 }
 
 export async function removeCreatorTastingSample({sessionId,sampleId,expectedRemovalToken} = {}) {
@@ -2081,6 +2103,8 @@ async function removeEnrolledTastingSample({sessionId,sampleId,expectedRemovalTo
         await writeStreamWithDb(handle,{sessionId:command.sessionId,sampleId:command.sampleId,form:1,actor});
         return {}; // Repository owns progress; clearing is not a tasting start.
       });
+    } else if(session.cuppingForm===3){
+      for(const table of ['custom_square_mile_response_revisions','custom_square_mile_recovery_drafts'])await txn.runAsync(`DELETE FROM ${table} WHERE session_id=? AND sample_id=? AND local_profile_id=?`,[command.sessionId,command.sampleId,actor]);
     } else await txn.runAsync('DELETE FROM legacy_responses WHERE session_id=? AND sample_id=?',[command.sessionId,command.sampleId]);
     await txn.runAsync('DELETE FROM local_legacy_recovery_drafts WHERE session_id=? AND sample_id=? AND local_profile_id=?',[command.sessionId,command.sampleId,actor]);
     for (const table of ['sample_feedback_entries','sample_defect_entries','sample_flavour_observations']) {
@@ -2116,7 +2140,7 @@ async function participantRemovalContextWithDb(db, sessionId, sampleId, actor) {
   const creator = await db.getFirstAsync('SELECT local_creator_profile_id AS creator FROM sessions WHERE id=?', [sessionId]);
   const sample = session?.samples.find(row => row.id === sampleId);
   if (!session || creator?.creator !== null || !sample ||
-      !isActiveFormPin(session, session.cuppingForm) || ![1,2].includes(session.cuppingForm) ||
+      !(isCustomSquareMilePin(session)||isActiveFormPin(session, session.cuppingForm)) || ![1,2,3].includes(session.cuppingForm) ||
       !['pending','in_progress'].includes(session.status) || sample.cuppingForm !== session.cuppingForm ||
       !Number.isInteger(sample.cupNumber) || sample.cupNumber < 1 || sample.cupNumber > 8 ||
       !['blind','open'].includes(sample.cuppingMode) || session.cuppingForm === 2 && (session.cuppingMode !== 'open' || sample.cuppingMode !== 'open')) return denied;
@@ -2138,7 +2162,10 @@ async function participantRemovalContextWithDb(db, sessionId, sampleId, actor) {
     try { if (!validateResponse({ ...trustedLegacySession(session), cup_count:sample.cupNumber, response:JSON.parse(row.response_json), complete:false }, trustedLegacySession(session)).ok) return denied; }
     catch { return denied; }
   }
-  const childTables = ['sample_feedback_entries','sample_defect_entries','sample_flavour_observations','cva_response_revisions','legacy_responses','local_response_streams'];
+  const customRecovery = await db.getAllAsync('SELECT * FROM custom_square_mile_recovery_drafts WHERE sample_id=? ORDER BY local_profile_id',[sampleId]);
+  if(customRecovery.some(row=>session.cuppingForm!==3||row.session_id!==sessionId||row.local_profile_id!==actor))return denied;
+  if(session.cuppingForm===3)await customStore.readRecoveryWithDb(db,{sessionId,sampleId,actor,capability:customCapability(actor)});
+  const childTables = ['sample_feedback_entries','sample_defect_entries','sample_flavour_observations','cva_response_revisions','legacy_responses','custom_square_mile_response_revisions','custom_square_mile_recovery_drafts','local_response_streams'];
   const oldFeedback = await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name='sample_feedback'");
   if (oldFeedback) childTables.push('sample_feedback');
   for (const table of childTables) {
@@ -2150,11 +2177,12 @@ async function participantRemovalContextWithDb(db, sessionId, sampleId, actor) {
   // granting destructive local removal; unknown policy/identity is not authority.
   if (access.source) {
     if (session.cuppingForm === 1) await readCanonicalCva(db, sessionId, sampleId);
+    else if(session.cuppingForm===3)await readCustomSquareMileWithDb(db,sessionId,sampleId,actor);
     else await getLegacyResponseWithDb(db, sessionId, sampleId);
   }
   const label = `Sample ${Number(sample.sampleNumber) || session.samples.indexOf(sample) + 1}`;
   return { canRemove: true, label, removalToken: sha256(canonicalize({ version:1, actor, sessionId, sampleId,
-    sample:{...sample}, creator:null, revision:revision.revision, hash:revision.hash, recovery:recovery.map(row=>({...row})) })) };
+    sample:{...sample}, creator:null, revision:revision.revision, hash:revision.hash, recovery:recovery.map(row=>({...row})),...(session.cuppingForm===3?{customRecovery:customRecovery.map(row=>({...row}))}:{}) })) };
 }
 
 export async function getParticipantSampleRemovalContext(sessionId, sampleId) {
@@ -2207,7 +2235,7 @@ export async function completeLocalTasting(sessionId, { expectedContextToken } =
     if (!expectedContextToken || expectedContextToken !== presentation.tasting.contextToken) tastingFail('tasting:stale_context');
     // Validate current pin/mode before returning an idempotent acknowledgement.
     const session = await getSessionByIdWithDb(txn, sessionId);
-    if ((!isActiveFormPin(session, 1) && !isActiveFormPin(session, 2)) ||
+    if ((!isCustomSquareMilePin(session) && !isActiveFormPin(session, 1) && !isActiveFormPin(session, 2)) ||
         !['new', 'pending', 'in_progress', 'complete'].includes(session.status)) tastingFail('tasting:unsupported');
     const creatorCompletion = await creatorCompletionWithDb(txn,sessionId,actor);
     if (creatorCompletion) {
@@ -2217,7 +2245,7 @@ export async function completeLocalTasting(sessionId, { expectedContextToken } =
       // response/finality or UI summaries. Recovery is not a saved result.
       for (const target of creatorCompletion.snapshot.active) {
         const access=await streamWithDb(txn,sessionId,target.id,session.cuppingForm,actor);
-        const saved=session.cuppingForm===1 ? await readCanonicalCva(txn,sessionId,target.id) : await getLegacyResponseWithDb(txn,sessionId,target.id);
+        const saved=session.cuppingForm===1 ? await readCanonicalCva(txn,sessionId,target.id) : session.cuppingForm===3 ? await readCustomSquareMileWithDb(txn,sessionId,target.id,actor) : await getLegacyResponseWithDb(txn,sessionId,target.id);
         if (access.state!=='mine' || !saved.complete || !saved.result?.ok) incompleteSamples.push({sampleId:target.id,label:target.code});
       }
       if (incompleteSamples.length) {
@@ -2283,7 +2311,8 @@ export async function adoptSavedTasting({ sessionId, sampleId, expectedSourceTok
     const session = await getSessionByIdWithDb(txn, sessionId);
     if (!(await revisionWithDb(txn, sessionId, actor)).matches) tastingFail('tasting:stale_content');
     form = session?.cuppingForm;
-    if ((!isActiveFormPin(session, 1) && !isActiveFormPin(session, 2)) || !['new', 'pending', 'in_progress'].includes(session?.status)) tastingFail('tasting:read_only');
+    if(form===3)tastingFail('tasting:review_unavailable');
+    if ((!isCustomSquareMilePin(session) && !isActiveFormPin(session, 1) && !isActiveFormPin(session, 2)) || !['new', 'pending', 'in_progress'].includes(session?.status)) tastingFail('tasting:read_only');
     if (await adoptionDuplicateWithDb(txn, sessionId, sampleId, actor, expectedSourceToken)) {
       committedSource = await adoptionAckIdentityWithDb(txn, sessionId, sampleId, form, actor);
       await requireSameTastingActor(actor); return;
@@ -2483,6 +2512,7 @@ async function importSessionWithDb(db, {
   if (f === 2 && (existing ? existing.cuppingMode !== 'open' : cuppingMode !== 'open')) {
     throw new Error('SCA Legacy cup is not linked to a trusted local Open Cupping session. No local data was changed.');
   }
+  if(f===3&&(!['open','blind'].includes(cuppingMode)||existing&&existing.cuppingMode!==cuppingMode))throw new Error('Custom cup mode conflicts with its session. No local data was changed.');
   if (f === 2 && existing) return existing;
   const provenance = existing && await db.getFirstAsync('SELECT local_creator_profile_id AS creator FROM sessions WHERE id = ?', [existing.id]);
   if (provenance?.creator) {
@@ -2537,7 +2567,7 @@ async function importSessionWithDb(db, {
       pinnedForm.form_key,
       pinnedForm.form_version,
       pinnedForm.form_hash,
-      f === 2 ? 'open' : null,
+      f === 2 ? 'open' : f===3?cuppingMode:null,
       createdAt,
       nowIso,
     ]
@@ -2556,7 +2586,7 @@ async function importSessionWithDb(db, {
     formKey: pinnedForm.form_key,
     formVersion: pinnedForm.form_version,
     formHash: pinnedForm.form_hash,
-    cuppingMode: f === 2 ? 'open' : null,
+    cuppingMode: f === 2 ? 'open' : f===3?cuppingMode:null,
     createdAt,
     updatedAt: nowIso,
   };
@@ -2627,6 +2657,7 @@ async function importSampleWithDb(db, {
     const captured = await db.getFirstAsync('SELECT revision FROM cva_response_revisions WHERE sample_id = ? LIMIT 1', [existing.id]);
     if (captured && existing.cupNumber !== nextCupNumber) throw new Error('Cannot change the cup count after a CVA response was saved.');
   }
+  if(nextCuppingForm===3&&existing&&existing.cupNumber!==nextCupNumber&&await db.getFirstAsync('SELECT id FROM custom_square_mile_response_revisions WHERE sample_id=? LIMIT 1',[existing.id]))throw new Error('Cannot change cup count after a saved response.');
   if (nextCuppingForm === 2 && existing && Number(existing.cupNumber) !== nextCupNumber) {
     const responseRow = await db.getFirstAsync('SELECT sample_id FROM legacy_responses WHERE sample_id = ? LIMIT 1', [existing.id]);
     if (responseRow) throw new Error('Cannot change the cup count after a Legacy response was saved. No local record was changed.');
@@ -2637,6 +2668,7 @@ async function importSampleWithDb(db, {
   if (nextCuppingForm === 2 && (pinnedSession.cuppingMode !== 'open' || nextCuppingMode !== 'open')) {
     throw new Error('SCA Legacy Blind Cupping is not yet available. No local record was changed.');
   }
+  if(nextCuppingForm===3&&pinnedSession.cuppingMode!==nextCuppingMode)throw new Error('Custom cup mode conflicts with its session.');
   const provenance = await db.getFirstAsync('SELECT local_creator_profile_id AS creator FROM sessions WHERE id = ?', [normalizedSessionId]);
   const observedCount = observedPositiveInteger(cupNumber, 8);
   const observedPosition = observedPositiveInteger(sampleNumber);
@@ -2792,6 +2824,7 @@ async function resolveCodeSampleFromMetadata({cupUUID,metadata,isScanCurrent=nul
     await assertNoPendingWithDb(txn,session.id);
     await assertAssessmentReadyWithDb(txn,session.id);
     const setup=await getSessionByIdWithDb(txn,session.id), mode=observed.m==='b'?'blind':'open';
+    if(observed.f===3&&setup.cuppingMode!==mode)throw new Error('Custom cup mode conflicts with its session.');
     if(!isActiveFormPin(setup,observed.f)||setup.cuppingMode!=null&&!['open','blind'].includes(setup.cuppingMode)||observed.f===2&&setup.cuppingMode!=='open'||setup.samples.some(sample=>sample.cuppingForm!==observed.f||!['open','blind'].includes(sample.cuppingMode)||observed.f===2&&sample.cuppingMode!=='open'))throw new Error('Cup form or mode conflicts with this session.');
     const creator=await txn.getFirstAsync('SELECT local_creator_profile_id AS creator FROM sessions WHERE id=?',[session.id]);
     let sample=setup.samples.find(row=>row.sampleCode===observed.z);
@@ -2978,6 +3011,108 @@ async function deleteLocalSessionById(db, sessionId) {
   await db.runAsync("DELETE FROM sessions WHERE id = ?", [normalizedSessionId]);
   return { deleted: true };
 }
+
+// Candidate-only data capability. Default form registry, setup and NFC remain
+// closed until the complete Custom integration is separately activated.
+function customCapability(actor) {
+  return {registry:CUSTOM_REGISTRY,async authorize(txn,{sessionId,sampleId,intent}) {
+    await requireSameTastingActor(actor);
+    await assertAssessmentReadyWithDb(txn,sessionId,sampleId,actor);
+    const session=await txn.getFirstAsync(`SELECT cupping_form AS cuppingForm,form_key AS formKey,form_version AS formVersion,
+      form_hash AS formHash,cupping_mode AS mode,local_creator_profile_id AS creator FROM sessions WHERE id=?`,[sessionId]);
+    if(!isCustomSquareMilePin(session)||!['open','blind'].includes(session.mode))tastingFail('tasting:unsupported');
+    const sample=await txn.getFirstAsync('SELECT cupping_form AS form,cupping_mode AS mode,cup_number AS count FROM samples WHERE session_id=? AND id=?',[sessionId,sampleId]);
+    if(!sample||sample.form!==3||sample.mode!==session.mode||!Number.isInteger(sample.count)||sample.count<1||sample.count>8)tastingFail('tasting:unsupported');
+    const policy=await assertCreatorTargetActiveWithDb(txn,sessionId,sampleId,actor);
+    const lock=await setupLockWithDb(txn,sessionId);
+    if(policy?.creator!==actor||!policy||session.creator!==null&&session.creator!==actor||policy.kind!=='participant'&&!lock)tastingFail('tasting:scan_to_activate');
+    const removalGeneration=await creatorRemovalGenerationWithDb(txn,sessionId,sampleId,actor,policy);
+    const activation=policy.rows.find(row=>row.sample_id===sampleId);
+    const binding={kind:policy.kind||'creator',snapshot:policy.snapshot,activation:{...activation},pin:CUSTOM_PIN,count:sample.count,mode:sample.mode,
+      creator:session.creator,lock:lock?{...lock}:null,removalGeneration};
+    const token=sha256(canonicalize({actor,sessionId,sampleId,binding}));
+    await requireSameTastingActor(actor);
+    return {allowed:true,actor,sessionId,sampleId,contextToken:token,removalGeneration,binding};
+  }};
+}
+async function readCustomSquareMileWithDb(db,sessionId,sampleId,actor) {
+  return customStore.readWithDb(db,{sessionId,sampleId,actor,capability:customCapability(actor)});
+}
+const customDescriptors=response=>Array.from(new Map(tokenizeFlavourKeywords(response.general_comments||'').filter(token=>token.type==='pill')
+  .map(token=>[token.keyword,{keyword:token.keyword,label:token.keyword,colour:token.colour,sourceField:'general_comments'}])).values());
+export async function getCustomSquareMileResponse(sessionId,sampleId) {
+  const db=await getLocalDatabase(),actor=await getLocalProfileIdentity();let output;
+  await db.withExclusiveTransactionAsync(async txn=>{
+    const capability=customCapability(actor),scope={sessionId,sampleId,actor,capability};
+    const saved=await customStore.readWithDb(txn,scope),recovery=await customStore.readRecoveryWithDb(txn,scope);
+    const accessible=await withTastingResponseAccess(txn,sessionId,sampleId,3,saved,actor);
+    output={trusted:saved.trusted,n:saved.n,revision:saved.revision,response:saved.response,descriptors:saved.descriptors,
+      complete:saved.complete,result:saved.result,errors:saved.errors,everComplete:saved.everComplete,savedFingerprint:saved.savedFingerprint,
+      removalGeneration:saved.removalGeneration,recoveryDraft:recovery.response,recoveryRowToken:recovery.rowToken,draftRevision:recovery.draftRevision,
+      access:accessible.access,identity:accessible.identity,tasting:accessible.tasting};
+    await requireSameTastingActor(actor);
+  });
+  await requireSameTastingActor(actor);
+  return output;
+}
+function freezeCustomCommand(input) {
+  // No authority/actor/capability can enter through a UI command.
+  const keys=['sessionId','sampleId','response','expectedRevision','expectedIdentity','expectedCupCount','expectedFingerprint',
+    'expectedTastingContextToken','expectedRemovalGeneration','expectedRecoveryRowToken','expectedDraftRevision'];
+  const copy={};for(const key of keys)if(Object.hasOwn(input||{},key))copy[key]=input[key];
+  try{return JSON.parse(canonicalize(copy));}catch{tastingFail('custom:malformed_command');}
+}
+async function mutateCustomSquareMile(input,intent) {
+  const command=freezeCustomCommand(input),db=await getLocalDatabase(),actor=await getLocalProfileIdentity();
+  let outcome,ack;
+  await db.withExclusiveTransactionAsync(async txn=>{
+    await requireSameTastingActor(actor);
+    const enrolled=await enrolledSaveContextWithDb(txn,command.sessionId,command.sampleId,actor,command.expectedTastingContextToken);
+    if(!enrolled)tastingFail('tasting:scan_to_activate');
+    const capability=customCapability(actor),scope={sessionId:command.sessionId,sampleId:command.sampleId,actor,capability};
+    const prior=await customStore.readWithDb(txn,scope),draft=await customStore.readRecoveryWithDb(txn,scope);
+    // Validate the original UI revision, pin, fingerprint and draft CAS BEFORE
+    // binding ownership or reopening completion. Adapter repeats these guards.
+    if(command.expectedRevision!==prior.revision||canonicalize(command.expectedIdentity)!==canonicalize(prior.trusted.identity)||
+      command.expectedCupCount!==prior.n||command.expectedFingerprint!==prior.savedFingerprint||command.expectedRemovalGeneration!==prior.removalGeneration||
+      !Object.hasOwn(command,'expectedRecoveryRowToken')||command.expectedRecoveryRowToken!==draft.rowToken||command.expectedDraftRevision!==draft.draftRevision)tastingFail('custom:stale_context');
+    const access=await streamWithDb(txn,command.sessionId,command.sampleId,3,actor);
+    if(!access.canWrite&&!enrolled.canEditCompleted)tastingFail('tasting:foreign_stream');
+    const internal={...command,actor,capability,expectedTastingContextToken:prior.contextToken};
+    if(intent==='recovery')outcome=await customStore.writeRecoveryWithDb(txn,internal);
+    else if(intent==='discard')outcome=await customStore.discardRecoveryWithDb(txn,internal);
+    else {
+      const before=await revisionWithDb(txn,command.sessionId,actor);if(!before.matches)tastingFail('tasting:stale_content');
+      const changed=prior.response?canonicalize(command.response)!==canonicalize(prior.response):hasScoreOrNote(command.response,3);
+      if(changed){
+        await persistHistoryWithDb(txn,command.sessionId);
+        if(enrolled.canEditCompleted)await txn.runAsync("UPDATE sessions SET status='pending' WHERE id=?",[command.sessionId]);
+        await writeStreamWithDb(txn,{sessionId:command.sessionId,sampleId:command.sampleId,form:3,actor});
+      }
+      outcome=await customStore.saveWithDb(txn,internal,generateId,changed?customDescriptors:()=>prior.descriptors);
+      if(outcome.saved){
+        await commitRevisionWithDb(txn,command.sessionId,actor,{starts:hasScoreOrNote(command.response,3)});
+        await recomputeSessionProgressStatusWithDb(txn,command.sessionId);
+      }
+    }
+    // Real private authority is checked again after async adapter work; no
+    // presentation/aggregate recursion inside the adapter's stable binding.
+    const finalAuthority=await capability.authorize(txn,{sessionId:command.sessionId,sampleId:command.sampleId,intent});
+    if(finalAuthority.contextToken!==prior.contextToken)tastingFail('custom:stale_authorization');
+    const saved=await customStore.readWithDb(txn,scope),recovery=await customStore.readRecoveryWithDb(txn,scope);
+    const presentation=await getLocalTastingPresentationWithDb(txn,command.sessionId,'tasting',actor);
+    ack={revision:saved.revision,fingerprint:saved.savedFingerprint,recovery:recovery.rowToken,token:presentation.tasting.contextToken};
+    await requireSameTastingActor(actor);
+  });
+  await requireSameTastingActor(actor);
+  const acknowledged=await getCustomSquareMileResponse(command.sessionId,command.sampleId);
+  await requireSameTastingActor(actor);
+  if(acknowledged.revision!==ack.revision||acknowledged.savedFingerprint!==ack.fingerprint||acknowledged.recoveryRowToken!==ack.recovery||acknowledged.tasting.contextToken!==ack.token)tastingFail('tasting:ack_changed');
+  return {ok:true,...outcome,...acknowledged};
+}
+export async function saveCustomSquareMileResponse(input){return mutateCustomSquareMile(input,'save');}
+export async function saveCustomSquareMileRecoveryDraft(input){return mutateCustomSquareMile(input,'recovery');}
+export async function discardCustomSquareMileRecoveryDraft(input){return mutateCustomSquareMile(input,'discard');}
 
 function trustedLegacySession(session) {
   if (!isPinnedForm(session, 2) || session.cuppingMode !== 'open') {
@@ -3220,6 +3355,11 @@ async function getSessionSampleFinalStatusWithDb(db, sessionId) {
   const selected=await creatorStatusesWithDb(db,normalizedSessionId);
   if (selected) return selected;
   if (isCanonicalCvaReadPin(session)) return canonicalCvaStatuses(db, normalizedSessionId);
+  if(isCustomSquareMilePin(session)) {
+    // No active selection means preparation/unscanned discovery, not permission
+    // to invoke an active-only private response reader or infer saved source.
+    return Object.fromEntries(session.samples.map(sample=>[sample.id,{customSquareMile:true,revision:0,response:null,descriptors:[],isComplete:false,finalScore:null,resultLabel:null,hasAnyFeedback:false,scoresByField:{},noteGroups:[]} ]));
+  }
   if (isPinnedForm(session, 2)) {
     trustedLegacySession(session);
     const rows = await db.getAllAsync(

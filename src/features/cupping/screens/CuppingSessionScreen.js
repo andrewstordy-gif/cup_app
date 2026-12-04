@@ -110,7 +110,7 @@ export function CuppingSessionScreen({
               title: visibleIdentity.sessionName || row.sessionDisplayId || "Untitled Session",
               category: visibleIdentity.sessionType,
               sampleCountLabel: sessionSampleCountLabel(presentation),
-              formLabel: isPinnedForm(loadedSession, 1) ? "SCA CVA" : isPinnedForm(loadedSession, 2) ? "SCA Legacy" : "",
+              formLabel: isPinnedForm(loadedSession, 1) ? "SCA CVA" : isPinnedForm(loadedSession, 2) ? "SCA Legacy" : isPinnedForm(loadedSession, 3) ? "Custom - Square Mile" : "",
               status: row.status || "new",
               statusLabel,
               uploadStatusLabel: presentation.tasting?.activeSelection === true && typeof presentation.tasting?.isLocalCreator === 'boolean' &&

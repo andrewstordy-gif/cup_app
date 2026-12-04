@@ -10,6 +10,12 @@ Each entry should include the date, the agent that made the change, and a short 
 
 ## [2026-12-04] — Codex PM/Release Manager
 
+- FORM-SQUARE-MILE-006 activates Custom - Square Mile for real Open/Blind sessions,
+  with independent indicators, manual integer Overall, General comments and its
+  own guarded response/recovery storage. Additive form3 metadata and schema5/user9
+  migration retain historical CVA/Legacy pins and source rows. Physical phone/NFC
+  acceptance remains pending; no distribution or TestFlight release is implied.
+
 - FORM-SQUARE-MILE-005 gives the development draft matching bounded minus/number/plus
   controls. Indicators start0; Overall starts blank, first minus7/plus8, then1–14.
   Values remain transient and independent; no production form/NFC change.

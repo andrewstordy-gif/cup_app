@@ -1,0 +1,71 @@
+{
+  "canonicalization_version": "cup-form-definition-jcs-v1",
+  "protocol_profile": "ndef4-r1",
+  "ndef_form_value": 3,
+  "form_key": "custom_square_mile_cupapp",
+  "form_version": "1.0.0",
+  "display_name": "Custom - Square Mile",
+  "source": {
+    "edition": "Cup App Product Owner-approved custom workflow, 4 December 2026",
+    "provenance": "Custom form based on the reviewed Square Mile workflow; not an official Square Mile or SCA standard"
+  },
+  "assessment_scope": "one_response_per_participant_per_sample",
+  "supported_identity_modes": ["open", "blind"],
+  "fields": [
+    {
+      "id": "indicators",
+      "type": "ordered_integer_mapping",
+      "keys": ["sweetness", "acidity", "mouthfeel", "aftertaste", "structure", "cooling"],
+      "minimum": -1,
+      "maximum": 1,
+      "new_response_default": 0,
+      "required_for_completion": true,
+      "requires_explicit_selection": false
+    },
+    {
+      "id": "overall",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 14,
+      "new_response_default": null,
+      "required_for_completion": true,
+      "draft_nullable": true,
+      "first_decrease_from_null": 7,
+      "first_increase_from_null": 8,
+      "step": 1
+    },
+    {
+      "id": "general_comments",
+      "type": "optional_text",
+      "new_response_default": "",
+      "required_for_completion": false,
+      "score_effect": "none"
+    }
+  ],
+  "validation": [
+    "response_identity_and_form_match_independently_trusted_session_pin",
+    "cup_count_integer_1_to_8_context_only",
+    "all_six_indicator_keys_present_integer_minus_1_to_plus_1",
+    "new_response_defaults_only_never_repair_missing_saved_values",
+    "overall_null_is_incomplete_integer_1_to_14_is_complete",
+    "optional_comments_absent_or_null_or_string",
+    "untouched_defaults_do_not_start_or_complete_tasting",
+    "no_unknown_response_fields"
+  ],
+  "scoring": {
+    "final": "overall",
+    "stored_unit": "integer_overall_points",
+    "display_decimals": 0,
+    "exact_denominator": 1,
+    "indicators_affect_overall": false,
+    "cup_count_affects_overall": false,
+    "automatic_pass_fail_classification": false,
+    "label": "Custom - Square Mile"
+  },
+  "descriptors": {
+    "source": "general_comments",
+    "policy": "existing_deterministic_keyword_catalogue",
+    "source_text_authoritative": true,
+    "score_effect": "none"
+  }
+}

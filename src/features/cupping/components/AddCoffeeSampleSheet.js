@@ -321,7 +321,7 @@ export function AddCoffeeSampleSheet({
               disabled={lockedCuppingMode}
               accessibilityRole="button"
               accessibilityLabel={lockedCuppingMode
-                ? `Cupping mode, ${cuppingModeLabel}, locked for SCA Legacy`
+                ? `Cupping mode, ${cuppingModeLabel}, locked${cuppingForm === 2 ? " for SCA Legacy" : " for this session"}`
                 : `Select cupping mode, current ${isCuppingModeDefault ? 'not selected' : cuppingModeLabel}`}
               accessibilityState={{ expanded: Boolean(cuppingModeAnchor), disabled: lockedCuppingMode }}
               style={[styles.metaRow, { paddingBottom: 14 * scale }]}
@@ -334,7 +334,7 @@ export function AddCoffeeSampleSheet({
                 <AppIcon name="chevron-down" role="icon_navigation" size={22} color={colors.inkSoft} />
               </View>
             </Pressable>
-            {lockedCuppingMode ? <Text style={styles.statusText}>SCA Legacy is Open Cupping only in this prototype. Blind tasting is not yet available.</Text> : null}
+            {lockedCuppingMode && cuppingForm === 2 ? <Text style={styles.statusText}>SCA Legacy is Open Cupping only in this prototype. Blind tasting is not yet available.</Text> : null}
 
             {statusMessage && !errorMessage ? <Text style={styles.statusText}>{statusMessage}</Text> : null}
           </ScrollView>

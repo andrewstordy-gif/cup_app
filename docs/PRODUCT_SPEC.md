@@ -39,7 +39,7 @@ A team should be able to buy compatible NFC tags and attach one to each existing
 
 - Release 1 works with compatible off-the-shelf NFC stickers; Stordy may also sell tested stickers, but third-party compatible tags remain supported.
 - Only hosts need paid accounts. Participants join, taste, and keep local results without an account or internet connection. Release 1 pricing remains TBC.
-- The host selects one of exactly two Release 1 forms for the session: SCA CVA or SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023). Every cup scan opens that form.
+- The host selects one of three Release 1 forms for the session: SCA CVA, SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023), or `Custom - Square Mile`. Every cup scan opens that pinned form.
 - Cup App operates offline throughout setup and tasting. A participant's results stay private on their device until they deliberately press **Share results** after completion.
 - Shared results and reports are available to the host through an online portal. The mobile app remains focused on running and participating in cuppings.
 - Release 1 uses native device voice capture/dictation with editable text. Smart Cup timing and temperature, supplier-label extraction, and AI descriptor identification/colouring belong to Release 2.
@@ -144,7 +144,7 @@ The product is therefore best understood as a **sample-identity and sensory-capt
 - Account-free join by link/QR/session code with display name only.
 - Scan cup to open the correct tasting screen.
 - Blind mode with revision-specific local reveal when that taster explicitly completes; saved tasting edits or participant sample changes reopen and hide details again under section 6.8. Reveal is separate from sharing.
-- Exactly two session forms: SCA CVA and SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023). Each includes the descriptive inputs appropriate to that form.
+- Three session forms: SCA CVA, SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023), and `Custom - Square Mile`. Each includes only its own descriptive inputs and scoring meaning.
 - Autosaved notes, descriptors, result, and optional score.
 - Native device voice capture/dictation for flavour notes, producing editable text with typed input as the fallback.
 - Deterministic matching of recognised SCA flavour-wheel descriptors to their established categories and colours; the text category remains visible and colour is never the only cue.
@@ -299,6 +299,21 @@ Purchasing/selection is not a Release 1 form and has no assigned NDEF form value
 - The product may simplify screen layout for use at the table, but it must preserve the meaning and required fields of the selected form.
 
 Release 1 stores observations locally and does not present note timing as sensory data. Results upload only after the participant explicitly chooses **Share results**. Release 2 uses the Smart Cup's automatic brew-start event to associate each note with meaningful elapsed brew time and measured temperature.
+
+### 6.6A Custom - Square Mile
+
+The Product Owner's 4 December 2026 addition is a named custom form, displayed exactly as `Custom - Square Mile`. It is not an official Square Mile/SCA standard or the general-purpose Purchasing/selection template in section 6.5. No James endorsement or additional workflow requirements are implied.
+
+- One response belongs to one participant and sample, independent of how many physical cups represent that sample. Existing 1–8-cup assignment and identity rules apply; cup count never changes this score.
+- Six independent indicators, in order: Sweetness, Acidity, Mouthfeel, Aftertaste, Structure, Cooling. Each starts at integer 0 and steps by 1 within −1..+1. These defaults count as valid indicator values; users need not touch every indicator. They never calculate or modify Overall.
+- Overall is manual, initially null/displayed as a dash. First decrease selects 7; first increase selects 8. Subsequent taps step by 1 within integer 1..14. The footer's Total score mirrors Overall, with no SCA conversion, deduction, summation or automatic pass/fail classification.
+- One optional General comments field uses the existing deterministic descriptor matcher/pills. Text remains authoritative; descriptor extraction never changes scores. Do not add SCA uniformity, defects or other SCA-specific fields.
+- Opening the form or constructing/serialising its default six zeros, null Overall and empty comments does not dirty or start tasting. Meaningful user edits may create an incomplete durable draft under the existing draft rules. Previously recorded started/completed history is never erased by returning fields to defaults.
+- Uncommitted crash-recovery drafts follow FR-031 and may retain null Overall. Explicit partial Save may also commit a structurally valid null-Overall response/revision: this is an incomplete committed response, not an uncommitted recovery draft, and has no final score/completion coverage. Meaningful saved input is non-null Overall, any non-zero indicator, or nonblank comments; an explicit meaningful partial Save updates started/reopen/revision state under the existing transaction contract. Untouched defaults alone are not meaningful saved tasting. A final score and completion coverage require a valid saved integer Overall and all six structurally valid indicator values. Comments remain optional. Saving/reopening preserves exact values; missing saved indicators are never inferred as zero, and default zeros never imply completion. Draft storage alone is not Save acknowledgement, started/reveal state or upload consent.
+- Open and Blind modes follow the existing section 6.8 identity, role and revision-specific local reveal rules. Legacy's current Open-only implementation limitation does not constrain this form. The host selects and pins the session form; participants cannot switch it. Each Custom session has one identity mode: its first verified sample assignment fixes Open or Blind, and later samples must match. An empty unassigned draft may retain null mode; an unverified/cancelled first write does not fix it. Cold bootstrap fixes the first valid tag mode. The section 6.8 per-sample mixed/null-mode exception is specific to CVA and does not apply to Custom.
+- NDEF4 `f=3` maps to the sole immutable `ndef4-r1` definition `custom_square_mile_cupapp`, version `1.0.0`, hash `7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff`. Definition and staged activation: [FORM-SQUARE-MILE-006 contract proposal](proposals/FORM-SQUARE-MILE-006-CONTRACT.md). Existing f=1/f=2 identities, historical results and scoring remain unchanged.
+
+This amendment defines the contract, not implementation completion. Registry, storage, routing and NFC activation require reviewed conformance and integration evidence before the form becomes selectable or any f=3 write occurs. No preview data is migrated automatically.
 
 ### 6.7 Turning an existing cup into an NFC cup
 
@@ -477,7 +492,7 @@ Priority uses **P0** for pilot blockers, **P1** for high-value follow-on work, a
 
 | ID | Priority | Requirement | Acceptance criterion |
 | --- | --- | --- | --- |
-| FR-010 | P0 | A host can create a session using either SCA CVA or SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023). | A session can be ready for cup assignment with only name and one of the two Release 1 forms supplied; the form identifier is included in the NDEF4 session/sample payload. |
+| FR-010 | P0 | A host can create a session using SCA CVA, SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023), or `Custom - Square Mile`. | A session can be ready for cup assignment with only name and one of the three Release 1 forms supplied; its immutable form identity is pinned and the numeric form identifier is included in the NDEF4 session/sample payload. |
 | FR-011 | P0 | The creator manages permitted setup in DRAFT/PENDING/IN PROGRESS until first completion, following section 6.8. | Assigned name/type/form and coffee name/process remain locked; changes require physical removal/reassignment. Setup changes temporarily DRAFT then Save restores prior progress; NFC data and retained creator setup agree. Participants cannot edit setup or inherit an unscanned roster. |
 | FR-012 | P0 | Minimal sample metadata includes name or code; optional fields include supplier, origin, process, lot, roast reference, sample stage, and notes. | Only one identifying field is required. |
 | FR-013 | P0 | Blind mode substitutes neutral codes until explicit completion of the current local tasting revision/coverage. | Protected coffee metadata is absent from incomplete/reopened tasting UI, accessibility, titles, notifications, cached previews, ordinary diagnostics and participant network responses; creator preparation has only the section 6.8 exception. Raw NDEF4 `n`/`p` remains covered by section 6.7, not a UI bypass. |
@@ -490,7 +505,7 @@ Priority uses **P0** for pilot blockers, **P1** for high-value follow-on work, a
 | --- | --- | --- | --- |
 | FR-019 | P0 | A host can add an existing cup with an attached off-the-shelf NFC tag as an NFC cup. | Cup App creates a reusable NFC cup record and verifies that the attached tag can be read and written. |
 | FR-020 | P0 | An added NFC cup has a reusable identity. | The NFC cup can be named once and reassigned between sessions while its stored session reference is updated. |
-| FR-021 | P0 | A host can assign one or more cups to one sample. | Both Release 1 forms support 1–8 physical cups per sample, including common 1-, 3-, 5-, and 6-cup workflows, without special cases in assignment. |
+| FR-021 | P0 | A host can assign one or more cups to one sample. | All three Release 1 forms support 1–8 physical cups per sample, including common 1-, 3-, 5-, and 6-cup workflows, without special cases in assignment. Custom - Square Mile uses one sample-level response and does not scale its score by cup count. |
 | FR-022 | P0 | A cup cannot be assigned to two samples in the same live session. | A duplicate assignment is blocked with a corrective message. |
 | FR-023 | P0 | Scanning a cup in a live session opens the correct assigned record. | The resolved sample/cup pairing is deterministic and logged. |
 | FR-024 | P0 | Manual code/search fallback is available when NFC is unsupported or fails. | A taster can continue without losing work, and the UI labels that identity was manually selected. |
@@ -499,7 +514,7 @@ Priority uses **P0** for pilot blockers, **P1** for high-value follow-on work, a
 | FR-027 | P0 | A participant can tap an NFC cup while offline. | Cup App reads the canonical NDEF payload locally, adds the referenced session, and opens the scanned cup in that session without a network request. |
 | FR-028 | P0 | NFC data conforms to the canonical protocol. | A standard NTAG sticker has one Well-Known Text record containing the NDEF4 JSON; a Smart Cup uses the defined four-record message. Notes, scores, results, and participant data are absent. |
 | FR-028A | P0 | Physical assignment/removal/reassignment durably stages intent before writing and requires a separate rescan/read-back. | Stage failure leaves cup untouched; interrupted work resumes verification without automatic rewrite, remains DRAFT until verified and saved, and survives Leave/restart. Deliberate local-session deletion discards pending verification without touching the cup. Mismatch never reports success (section 6.8.3). |
-| FR-028B | P0 | The canonical NDEF4 form enum supports exactly the two Release 1 forms. | `f=1` selects SCA CVA and `f=2` selects SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023); unknown or unsupported values fail visibly and are never guessed or silently mapped. Quick QC and Purchasing/selection have no assigned values. |
+| FR-028B | P0 | The canonical NDEF4 form enum supports exactly the three Release 1 forms. | `f=1` selects SCA CVA, `f=2` selects SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023), and `f=3` selects `Custom - Square Mile` under section 6.6A's immutable identity. Unknown or unsupported values fail visibly and are never guessed or silently mapped. Generic Quick QC and Purchasing/selection still have no assigned values. |
 | FR-029 | P1 | NFC Cup and Smart Cup identities use the same resolution contract. | Adding a hardware type does not change session, assignment, response, or participant-flow APIs. |
 
 ### 7.4 Live tasting capture
@@ -508,7 +523,7 @@ Priority uses **P0** for pilot blockers, **P1** for high-value follow-on work, a
 | --- | --- | --- | --- |
 | FR-030 | P0 | Each session selects one supported form mode. | Every scan opens the correct form without the taster choosing it again. |
 | FR-031 | P0 | Partial entries have durable local crash-recovery drafts, distinct from explicit Save. | Restart can recover unsaved work, but only explicit Save commits scores/notes and state/revision changes. Leave/Stay warns on unsaved exit; Leave discards ordinary uncommitted edits, not pending NFC work. Autosave creates no completion/reveal/upload consent. |
-| FR-032 | P0 | A taster can enter the notes, discrete choices, descriptors, and scores defined by the selected Release 1 SCA form. | The complete selected form can be recorded with large controls and without horizontal sliders for common inputs. |
+| FR-032 | P0 | A taster can enter the notes, discrete choices, descriptors, and scores defined by the selected supported Release 1 form, including Custom - Square Mile under section 6.6A. | The complete selected form can be recorded with large controls and without horizontal sliders for common inputs, preserving that form's own defaults, validation and score meaning. |
 | FR-032A | P0 | A taster can record a flavour note using the device's native voice capture/dictation. | The resulting text is editable and typed entry remains available when native voice input is unavailable; no custom cloud transcription service is required. |
 | FR-032B | P0 | Recognised SCA flavour-wheel descriptors receive their established category and colour through deterministic matching. | The original words and text category remain visible, and users can correct a match. |
 | FR-034 | P1 | When Smart Cup support ships, available temperature is attached to the event automatically. | The UI distinguishes measured temperature from unavailable or manually entered values. |

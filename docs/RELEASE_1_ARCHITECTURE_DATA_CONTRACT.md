@@ -38,7 +38,11 @@ Unresolved duration values do not permit an indefinite or missing production pol
 
 ### 2.1 Approved Release 1 form mappings
 
-FR-028B is resolved for the two Release 1 forms: `NDEF4.f=1` means SCA CVA and `NDEF4.f=2` means SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023). These are the only Release 1 form values. Quick QC and Purchasing/selection are subsequent-release concepts with no assigned or reserved values. Implementations MUST reject an unknown or unsupported `f` visibly and MUST NOT guess, silently map it to SCA CVA, or invent, persist, or transmit a production value for a future form.
+FR-028B is resolved for three Release 1 forms: `NDEF4.f=1` means SCA CVA, `NDEF4.f=2` means SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023), and the additive `NDEF4.f=3` means `Custom - Square Mile` (PRODUCT_SPEC section 6.6A). These are the only assigned Release 1 values. Generic Quick QC and Purchasing/selection remain subsequent-release concepts with no assigned or reserved values. Implementations MUST reject an unknown or locally unsupported `f` visibly and MUST NOT guess, alias another form, or invent a production value for a future form.
+
+The f=3 immutable identity is `custom_square_mile_cupapp` / `1.0.0` / `7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff` under profile `ndef4-r1`. Definition/activation plan: [FORM-SQUARE-MILE-006](proposals/FORM-SQUARE-MILE-006-CONTRACT.md). Its six default-zero indicators and optional comments do not calculate Overall or mark an untouched response started; null Overall is incomplete. Final result is manual integer Overall1–14, represented as exact fraction Overall/1 and an integer display string, never quarter-point CVA units or Legacy components. `adapted=false` means cup count does not alter this custom score; it does not assert SCA conformance. Descriptor annotations remain derived from authoritative comments and have no score effect.
+
+Open/Blind identity policy, independently trusted session/form pins, local participant ownership, durable draft/explicit-save/completion distinctions, revisions and consented immutable sharing apply unchanged to this sample-level form. Opening/default materialisation is non-mutating for tasting started/dirty/completed state. Missing/corrupt saved indicators are rejected, never repaired to zero at read time. No default-zero response can satisfy completion without a valid saved Overall. New storage/projections must be form-aware and must not send f=3 through a CVA/Legacy fallback; live sharing/export adapters must reject unsupported identities rather than misclassify them. This amendment does not implement the missing live sharing service or authorize automatic uploads.
 
 For this mapping, Release 1 SCA CVA is the Affective Assessment only. CVA Descriptive, Physical, and Extrinsic assessments are not additional Release 1 forms. The SCA Legacy form has its own versioned field and scoring meaning; its marked quality scales, cup-by-cup checks, and defect deductions must not be represented by the CVA Affective input contract.
 
@@ -691,7 +695,7 @@ The bootstrap transaction MUST:
 
 Provisional domain IDs are normal cryptographically random UUIDs generated once and persisted. They are not derived from public tag data and are marked `authority_state = provisional`. `organisation_id`, `host_user_id`, and `assigned_by_user_id` remain null/absent according to section 5.12; the app MUST NOT generate stand-ins. Repeating the same scan returns the same provisional Session, Sample, Cup Assignment observation, participant continuity, and Response; it does not duplicate them. A different payload for the same normalized reference/position/identifier is retained as conflict evidence and returns `unknown` until reconciled.
 
-The current NDEF payload has a form key but no independent form-version field. Therefore each supported NDEF protocol profile and `f` value MUST map to exactly one immutable bundled triple `(form_key, form_version, form-definition hash)`. For Release 1, the registry contains exactly one triple for `f=1` (SCA CVA) and exactly one triple for `f=2` (SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023)). That registry entry is the provisional Session's form contract. If an app supports more than one form version for the same unversioned NDEF profile/key, cold bootstrap is `unsupported`; it MUST NOT select the newest version. Adding an on-tag version or a future form value requires a separately approved NDEF protocol change.
+The current NDEF payload has a form key but no independent form-version field. Therefore each supported NDEF protocol profile and `f` value MUST map to exactly one immutable bundled triple `(form_key, form_version, form-definition hash)`. For Release 1, the registry contains one active triple each for `f=1` (SCA CVA), `f=2` (SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023)), and `f=3` (`Custom - Square Mile`, section 2.1). That registry entry is the provisional Session's form contract. Independently trusted historical local pins retain their original meaning; no historical f=1/f=2 result is remapped. If an app has an ambiguous mapping for the same unversioned profile/value, cold bootstrap is `unsupported`; it MUST NOT select the newest version. Adding an on-tag version or future form value still requires a separately approved NDEF protocol change. The current f=3 addition does not add on-tag version fields.
 
 `provisional_local` is evidence of physical possession for local use of exactly one `public_session_ref`. It permits offline capture and local completion only. In a blind Session, its participant-facing projection remains neutral until that participant completes, even though encrypted storage may retain real `n`/`p` values from the tag. It is not a service bearer token, does not identify an Organisation, cannot read host data or another Session, and cannot by itself upload results. The app may queue an explicitly consented share while still provisional, but transport waits until the access and identity reconciliation below succeeds.
 
@@ -1085,7 +1089,7 @@ secure identifiers + fresh encrypted schema/forward-migration foundation
 
 blind-safe projection and tenant/session authorisation span every branch
 mainland-China reachability and dependency review span every online branch
-the immutable f=1/f=2 form registry gates production NFC writes/bootstrap
+the immutable assigned-form registry and reviewed activation gates control NFC writes/bootstrap
 ```
 
 Recommended sequencing:
@@ -1098,7 +1102,7 @@ Recommended sequencing:
 6. Explicit Share Operation/outbox and idempotent ingestion.
 7. Portal read models, exclusions/audit, history, and exports, followed by end-to-end mainland-China dependency/reachability validation.
 
-Form-specific implementation can proceed only with approved immutable definitions. Release 1 production NDEF coverage is limited to the approved `f=1` SCA CVA and `f=2` SCA Legacy 2004–2023 mappings; every other value remains unsupported.
+Form-specific implementation can proceed only with approved immutable definitions. Sections 2.1 and 10.1 assign `f=1` SCA CVA, `f=2` SCA Legacy 2004–2023 and the additive `f=3` Custom - Square Mile contract. An implementation must keep f=3 locally unsupported for reading, bootstrap, dispatch, selection and writes until the complete FORM-SQUARE-MILE-006 activation gates pass; the exact candidate/released registry status is recorded in that task rather than inferred from contract allocation. Contract allocation alone must not activate an unfinished route or store. After that reviewed activation, production coverage includes the exact f=3 pin as well; every other/locally unsupported value still fails visibly. Historical section14 audit observations describe earlier implementation gaps, not a competing form-allocation authority.
 
 ## 17. Incremental UI consumption
 

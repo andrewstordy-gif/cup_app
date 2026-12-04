@@ -4,6 +4,7 @@ const historicalCvaV1 = require('./manifests/cva-v1.json');
 const historicalCvaV11 = require('./manifests/cva-v1.1.json');
 const historicalCvaV2 = require('./manifests/cva-v2.json');
 const legacy = require('./manifests/legacy.json');
+const customSquareMile = require('./manifests/custom-square-mile.json');
 
 const PROFILE = 'ndef4-r1';
 const HISTORICAL_CVA_V1 = Object.freeze({
@@ -33,8 +34,10 @@ const EXTENDED_QUALITY_NOTE = 'Includes Cup App-expanded quality marks outside t
 const REGISTRY = Object.freeze([
   Object.freeze({ profile: PROFILE, f: 1, form_key: 'sca_cva_affective_104_2024', form_version: '3.0.0', form_hash: '38d02095523c13def4dc1d29bb25cbeaebb4bcfd1d94ade60ad278642b8b6051' }),
   Object.freeze({ profile: PROFILE, f: 2, form_key: 'scaa_legacy_2009a_cupapp', form_version: '4.0.0', form_hash: '977ae56dedaa331920d40f9c62fe77a8ce67b3dac2d19db86a252746a56061bf' }),
+  Object.freeze({profile:PROFILE,f:3,form_key:'custom_square_mile_cupapp',form_version:'1.0.0',form_hash:'7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff'}),
 ]);
-const MANIFESTS = Object.freeze({ 1: cva, 2: legacy });
+// Each active form resolves only its own immutable bundled definition.
+const MANIFESTS = Object.freeze({ 1: cva, 2: legacy, 3: customSquareMile });
 
 function freezeDeep(value) {
   if (value && typeof value === 'object') {
@@ -48,6 +51,7 @@ freezeDeep(historicalCvaV1);
 freezeDeep(historicalCvaV11);
 freezeDeep(historicalCvaV2);
 freezeDeep(legacy);
+freezeDeep(customSquareMile);
 
 // Only module-owned, already deep-frozen manifests reach this private cache.
 // Registry entries and caller identities are checked afresh on every lookup.
@@ -318,7 +322,7 @@ function validateResponse(input, expectedSession, registry = REGISTRY) {
   if (!plain(response)) errors.push('response:invalid_object');
   if (errors.length) return { ok: false, errors };
   const manifest = resolved.manifest;
-  if (f === 1 && ['2.0.0', '3.0.0'].includes(manifest.form_version)) {
+  if (f === 3 || (f === 1 && ['2.0.0', '3.0.0'].includes(manifest.form_version))) {
     if (Object.keys(input).some(key => !['profile', 'f', 'identity', 'cup_count', 'response', 'complete'].includes(key))) errors.push('response_envelope:unsupported_field');
     if (typeof complete !== 'boolean') errors.push('complete:invalid_boolean');
   }
@@ -326,6 +330,16 @@ function validateResponse(input, expectedSession, registry = REGISTRY) {
   for (const key of Object.keys(response)) if (!allowed.includes(key)) errors.push(`${key}:unsupported_field`);
   if (f === 1) validateCva(response, manifest, cup_count, errors, complete);
   if (f === 2) validateLegacy(response, manifest, cup_count, errors, complete);
+  if (f === 3) {
+    // Defaults apply only when creating a new response. A missing/corrupt saved
+    // indicator is never silently filled with zero, even for a partial Save.
+    checkMapping(response.indicators, field(manifest, 'indicators'), 'indicators', errors, true);
+    const overall = field(manifest, 'overall');
+    if (response.overall == null) {
+      if (complete) errors.push('overall:unassessed');
+    } else checkOptionalInteger(response.overall, overall, errors);
+    checkText(response.general_comments, 'general_comments', errors);
+  }
   return { ok: errors.length === 0, errors, complete: complete && errors.length === 0 };
 }
 
@@ -346,8 +360,13 @@ function centsText(cents) {
   return `${sign}${Math.floor(absolute / 100)}.${String(absolute % 100).padStart(2, '0')}`;
 }
 
-function scoreResponse(input, expectedSession) {
-  const validation = validateResponse(plain(input) ? { ...input, complete: true } : input, expectedSession);
+// An explicit registry is a trusted internal conformance-test capability, never
+// derived from an NFC payload/response. Normal callers keep the held registry.
+function scoreResponse(input, expectedSession, registry = REGISTRY) {
+  if (plain(input) && input.f === 3 && input.complete !== undefined && typeof input.complete !== 'boolean') {
+    return { ok: false, errors: ['complete:invalid_boolean'] };
+  }
+  const validation = validateResponse(plain(input) ? { ...input, complete: true } : input, expectedSession, registry);
   if (!validation.ok) return { ok: false, errors: validation.errors, ...(validation.read_only ? { read_only: true } : {}) };
   const { f, cup_count: n, response, identity } = input;
   let value;
@@ -356,7 +375,7 @@ function scoreResponse(input, expectedSession) {
     const numerator = 21 * sum * n + 1688 * n - 320 * response.non_uniform_cups.length - 640 * response.defective_cups.length;
     const quarterPoints = roundHalfUp(numerator, 8 * n);
     value = { score_quarter_points: quarterPoints, exact_score: fraction(numerator, 32 * n), display_score: centsText(quarterPoints * 25) };
-  } else {
+  } else if (f === 2) {
     const q = Object.values(response.quality_ratings).reduce((a, b) => a + b, 0);
     const c = response.consistent_cups.length;
     const s = response.sweet_cups.length;
@@ -373,7 +392,7 @@ function scoreResponse(input, expectedSession) {
         clean_cup: fraction(10 * k, n), defect_deduction: fraction(5 * severity * a, n),
       },
     };
-    const qualityField = field(resolveForm(PROFILE, f).manifest, 'quality_ratings');
+    const qualityField = field(resolveForm(PROFILE, f, registry).manifest, 'quality_ratings');
     const outsideFields = qualityField.keys.filter(key => response.quality_ratings[key] < qualityField.published_table_minimum ||
       response.quality_ratings[key] > qualityField.published_table_maximum);
     value.quality_scale_provenance = {
@@ -381,9 +400,11 @@ function scoreResponse(input, expectedSession) {
       outside_published_table_fields: outsideFields,
       note: outsideFields.length > 0 ? EXTENDED_QUALITY_NOTE : null,
     };
-  }
-  const adapted = n !== 5;
-  const label = f === 1 && identity.form_version === '3.0.0'
+  } else if (f === 3) {
+    value = { exact_score: fraction(response.overall, 1), display_score: String(response.overall) };
+  } else return { ok: false, errors: ['unsupported_form_mapping'] };
+  const adapted = f === 3 ? false : n !== 5;
+  const label = f === 3 ? customSquareMile.scoring.label : f === 1 && identity.form_version === '3.0.0'
     ? (adapted ? cva.scoring.other_cup_label : cva.scoring.five_cup_label)
     : adapted ? ADAPTED_LABEL : (f === 1 ? 'SCA-104 Affective score' : 'SCAA Legacy five-cup score');
   const result = { ok: true, identity: { ...identity }, cup_count: n, adapted, label, ...value };

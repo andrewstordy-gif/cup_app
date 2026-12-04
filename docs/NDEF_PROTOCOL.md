@@ -156,11 +156,15 @@ The read parser expands `n`, `p`, `y`, `i`, `z`, `e`, `t`, `d`, and `u` to `coff
 
 ### Cupping form `f`
 
-`1` SCA CVA Affective Assessment only; `2` SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023). No separate Release 1 value is assigned to CVA Descriptive, Physical, or Extrinsic assessments.
+`1` SCA CVA Affective Assessment only; `2` SCA Legacy — Specialty Coffee Association Arabica Cupping Form (2004–2023); `3` `Custom - Square Mile` (Product Specification section 6.6A). No separate Release 1 value is assigned to CVA Descriptive, Physical, or Extrinsic assessments.
 
 #### Approved Release 1 mapping — FR-028B
 
-Product Specification requirement **FR-028B** is resolved for the two Release 1 forms by the mapping above. A reader or writer MUST treat any other `f` value as unsupported, fail visibly, and never guess or silently map it to SCA CVA. The application-level form registry MUST bind each supported NDEF value to exactly one immutable `(form_key, form_version, form-definition hash)` for a given protocol profile; an unambiguous bundled mapping is required for offline use.
+Product Specification requirement **FR-028B** is resolved for the three Release 1 forms by the mapping above. A reader or writer MUST treat any other or locally unsupported `f` value as unsupported, fail visibly, and never guess or silently map it to SCA CVA or Legacy. The application-level form registry MUST bind each supported NDEF value to exactly one immutable `(form_key, form_version, form-definition hash)` for a given protocol profile; an unambiguous bundled mapping is required for offline use.
+
+The additive f=3 mapping retains the existing wire profile and fields. Its sole identity is `custom_square_mile_cupapp` / `1.0.0` / `7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff`, canonicalised from [the versioned definition](proposals/custom-square-mile-v1.definition.json) with `cup-form-definition-jcs-v1`. The definition is copied byte-equivalently into the reviewed bundled registry at activation; changing any semantic definition content requires a new immutable version/compatibility decision. Existing f=1/f=2 mappings and historical pins are not reinterpreted.
+
+An installed app without this exact f=3 mapping MUST reject f=3 before bootstrap, response creation, dispatch or write; it MUST NOT use a non-Legacy-to-CVA fallback. No automatic retagging or conversion of old sessions/preview entries is permitted. All trial participants must use a verified compatible app; rejection in older clients is a conformance check, not an assumption about untested historical builds. Registry/reader/writer/verification/routing/persistence gates must pass before exposing selection or writing f=3. Scores and notes remain absent from NDEF. No new firmware/state/telemetry fields are introduced.
 
 Quick QC and Purchasing/selection are subsequent-release concepts and have no assigned or reserved NDEF values. An implementation agent MUST NOT invent, alias, persist, or transmit production values for them. Any future addition requires an approved protocol change, compatibility rules, and conformance evidence; it must not reinterpret `1` or `2`.
 

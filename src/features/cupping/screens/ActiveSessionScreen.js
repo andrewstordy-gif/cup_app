@@ -4,6 +4,8 @@ import { TypographyAuditText as Text } from "../../../components/ui/TypographyAu
 import { Header } from "../../../components/ui/Header";
 import { full_page_button as FullPageButton } from "../../../components/ui/full_page_button";
 import { AppIcon } from "../../../components/ui/AppIcon";
+import { CustomSquareMileSampleCard } from "../../forms/square-mile/CustomSquareMileSampleCard";
+import { getLocalProfileIdentity } from "../../../data/userProfileRepository";
 import { LegacySampleCard } from "../../forms/legacy/LegacySampleCard";
 import { isPinnedCva, isPinnedForm } from "../../forms/sessionFormRoute";
 import {
@@ -15,6 +17,7 @@ import {
   getSampleFlavourObservations,
   getSessionById,
   getSessionSampleFinalStatus,
+  getCustomSquareMileResponse,
   listSessions,
 } from "../../../data/sessionRepository";
 import { WarningDialog } from "../../../components/ui/WarningDialog";
@@ -571,6 +574,7 @@ export function ActiveSessionScreen({
     let isCancelled = false;
 
     const loadActiveSession = async () => {
+      let customLoad=false;
       completionBusyRef.current = null;
       setIsMarkingComplete(false);
       setSetupAccess(null);
@@ -602,11 +606,14 @@ export function ActiveSessionScreen({
           return;
         }
 
+        let loadActor=null;try{loadActor=await getLocalProfileIdentity();}catch{/* Custom source fails closed below. */}
         const presentation = await getLocalTastingPresentation(targetId, { purpose: 'tasting' });
         const fullSession = presentation.session;
+        customLoad=isPinnedForm(fullSession,3);
+        if(customLoad&&(!loadActor||await getLocalProfileIdentity()!==loadActor))throw new Error("Custom response actor changed.");
         const access = presentation.tasting;
         const finalStatus = await getSessionSampleFinalStatus(targetId);
-        const rows = isPinnedForm(fullSession, 2) ? (fullSession?.samples || []).map((sample, index) => ({
+        const rows = customLoad ? (fullSession?.samples||[]).map((sample,index)=>({...sample,sessionId:fullSession.id,sampleNumber:Number(sample.sampleNumber)||index+1,customSquareMile:true,finalScore:finalStatus?.[sample.id]?.finalScore??null,resultLabel:finalStatus?.[sample.id]?.resultLabel??null,hasAnyFeedback:Boolean(finalStatus?.[sample.id]?.hasAnyFeedback)})) : isPinnedForm(fullSession, 2) ? (fullSession?.samples || []).map((sample, index) => ({
           ...sample, sessionId: fullSession.id, sampleNumber: Number(sample.sampleNumber) || index + 1,
           finalScore: finalStatus?.[sample.id]?.finalScore ?? null,
           resultLabel: finalStatus?.[sample.id]?.resultLabel ?? null,
@@ -645,6 +652,7 @@ export function ActiveSessionScreen({
           })
         );
 
+        if(customLoad&&await getLocalProfileIdentity()!==loadActor)throw new Error("Custom response actor changed.");
         if (!isCancelled) {
           setExpandedCupId(null);
           setSession(fullSession);
@@ -655,6 +663,7 @@ export function ActiveSessionScreen({
       } catch (error) {
         if (!isCancelled) {
           // Repository errors are not a safe participant-facing identity projection.
+          if(customLoad){setSession(null);setCups([]);setTastingPresentation(null);setSetupAccess(null);}
           setLoadError("Could not load active session.");
         }
       } finally {
@@ -682,10 +691,11 @@ export function ActiveSessionScreen({
       ? "Complete" : formatStatus(loadedSession.status);
   }, [loadedSession, tastingPresentation]);
   const isLegacy = isPinnedForm(loadedSession, 2) && loadedSession?.cuppingMode === 'open';
-  const isSupportedForm = isPinnedCva(loadedSession) || isLegacy;
+  const isCustom=isPinnedForm(loadedSession,3)&&['open','blind'].includes(loadedSession?.cuppingMode);
+  const isSupportedForm = isPinnedCva(loadedSession) || isLegacy || isCustom;
   const activeView = useMemo(() => tastingPresentation?.session?.id === loadedSession?.id
     ? { identityHidden: tastingPresentation.identityHidden, session: loadedSession, cups: loadedCups }
-    : projectActiveSessionIdentity(loadedSession, loadedCups, { allowOpen: isPinnedCva(loadedSession) }),
+    : projectActiveSessionIdentity(loadedSession, loadedCups, { allowOpen: isSupportedForm }),
   [loadedSession, cups, tastingPresentation]);
   const visibleSession = activeView.session;
   const visibleCups = activeView.cups;
@@ -742,7 +752,7 @@ export function ActiveSessionScreen({
               <MetaRow label="Session Name" value={savedSessionName(visibleSession)} scale={scale} />
               <MetaRow label="Session Type" value={getSessionTypeDisplayLabel(visibleSession.sessionType)} scale={scale} />
               <MetaRow label="Status" value={status} scale={scale} />
-              <MetaRow label="Form" value={isLegacy ? "SCA Legacy (2004–2023) · Open Cupping" : isSupportedForm ? "SCA CVA — Affective Assessment" : "Older prototype — read-only"} scale={scale} />
+              <MetaRow label="Form" value={isLegacy ? "SCA Legacy (2004–2023) · Open Cupping" : isCustom ? "Custom - Square Mile" : isSupportedForm ? "SCA CVA — Affective Assessment" : "Older prototype — read-only"} scale={scale} />
               {!isSupportedForm ? <Text style={styles.emptyBody}>Scoring and session actions are unavailable for this older prototype record. Start a new supported session to taste.</Text> : null}
             </View>
 
@@ -759,7 +769,12 @@ export function ActiveSessionScreen({
               {visibleCups.map((cup, index) => isLegacy ? (
                 <LegacySampleCard key={cup.id} sample={cup} index={index} scale={scale} status={cup}
                   onPress={typeof onSamplePress === 'function' ? () => onSamplePress(cup, index, cups.length) : undefined} />
-              ) : isSupportedForm ? (
+              ) : isCustom ? (
+                <CustomSquareMileSampleCard key={cup.id} sample={cup} index={index} scale={scale} inactive={cup.tastingActive !== true}
+                  sessionId={loadedSession.id} refreshKey={reloadCount} status={cup} formPin={loadedSession} defaultExpanded={mode === 'complete'}
+                  readSavedAssessment={getCustomSquareMileResponse}
+                  onPress={cup.tastingActive === true && typeof onSamplePress === 'function' ? () => onSamplePress(cup,index,cups.length) : undefined} />
+              ) : isPinnedCva(loadedSession) ? (
                 <ActiveSessionCupRow
                   key={cup.id}
                   cup={cup}
