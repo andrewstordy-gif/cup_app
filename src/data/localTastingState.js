@@ -1,6 +1,10 @@
 // Installation-local workflow provenance, not service authentication or a
 // multi-participant response store. All callers supply a transaction handle.
 const { sha256, canonicalize } = require('../features/forms/contract/canonical');
+const customContract = require('../features/forms/contract');
+const CUSTOM_PIN = Object.freeze({form_key:'custom_square_mile_cupapp',form_version:'1.0.0',form_hash:'7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff'});
+const CUSTOM_REGISTRY = Object.freeze([...customContract.REGISTRY,Object.freeze({profile:customContract.PROFILE,f:3,...CUSTOM_PIN})]);
+const isCustomSquareMilePin = session => session?.cuppingForm === 3 && session.formKey === CUSTOM_PIN.form_key && session.formVersion === CUSTOM_PIN.form_version && session.formHash === CUSTOM_PIN.form_hash;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const fail = code => { const error = new Error(code); error.code = code; throw error; };
 const validActor = actor => typeof actor === 'string' && UUID.test(actor);
@@ -37,6 +41,11 @@ async function persistHistoryWithDb(db, sessionId, { started = false, completed 
 
 function semanticSource(source) {
   if (!source) return null;
+  if (source.form_key === CUSTOM_PIN.form_key) {
+    try { return {form_key:source.form_key,form_version:source.form_version,form_hash:source.form_hash,cup_count:source.cup_count,
+      response:JSON.parse(source.response_json),descriptors:JSON.parse(source.descriptor_json),complete:source.is_complete,result:source.result_json==null?null:JSON.parse(source.result_json)}; }
+    catch { fail('tasting:damaged_response'); }
+  }
   try {
     const output = { form_key: source.form_key, form_version: source.form_version, form_hash: source.form_hash,
       cup_count: source.cup_count, response: JSON.parse(source.response_json), complete: source.is_complete,
@@ -57,7 +66,7 @@ async function aggregateWithDb(db, sessionId, actor) {
     if (owner && (!validActor(owner.local_profile_id) || !validTime(owner.bound_at))) fail('tasting:damaged_provenance');
     entries.push({ id: sample.id, cupUUID: sample.cup_uuid, number: sample.sample_number, code: sample.sample_code, metadata: sample.sample_metadata_json, form: sample.cupping_form,
       mode: sample.cupping_mode, count: sample.cup_number, owner: owner?.local_profile_id ?? null,
-      response: [1, 2].includes(session.cupping_form) ? semanticSource(await sourceWithDb(db, sessionId, sample.id, session.cupping_form)) : null });
+      response: [1, 2, 3].includes(session.cupping_form) ? semanticSource(await sourceWithDb(db, sessionId, sample.id, session.cupping_form, actor)) : null });
   }
   const content = { version: 1, sessionId, actor, pin: { form: session.cupping_form, key: session.form_key,
     version: session.form_version, hash: session.form_hash, mode: session.cupping_mode }, samples: entries };
@@ -93,6 +102,7 @@ async function commitRevisionWithDb(db, sessionId, actor, { starts = false } = {
 
 function hasScoreOrNote(response, form) {
   if (!response) return false;
+  if (form === 3) return response.overall != null || Object.values(response.indicators || {}).some(value => value !== 0) || typeof response.general_comments === 'string' && response.general_comments.trim().length > 0;
   if (form === 1) return Object.values(response.ratings || {}).some(value => value != null) ||
     Object.values(response.affective_notes || {}).some(value => typeof value === 'string' && value.length > 0) ||
     ['general_affective_notes', 'defect_description'].some(key => typeof response[key] === 'string' && response[key].length > 0);
@@ -109,7 +119,7 @@ async function startWithDb(db, sessionId) {
 async function hasStartedWithDb(db, sessionId) {
   const foundation = await db.getFirstAsync('SELECT session_id FROM local_session_foundations WHERE session_id = ?', [sessionId]);
   if (foundation) return Boolean((await historyWithDb(db, sessionId)).ever_started);
-  const row = await db.getFirstAsync(`SELECT status, local_tasting_started_at AS startedAt,
+  const row = await db.getFirstAsync(`SELECT status, cupping_form AS form, local_tasting_started_at AS startedAt,
     EXISTS(SELECT 1 FROM cva_response_revisions WHERE session_id = sessions.id) OR
     EXISTS(SELECT 1 FROM legacy_responses WHERE session_id = sessions.id) OR
     EXISTS(SELECT 1 FROM sample_feedback_entries WHERE session_id = sessions.id) OR
@@ -117,6 +127,11 @@ async function hasStartedWithDb(db, sessionId) {
     EXISTS(SELECT 1 FROM sample_flavour_observations WHERE session_id = sessions.id) AS evidence
     FROM sessions WHERE id = ?`, [sessionId]);
   if (!row) fail('tasting:unavailable');
+  const custom = row.form===3 ? await db.getAllAsync('SELECT DISTINCT sample_id,local_profile_id FROM custom_square_mile_response_revisions WHERE session_id=?',[sessionId]) : [];
+  for (const item of custom) {
+    const source = await sourceWithDb(db,sessionId,item.sample_id,3,item.local_profile_id);
+    if (source && hasScoreOrNote(JSON.parse(source.response_json),3)) return true;
+  }
   // A malformed latch/state is not permission to regain preparation identity.
   return row.startedAt != null || Boolean(row.evidence) || ['in_progress', 'complete'].includes(row.status) ||
     !['new', 'pending'].includes(row.status);
@@ -145,9 +160,32 @@ async function stateWithDb(db, sessionId, actor) {
     contextToken: current ? contextToken(actor, sessionId, current.revision, current.hash) : null };
 }
 
-async function sourceWithDb(db, sessionId, sampleId, form) {
+async function sourceWithDb(db, sessionId, sampleId, form, actor) {
   if (form === 1) return db.getFirstAsync('SELECT * FROM cva_response_revisions WHERE session_id = ? AND sample_id = ? ORDER BY revision DESC LIMIT 1', [sessionId, sampleId]);
   if (form === 2) return db.getFirstAsync('SELECT * FROM legacy_responses WHERE session_id = ? AND sample_id = ?', [sessionId, sampleId]);
+  if (form === 3) {
+    if (!validActor(actor)) fail('tasting:actor_unavailable');
+    const owner=await db.getFirstAsync('SELECT local_profile_id,bound_at FROM local_response_streams WHERE session_id=? AND sample_id=?',[sessionId,sampleId]);
+    if (owner && (!validActor(owner.local_profile_id)||!validTime(owner.bound_at))) fail('tasting:damaged_provenance');
+    if (owner && owner.local_profile_id!==actor) return null;
+    const row=await db.getFirstAsync('SELECT * FROM custom_square_mile_response_revisions WHERE session_id=? AND sample_id=? ORDER BY revision DESC LIMIT 1',[sessionId,sampleId]);
+    if (!row) return null;
+    if (!owner||row.local_profile_id!==actor) fail('tasting:foreign_stream');
+    const c=await sourceContextWithDb(db,sessionId,sampleId);
+    const trusted={profile:customContract.PROFILE,f:3,identity:CUSTOM_PIN};
+    if (!c||c.cupping_form!==3||c.sample_form!==3||c.form_key!==CUSTOM_PIN.form_key||c.form_version!==CUSTOM_PIN.form_version||c.form_hash!==CUSTOM_PIN.form_hash||c.cup_number!==row.cup_count||c.sample_mode!==c.cupping_mode||!['open','blind'].includes(c.cupping_mode)||!validActor(row.id)||!validTime(row.created_at)||!Number.isSafeInteger(row.revision)||row.revision<1||row.form_key!==CUSTOM_PIN.form_key||row.form_version!==CUSTOM_PIN.form_version||row.form_hash!==CUSTOM_PIN.form_hash) fail('tasting:damaged_response');
+    try {
+      const response=JSON.parse(row.response_json),descriptors=JSON.parse(row.descriptor_json);
+      if(canonicalize(response)!==row.response_json||canonicalize(descriptors)!==row.descriptor_json||!Array.isArray(descriptors))fail('tasting:damaged_response');
+      const seen=new Set();for(const descriptor of descriptors){if(!descriptor||Object.keys(descriptor).sort().join(',')!=='colour,keyword,label,sourceField'||descriptor.sourceField!=='general_comments'||typeof descriptor.keyword!=='string'||!descriptor.keyword.trim()||typeof descriptor.label!=='string'||!descriptor.label.trim()||typeof descriptor.colour!=='string'||!/^#[0-9a-f]{6}$/i.test(descriptor.colour)||seen.has(descriptor.keyword.toLowerCase()))fail('tasting:damaged_response');seen.add(descriptor.keyword.toLowerCase());}
+      const input={...trusted,cup_count:row.cup_count,response,complete:false};
+      if(!customContract.validateResponse(input,trusted,CUSTOM_REGISTRY).ok)fail('tasting:damaged_response');
+      const complete=customContract.validateResponse({...input,complete:true},trusted,CUSTOM_REGISTRY).ok;
+      const result=complete?customContract.scoreResponse({...input,complete:true},trusted,CUSTOM_REGISTRY):null;
+      if(row.is_complete!==(complete?1:0)||(result?canonicalize(result)!==row.result_json:row.result_json!==null))fail('tasting:damaged_response');
+    } catch { fail('tasting:damaged_response'); }
+    return row;
+  }
   fail('tasting:unsupported');
 }
 
@@ -167,7 +205,7 @@ function sourceToken(actor, context, source) {
 
 async function streamWithDb(db, sessionId, sampleId, form, actor) {
   const context = await sourceContextWithDb(db, sessionId, sampleId);
-  const source = await sourceWithDb(db, sessionId, sampleId, form);
+  const source = await sourceWithDb(db, sessionId, sampleId, form, actor);
   const row = await db.getFirstAsync(`SELECT * FROM local_response_streams WHERE session_id = ? AND sample_id = ?`, [sessionId, sampleId]);
   if (row && (!validActor(row.local_profile_id) || !validTime(row.bound_at))) fail('tasting:damaged_provenance');
   const state = !validActor(actor) ? 'unavailable' : row ? row.local_profile_id === actor ? 'mine' : 'foreign'
@@ -221,4 +259,4 @@ async function completeWithDb(db, sessionId, actor) {
 module.exports = { fail, validActor, contextToken, startWithDb, hasStartedWithDb, assertUnstartedWithDb,
   stateWithDb, sourceWithDb, streamWithDb, writeStreamWithDb, adoptionDuplicateWithDb, completeWithDb,
   historyWithDb, persistHistoryWithDb, aggregateWithDb, revisionWithDb, commitRevisionWithDb,
-  semanticSource, hasScoreOrNote };
+  semanticSource, hasScoreOrNote, CUSTOM_PIN, CUSTOM_REGISTRY, isCustomSquareMilePin };
