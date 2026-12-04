@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { TypographyAuditText as Text } from "../../../components/ui/TypographyAuditText";
 import { Header } from "../../../components/ui/Header";
 import { NotesInput } from "../../../components/ui/NotesInput";
@@ -42,20 +42,35 @@ export function SquareMilePreviewScreen({ onBackPress }) {
   const notesHeight = comments && notesMeasurement.key === notesGeometry ? notesMeasurement.height : 64;
   if (notesMeasurement.key !== notesGeometry) setNotesMeasurement({ key: notesGeometry, height: 64 });
   const [notesFocused, setNotesFocused] = useState(false);
+  const [viewportHeight, setViewportHeight] = useState(0);
+  const [notesLabelHeight, setNotesLabelHeight] = useState(24);
   const scroll = useRef(null);
   const cancelNotesFocus = useRef(null);
-  useEffect(() => () => cancelNotesFocus.current?.(), []);
+  useEffect(() => {
+    if (!__DEV__) return undefined;
+    const subscription = Keyboard.addListener("keyboardDidHide", () => {
+      setNotesFocused(false);
+      cancelNotesFocus.current?.();
+    });
+    return () => { subscription.remove(); cancelNotesFocus.current?.(); };
+  }, []);
   const scale = Math.min(Math.max(width / 616, 0.58), 1.05);
   const horizontalInset = width <= 360 ? spacing.md : spacing.lg;
   const pickerChoiceWidth = Math.max(44, (width - 2 * horizontalInset - 4 * spacing.xs) / 5);
   const pills = useMemo(() => findFlavourKeywordPills(comments), [comments]);
+  // While editing, leave room for the label and bottom breathing space; the
+  // shared multiline TextInput scrolls its caret inside this bounded editor.
+  const editingHeight = Math.max(64, viewportHeight - notesLabelHeight - spacing.sm - spacing.lg);
+  const visibleNotesHeight = notesFocused ? Math.min(notesHeight, editingHeight) : notesHeight;
 
   if (!__DEV__) return null;
 
   return <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === "ios" ? "padding" : undefined}>
     <Header title="A1" variant="back" onBackPress={onBackPress} />
-    <AssessmentSampleIdentity appearance="panel" name="Example coffee" process="Square Mile" scale={scale} />
-    <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset }]}>
+    {!notesFocused && <AssessmentSampleIdentity appearance="panel" name="Example coffee" process="Square Mile" scale={scale} />}
+    <ScrollView ref={scroll} style={styles.formScroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets={false}
+      onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
+      contentContainerStyle={[styles.content, { paddingHorizontal: horizontalInset }]}>
       {INDICATORS.map((name) => <View style={styles.indicator} key={name}>
         <Text style={styles.indicatorTitle}>{name}</Text>
         <View style={styles.indicatorChoices} accessibilityRole="radiogroup" accessibilityLabel={name}>
@@ -81,12 +96,12 @@ export function SquareMilePreviewScreen({ onBackPress }) {
         </View>}
       </View>
       <View style={styles.notesSection}>
-        <Text style={styles.notesLabel}>General comments</Text>
+        <Text style={styles.notesLabel} onLayout={(event) => setNotesLabelHeight(event.nativeEvent.layout.height)}>General comments</Text>
         <NotesInput value={comments} onChangeText={(text) => {
           setComments(text);
           if (!text) setNotesMeasurement({ key: notesGeometry, height: 64 });
         }} placeholder="Add tasting notes…" accessibilityLabel="General comments"
-          style={{ minHeight: 64, height: notesHeight }}
+          style={{ minHeight: 64, height: visibleNotesHeight }}
           onContentSizeChange={(event) => {
             const height = event?.nativeEvent?.contentSize?.height;
             if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) return;
@@ -102,15 +117,16 @@ export function SquareMilePreviewScreen({ onBackPress }) {
         {!notesFocused && <KeywordPillRow pills={pills} />}
       </View>
     </ScrollView>
-    <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
+    {!notesFocused && <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
       <View style={styles.totalRow}><Text style={typography.text_body}>Total score</Text><Text style={typography.text_secondary_metric}>{overall ?? "—"}</Text></View>
       <FullPageButton label="SCAN CUP" disabled accessibilityLabel="Scan cup unavailable in Square Mile draft design preview" style={styles.scanButton} />
-    </View>
+    </View>}
   </KeyboardAvoidingView>;
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  formScroll: { flex: 1 },
   content: { paddingTop: spacing.xs },
   overallSection: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.quietBorder, paddingVertical: spacing.md, marginTop: spacing.xs, marginBottom: spacing.lg },
   overallHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
