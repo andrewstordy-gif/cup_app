@@ -27,7 +27,7 @@ const mocks = {
   "../../../components/ui/Header": { Header: "Header" },
   "../../../components/ui/NotesInput": { NotesInput: "NotesInput" },
   "../../../components/ui/full_page_button": { full_page_button: "FullPageButton" },
-  "../../../theme/colors": { colors: {} }, "../../../theme/spacing": { spacing: { xs: 6, sm: 10, md: 16, lg: 24 } },
+  "../../../theme/colors": { colors: { ink: "ink", muted: "muted", action: "action", surface: "surface" } }, "../../../theme/spacing": { spacing: { xs: 6, sm: 10, md: 16, lg: 24 } },
   "../../../theme/typography": { typography: { text_body: { fontSize: 18 }, text_section_title: { fontSize: 20 } } },
   "../../cupping/components/KeywordPillRow": { KeywordPillRow: "KeywordPillRow" },
   "../../cupping/components/AssessmentSampleIdentity": { AssessmentSampleIdentity: "AssessmentSampleIdentity" },
@@ -90,6 +90,26 @@ button("General comments").props.onBlur(); render();
 assert.equal(footer(), 1); assert.equal(button("General comments").props.value, "Apple orange apple");
 assert.equal(nodes.find((node) => node.type === "KeywordPillRow").props.pills.length, 2);
 const primary = () => nodes.find(node => node.type === 'FullPageButton');
+// Execute the shared button to verify caller-style precedence, including its
+// disabled/loading treatment (the view's mock boundary alone cannot prove it).
+const buttonFile = path.join(root, 'src/components/ui/full_page_button.js');
+const actualButton = { exports: {}, require: name => {
+  if (name === 'react') return react;
+  if (name === 'react-native') return { Pressable: 'Pressable', View: 'View', ActivityIndicator: 'ActivityIndicator', StyleSheet: { create: value => value } };
+  if (name === './TypographyAuditText') return { TypographyAuditText: 'Text' };
+  if (name === '../../theme/colors') return mocks['../../../theme/colors'];
+  if (name === '../../theme/typography') return mocks['../../../theme/typography'];
+  throw Error('unexpected button dependency ' + name);
+} };
+vm.runInNewContext(transformSync(fs.readFileSync(buttonFile, 'utf8'), { filename: buttonFile, babelrc: false, configFile: false, plugins }).code, actualButton);
+const buttonBackground = () => {
+  const rendered = actualButton.exports.full_page_button(primary().props);
+  return Object.assign({}, ...flatten(rendered.props.style({ pressed: false }))).backgroundColor;
+};
+assert.equal(buttonBackground(), 'ink', 'Save keeps shared charcoal');
+props.primaryDisabled = true; render(); assert.equal(buttonBackground(), 'muted', 'disabled Save shared muted');
+props.primaryDisabled = false; render();
+
 assert.equal(primary().props.label, 'SAVE'); assert.equal(primary().props.disabled, false);
 primary().props.onPress(); assert.equal(primaryCalls, 1);
 nodes.find(node => node.type === 'Header').props.onBackPress(); assert.equal(backCalls, 1);
@@ -97,10 +117,13 @@ assert.equal(nodes.find(node => node.type === 'Header').props.title, 'DG');
 assert.equal(nodes.some(node => node.type === 'AssessmentSampleIdentity'), false, 'no identity unless trusted parent supplies it');
 props.permittedIdentity = { name: 'Permitted coffee', process: 'Washed (Wet)' }; render();
 assert.equal(nodes.find(node => node.type === 'AssessmentSampleIdentity').props.name, 'Permitted coffee');
-props.primaryLabel = 'SCAN CUP'; props.primaryDisabled = true; render();
+props.primaryLabel = 'SCAN CUP'; render(); assert.equal(buttonBackground(), 'action', 'enabled Scan cup blue');
+props.primaryDisabled = true; render(); assert.equal(buttonBackground(), 'muted', 'disabled Scan cup shared muted');
 assert.equal(primary().props.label, 'SCAN CUP'); assert.equal(primary().props.disabled, true);
 props.primaryDisabled = false; props.primaryBusy = true; render();
 assert.equal(primary().props.disabled, true); assert.equal(primary().props.loading, true);
+assert.equal(buttonBackground(), 'muted', 'busy Scan cup shared muted');
+props.primaryLabel = 'SAVE'; render(); assert.equal(buttonBackground(), 'muted', 'busy Save shared muted');
 assert.equal(button('General comments').props.disabled, true);
 const saved = JSON.stringify(response), beforeBusy = updates;
 button('Increase Overall').props.onPress(); button('Decrease Sweetness').props.onPress(); button('General comments').props.onChangeText('blocked');

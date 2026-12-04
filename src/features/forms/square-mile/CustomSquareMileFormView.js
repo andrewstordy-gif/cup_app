@@ -134,7 +134,7 @@ export function CustomSquareMileFormView({ sampleCode, permittedIdentity = null,
     </ScrollView>
     {!notesFocused && <View style={[styles.footer, { paddingHorizontal: 26 * scale, paddingBottom: spacing.lg * scale }]}>
       <View style={styles.totalRow}><Text style={typography.text_body}>Total score</Text><Text style={typography.text_secondary_metric}>{overall ?? "—"}</Text></View>
-      <FullPageButton label={primaryLabel} onPress={onPrimaryPress} disabled={primaryDisabled || primaryBusy} loading={primaryBusy} style={styles.scanButton} />
+      <FullPageButton label={primaryLabel} onPress={onPrimaryPress} disabled={primaryDisabled || primaryBusy} loading={primaryBusy} style={primaryLabel?.toUpperCase() === "SCAN CUP" && !primaryDisabled && !primaryBusy ? styles.scanButton : undefined} />
     </View>}
   </KeyboardAvoidingView>;
 }
