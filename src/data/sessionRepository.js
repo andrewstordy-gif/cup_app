@@ -3033,6 +3033,7 @@ export async function getCustomSquareMileResponse(sessionId,sampleId) {
       access:accessible.access,identity:accessible.identity,tasting:accessible.tasting};
     await requireSameTastingActor(actor);
   });
+  await requireSameTastingActor(actor);
   return output;
 }
 function freezeCustomCommand(input) {
