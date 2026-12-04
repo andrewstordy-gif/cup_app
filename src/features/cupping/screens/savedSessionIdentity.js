@@ -33,8 +33,8 @@ export function canShowSavedSessionIdentity(session) {
 
 function validSampleModes(session) {
   const form=session?.cuppingForm,samples=Array.isArray(session?.samples)?session.samples:[];
-  if(![1,2].includes(form)||!isPinnedForm(session,form)||session.cuppingMode!=null&&!['open','blind'].includes(session.cuppingMode))return false;
-  return (form!==2||session.cuppingMode==='open') && samples.every(sample=>sample?.cuppingForm===form&&['open','blind'].includes(sample.cuppingMode)&&(form!==2||sample.cuppingMode==='open'));
+  if(![1,2,3].includes(form)||!isPinnedForm(session,form)||session.cuppingMode!=null&&!['open','blind'].includes(session.cuppingMode))return false;
+  return (form!==2||session.cuppingMode==='open') && (form!==3||(!samples.length&&session.cuppingMode==null)||['open','blind'].includes(session.cuppingMode)) && samples.every(sample=>sample?.cuppingForm===form&&['open','blind'].includes(sample.cuppingMode)&&(form!==2||sample.cuppingMode==='open')&&(form!==3||sample.cuppingMode===session.cuppingMode));
 }
 
 // Stored target mode is authoritative. A neighbouring Open sample, legacy

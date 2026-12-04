@@ -1,7 +1,7 @@
 const { resolveForm, resolvePinnedForm } = require('./contract');
 
 const PROFILE = 'ndef4-r1';
-const UNSUPPORTED_MESSAGE = 'This session uses an unsupported or older prototype form. Start a new supported SCA session to taste; the existing record has not been changed.';
+const UNSUPPORTED_MESSAGE = 'This session uses an unsupported or older prototype form. Start a new supported session to taste; the existing record has not been changed.';
 
 function formIdentity(f) {
   const resolved = resolveForm(PROFILE, f);
@@ -63,6 +63,7 @@ function requireFormRoute(session, sample, metadata) {
       (metadata !== undefined && rawFormValue(metadata) !== f)) {
     throw new Error(UNSUPPORTED_MESSAGE);
   }
+  if(f===3&&(!['open','blind'].includes(session.cuppingMode)||sample.cuppingMode!==session.cuppingMode||(metadata!==undefined&&requireTagCuppingMode(metadata)!==session.cuppingMode)))throw new Error('Custom form mode conflicts with its session. No tasting form was opened.');
   if (f === 2 && (session.cuppingMode !== 'open' || sample.cuppingMode !== 'open' ||
       (metadata !== undefined && requireTagCuppingMode(metadata) !== 'open'))) {
     throw new Error('SCA Legacy is available only for Open Cupping in this prototype. No tasting form was opened.');

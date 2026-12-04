@@ -3,7 +3,7 @@
 const { sha256, canonicalize } = require('../features/forms/contract/canonical');
 const customContract = require('../features/forms/contract');
 const CUSTOM_PIN = Object.freeze({form_key:'custom_square_mile_cupapp',form_version:'1.0.0',form_hash:'7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff'});
-const CUSTOM_REGISTRY = Object.freeze([...customContract.REGISTRY,Object.freeze({profile:customContract.PROFILE,f:3,...CUSTOM_PIN})]);
+const CUSTOM_REGISTRY = customContract.REGISTRY;
 const isCustomSquareMilePin = session => session?.cuppingForm === 3 && session.formKey === CUSTOM_PIN.form_key && session.formVersion === CUSTOM_PIN.form_version && session.formHash === CUSTOM_PIN.form_hash;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const fail = code => { const error = new Error(code); error.code = code; throw error; };

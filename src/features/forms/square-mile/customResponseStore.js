@@ -127,7 +127,7 @@ async function recoveryRow(db, scope) {
   if (!Number.isSafeInteger(row.draft_revision) || row.draft_revision < 1 || !Number.isSafeInteger(row.base_revision) || row.base_revision < 0 ||
       !HASH.test(row.base_fingerprint) || !validTime(row.updated_at)) fail('damaged_recovery');
   parse(row.context_json, 'damaged_recovery');
-  return { row, token: sha256(canonicalize(row)), revision: row.draft_revision };
+  return { row, token: sha256(canonicalize({...row})), revision: row.draft_revision };
 }
 async function deleteRecovery(db, scope, recovery) {
   if (!recovery.row) return;

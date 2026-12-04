@@ -11,12 +11,12 @@ const digest = '7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff
 assert.equal(sha256(canonicalize(manifest)), digest);
 assert.equal(crypto.createHash('sha256').update(canonicalize(manifest)).digest('hex'), digest);
 assert.deepEqual(fs.readFileSync(manifestPath), fs.readFileSync(path.join(root, 'docs/proposals/custom-square-mile-v1.definition.json')));
-assert.deepEqual(forms.REGISTRY.map(row => row.f), [1, 2], 'production activation remains held');
+assert.deepEqual(forms.REGISTRY.map(row => row.f), [1, 2, 3], 'full candidate has exactly three active forms');
 assert.equal(forms.REGISTRY[0].form_hash, '38d02095523c13def4dc1d29bb25cbeaebb4bcfd1d94ade60ad278642b8b6051');
 assert.equal(forms.REGISTRY[1].form_hash, '977ae56dedaa331920d40f9c62fe77a8ce67b3dac2d19db86a252746a56061bf');
 const identity = { form_key: 'custom_square_mile_cupapp', form_version: '1.0.0', form_hash: digest };
 const entry = Object.freeze({ profile: forms.PROFILE, f: 3, ...identity });
-const candidate = Object.freeze([...forms.REGISTRY, entry]);
+const candidate = forms.REGISTRY;
 const trusted = { profile: forms.PROFILE, f: 3, identity };
 const keys = ['sweetness', 'acidity', 'mouthfeel', 'aftertaste', 'structure', 'cooling'];
 const input = (overall = null) => ({ profile: forms.PROFILE, f: 3, identity: { ...identity }, cup_count: 3, complete: false,
@@ -25,9 +25,9 @@ const validate = value => forms.validateResponse(value, trusted, candidate);
 const score = value => forms.scoreResponse(value, trusted, candidate);
 const initial = input();
 const original = JSON.stringify(initial);
-assert.equal(forms.resolveForm(forms.PROFILE, 3).ok, false);
-assert.equal(forms.validateResponse(initial, trusted).ok, false);
-assert.equal(forms.scoreResponse(input(8), trusted).ok, false);
+assert.equal(forms.resolveForm(forms.PROFILE, 3).ok, true);
+assert.equal(forms.validateResponse(initial, trusted).ok, true);
+assert.equal(forms.scoreResponse(input(8), trusted).ok, true);
 assert.equal(forms.resolveForm(forms.PROFILE, 3, candidate).ok, true);
 assert.equal(forms.resolveForm(forms.PROFILE, 3, [...candidate, entry]).ok, false);
 assert.equal(forms.resolveForm(forms.PROFILE, 3, [...forms.REGISTRY, { ...entry, form_hash: '0'.repeat(64) }]).ok, false);
@@ -73,5 +73,5 @@ assert.equal(forms.validateResponse(input(8), { ...trusted, identity: { ...ident
 const cva = forms.REGISTRY[0];
 const foreignSession = { profile: forms.PROFILE, f: 1, identity: { form_key: cva.form_key, form_version: cva.form_version, form_hash: cva.form_hash } };
 assert.ok(forms.validateResponse(input(8), foreignSession, candidate).errors.includes('session_form_mismatch'));
-assert.deepEqual(forms.REGISTRY.map(row => row.f), [1, 2], 'isolated candidate never mutates production registry');
-console.log('PASS: immutable custom definition, held activation, strict partial/complete validation, independent integer score/projection, pin/envelope/unknown rejection and input immutability.');
+assert.deepEqual(forms.REGISTRY.map(row => row.f), [1, 2, 3], 'candidate lookup never duplicates or mutates active registry');
+console.log('PASS: immutable custom definition, exactly one active custom identity, strict partial/complete validation, independent integer score/projection, pin/envelope/unknown rejection and input immutability.');

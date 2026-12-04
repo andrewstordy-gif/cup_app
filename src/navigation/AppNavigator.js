@@ -3,6 +3,7 @@ import { Animated, Pressable, StyleSheet, View } from "react-native";
 import { TypographyAuditText as Text } from "../components/ui/TypographyAuditText";
 import { HomeScreen } from "../features/home/screens/HomeScreen";
 import { CuppingScreen } from "../features/cupping/screens/CuppingScreen";
+import { CustomSquareMileCuppingScreen } from "../features/forms/square-mile/CustomSquareMileCuppingScreen";
 import { LegacyCuppingScreen } from "../features/forms/legacy/LegacyCuppingScreen";
 import { CuppingSessionScreen } from "../features/cupping/screens/CuppingSessionScreen";
 import { CuppingSessionDetailsScreen } from "../features/cupping/screens/CuppingSessionDetailsScreen";
@@ -976,6 +977,13 @@ export function AppNavigator() {
           cupStatus={selectedCupContext.cupStatus} onScanPress={handleScanNextCupFromCupping}
           onBackPress={() => { setSelectedSessionId(selectedCupContext.sessionId); setRoute(cuppingReturnRoute); }} />
       );
+      if(selectedCupContext?.cuppingForm === 3) return (
+        <CustomSquareMileCuppingScreen key={`${selectedCupContext.sessionId}:${selectedCupContext.sampleId}:${selectedCupContext.scanRevision || ''}`}
+          sessionId={selectedCupContext.sessionId} sampleId={selectedCupContext.sampleId} sampleCode={selectedCupContext.sampleCode}
+          onScanPress={handleScanNextCupFromCupping}
+          onBackPress={() => { setSelectedSessionId(selectedCupContext.sessionId); setRoute(cuppingReturnRoute); }} />
+      );
+      if(selectedCupContext?.cuppingForm !== 1)return <View style={{padding:spacing.lg}}><Text>{UNSUPPORTED_MESSAGE}</Text></View>;
       return (
         <CuppingScreen
           key={selectedCupContext?.sampleId || selectedCupContext?.cupUUID || "cupping-screen"}

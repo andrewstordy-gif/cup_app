@@ -34,9 +34,9 @@ const EXTENDED_QUALITY_NOTE = 'Includes Cup App-expanded quality marks outside t
 const REGISTRY = Object.freeze([
   Object.freeze({ profile: PROFILE, f: 1, form_key: 'sca_cva_affective_104_2024', form_version: '3.0.0', form_hash: '38d02095523c13def4dc1d29bb25cbeaebb4bcfd1d94ade60ad278642b8b6051' }),
   Object.freeze({ profile: PROFILE, f: 2, form_key: 'scaa_legacy_2009a_cupapp', form_version: '4.0.0', form_hash: '977ae56dedaa331920d40f9c62fe77a8ce67b3dac2d19db86a252746a56061bf' }),
+  Object.freeze({profile:PROFILE,f:3,form_key:'custom_square_mile_cupapp',form_version:'1.0.0',form_hash:'7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff'}),
 ]);
-// The custom definition is available to explicit isolated contract tests only.
-// Its production REGISTRY entry stays absent until the full activation gate.
+// Each active form resolves only its own immutable bundled definition.
 const MANIFESTS = Object.freeze({ 1: cva, 2: legacy, 3: customSquareMile });
 
 function freezeDeep(value) {

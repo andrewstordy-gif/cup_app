@@ -17,8 +17,8 @@ async function main(){
  assert.deepEqual(constants.CUPPING_FORM_OPTIONS.map(x=>x.key),[1,2,3]);assert.equal(constants.getCuppingFormLabel(3),'Custom - Square Mile');
  for(const value of [3,'3','Custom - Square Mile']){assert.equal(constants.normalizeCuppingFormKey(value),3);assert.equal(constants.compactCuppingFormValue(value),3);}
  for(const value of [4,'4','Square Mile','Custom Square Mile','custom_square_mile_cupapp']){assert.equal(constants.normalizeCuppingFormKey(value),null);assert.throws(()=>constants.compactCuppingFormValue(value));}
- // The option/codec is deliberately ahead of held registry activation.
- assert.deepEqual(contract.REGISTRY.map(x=>x.f),[1,2]);assert.equal(contract.resolveForm(contract.PROFILE,3).ok,false);
+ // Full integration activates the exact custom identity once.
+ assert.deepEqual(contract.REGISTRY.map(x=>x.f),[1,2,3]);assert.equal(contract.resolveForm(contract.PROFILE,3).ok,true);
  for(const f of [1,2,3])for(const m of ['b','o']){const data=metadata(f,m);if(f===2&&m==='b'){assert.throws(()=>code.validateMetadata(data));continue;}assert.deepEqual(code.parseMetadata(JSON.stringify(data)),data);assert(code.metadataMatches(data,data));const four=nfc.buildNdefRecordsMinimal({text1:{s:1},text2:{},text3:settings,text4:data});assert.deepEqual(JSON.parse(code.decodeTextPayload(four[3].payload)),data,'f1/f2/f3 unchanged exact compact fields');}
  const compact=constants.buildCompactSessionMetadata({coffeeNameOrigin:'Synthetic café 🍒',process:1,cupNumber:3,samplesInSession:1,sampleCode:'00',cuppingMode:'blind',cuppingForm:'Custom - Square Mile',sessionName:'Synthetic session',sessionType:4,sessionDate:'4 Dec 2026',sessionUUID:'customcodec001'});
  assert.deepEqual(code.validateMetadata(compact),metadata());assert(constants.doesMetadataMatchExpected(compact,metadata()));
@@ -37,6 +37,6 @@ async function main(){
  }
  writes=[];await assert.rejects(nfc.readAndWriteNdefMinimal(async()=>({metadataOnly:true,records:{text4:{...metadata(),f:4}},beforeWrite:async()=>{}})));assert.equal(writes.length,0,'unknown form rejected before native dispatch');
  writes=[];await assert.rejects(nfc.readAndWriteNdefMinimal(async()=>({metadataOnly:true,records:{text4:metadata()},beforeWrite:async()=>{throw Error('stale')}})),/stale/);assert.equal(writes.length,0);
- console.log('PASS inactive custom codec preparation: exact f3/options/normalisation, canonical code-only matching, f1/f3 Open+Blind/f2 Open-only, unknown/alias/duplicate/mismatch denial, actual NTAG1+Smart4 UTF8 serializer/parser/classifier and guarded fake dispatch, held default registry. Software only; no runtime activation.');
+ console.log('PASS inactive custom codec preparation: exact f3/options/normalisation, canonical code-only matching, f1/f3 Open+Blind/f2 Open-only, unknown/alias/duplicate/mismatch denial, actual NTAG1+Smart4 UTF8 serializer/parser/classifier and guarded fake dispatch, single exact active custom identity. Software only; no runtime activation.');
 }
-const log=console.log;console.log=()=>{};main().then(()=>{console.log=log;log('PASS Custom - Square Mile codec checks (software only; activation held).');}).catch(error=>{console.log=log;console.error(error);process.exitCode=1});
+const log=console.log;console.log=()=>{};main().then(()=>{console.log=log;log('PASS Custom - Square Mile codec checks (software only; full isolated candidate).');}).catch(error=>{console.log=log;console.error(error);process.exitCode=1});

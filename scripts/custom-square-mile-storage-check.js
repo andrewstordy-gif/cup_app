@@ -13,7 +13,7 @@ const rowsSql = "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT
 const id = n => `${n.toString(16).padStart(8,'0')}-1111-4111-8111-111111111111`;
 const S='nfzyy8y0pqizn6', M=id(2), A=id(3), B=id(4), time='2026-12-04T10:00:00.000Z';
 const pin={form_key:'custom_square_mile_cupapp',form_version:'1.0.0',form_hash:'7517750f232fd3bb2f9501d7716dd1398f7eb18c517308174262e2bc59b567ff'};
-const registry=[...forms.REGISTRY,{profile:forms.PROFILE,f:3,...pin}];
+const registry=forms.REGISTRY;
 const defaults=()=>({indicators:{sweetness:0,acidity:0,mouthfeel:0,aftertaste:0,structure:0,cooling:0},overall:null,general_comments:''});
 function environment() {
  const native=new DatabaseSync(':memory:'); native.exec('PRAGMA foreign_keys=ON');
@@ -70,7 +70,9 @@ async function storageChecks(env){
  assert.equal((await read()).revision,0);assert.equal((await read()).response,null);
  assert.equal((await save(await command(defaults()))).noChange,true);assert.equal((await draft(await command(defaults()))).noChange,true);assert.equal(snapshot(env.native),initial,'untouched zero defaults create no source/owner/progress/recovery');
  const notes={...defaults(),general_comments:'Orange'};await assert.rejects(save(await command(notes)),/ownership_required/);
- await draft(await command(notes));const r1=await recovery();assert.equal(r1.response.general_comments,'Orange');assert.equal(env.native.prepare('SELECT COUNT(*) n FROM local_response_streams').get().n,0,'recovery never binds ownership');
+ await draft(await command(notes));const r1=await recovery();assert.equal(r1.response.general_comments,'Orange');
+ const nativeRow=env.native.prepare('SELECT * FROM custom_square_mile_recovery_drafts').get();assert.equal(Object.getPrototypeOf(nativeRow),null);
+ const rawRecovery=await env.txn(db=>store.readRecoveryWithDb({...db,getFirstAsync:async(sql,args=[])=>env.native.prepare(sql).get(...args)||null},scope));assert.equal(rawRecovery.rowToken,r1.rowToken,'null-prototype database row has the exact same canonical token');assert.equal(env.native.prepare('SELECT COUNT(*) n FROM local_response_streams').get().n,0,'recovery never binds ownership');
  const staleLeave=await command(notes);await draft(await command({...defaults(),general_comments:'Lemon'}));await assert.rejects(discard(staleLeave),/stale_recovery/);
  await draft(await command(defaults()));assert.deepEqual((await recovery()).response,defaults(),'intentional clearing remains recoverable');await discard(await command(defaults()));assert.equal((await recovery()).rowToken,null);
  bind(env);const partial={...defaults(),indicators:{...defaults().indicators,sweetness:1}};let saved=await save(await command(partial));assert.equal(saved.complete,false);assert.equal(saved.result,null);assert.equal(saved.revision,1);
@@ -98,7 +100,7 @@ async function storageChecks(env){
  env.native.prepare('UPDATE local_response_streams SET local_profile_id=?').run(B);await assert.rejects(read(),/foreign_stream/);env.native.prepare('UPDATE local_response_streams SET local_profile_id=?').run(A);
  const raw=env.native.prepare('SELECT response_json FROM custom_square_mile_response_revisions ORDER BY revision DESC LIMIT 1').get().response_json;
  const damaged=JSON.parse(raw);delete damaged.indicators.cooling;env.native.prepare('UPDATE custom_square_mile_response_revisions SET response_json=? WHERE revision=(SELECT MAX(revision) FROM custom_square_mile_response_revisions)').run(canonicalize(damaged));await assert.rejects(read(),/invalid_saved_response/);
- assert(authorizationCalls>20);assert.deepEqual(forms.REGISTRY.map(row=>row.f),[1,2]);assert.equal(forms.resolveForm(forms.PROFILE,3).ok,false);
+ assert(authorizationCalls>20);assert.deepEqual(forms.REGISTRY.map(row=>row.f),[1,2,3]);assert.equal(forms.resolveForm(forms.PROFILE,3).ok,true);
 }
-async function main(){const env=environment();await env.initialize();assert.equal(await schema.recognize(env.db),5);const template=env.native.prepare(rowsSql).all();await migrationChecks(template,env.load);await storageChecks(env);env.native.close();console.log('PASS Custom Square Mile isolated real SQLite: exact v1/v2/v3/v4 → v5/user9, rollback/fingerprints/source bytes, guarded partial/complete revisions, independent manual score, recovery CAS/clearing/isolation, frozen input and authority races. Production f3 remains unsupported. No app data/device used.');}
+async function main(){const env=environment();await env.initialize();assert.equal(await schema.recognize(env.db),5);const template=env.native.prepare(rowsSql).all();await migrationChecks(template,env.load);await storageChecks(env);env.native.close();console.log('PASS Custom Square Mile isolated real SQLite: exact v1/v2/v3/v4 → v5/user9, rollback/fingerprints/source bytes, guarded partial/complete revisions, independent manual score, recovery CAS/clearing/isolation, frozen input and authority races. Full isolated candidate has one active f3 identity. No app data/device used.');}
 main().catch(error=>{console.error(error);process.exitCode=1;});
